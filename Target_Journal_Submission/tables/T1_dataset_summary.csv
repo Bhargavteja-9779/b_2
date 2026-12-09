@@ -5,3 +5,5 @@ rice,Oryza sativa (rice),352,27174,1941,5,cluster,350,169,91,60,"EasyGeSe (Zenod
 soybean,Glycine max (soybean),346,20526,1866,2,cluster,140,169,94,60,"EasyGeSe (Zenodo 10.5281/zenodo.15348871, CC-BY-4.0)"
 wheat,Triticum aestivum (wheat),371,12546,483,5,cluster,350,181,97,60,"EasyGeSe (Zenodo 10.5281/zenodo.15348871, CC-BY-4.0)"
 pine,Pinus taeda (loblolly pine),926,4424,1475,5,cluster,350,428,230,60,"EasyGeSe (Zenodo 10.5281/zenodo.15348871, CC-BY-4.0)"
+maize,Zea mays (maize),4421,18337,1834,3,"cluster, tester",192,2500,1346,60,"EasyGeSe (Zenodo 10.5281/zenodo.15348871, CC-BY-4.0)"
+soynam,Glycine max (soybean NAM),5143,4312,1438,4,"cluster, family",288,3252,1751,60,CRAN SoyNAM 1.6.2 (GPL-3)

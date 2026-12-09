@@ -70,36 +70,124 @@ def _tctest(S, name):
     return next(r for r in S.stats["targeted_calibration_tests"] if r["name"] == name)
 
 
+
+
 # ------------------------------------------------------------------------------------------------------------------------------
+# Numbering of main-text figures and tables: ONE place.  Text refers to F("key") / T("key"); captions start with FC("key") / TC("key").
+FIGS = ["workflow", "fdr", "excess", "ncal", "mechanism", "ablation", "targeted", "errors", "models", "extension"]
+TABS = ["datasets", "main", "primary", "strat", "ablation", "targeted", "oracle", "extension"]
+
+
+def F(k):
+    return f"Fig. {FIGS.index(k) + 1}"
+
+
+def FC(k):
+    return f"Figure {FIGS.index(k) + 1}."
+
+
+def T(k):
+    return f"Table {TABS.index(k) + 1}"
+
+
+def TC(k):
+    return f"Table {TABS.index(k) + 1}."
+
+
+TABLES = {  # key -> (csv stem, caption text, columns or None, row filter or None)
+    "datasets": ("T1_dataset_summary", "Panels analysed. n_train, n_cal and n_test are medians over tasks of the training, calibration and candidate set sizes.",
+                 ["Panel", "Species", "Genotyped lines (n)", "Markers (GRM)", "Traits analysed", "Median n_train", "Median n_cal", "Median n_test"], None),
+    "main": ("T2_main_results_gblup", "Main results (GBLUP; α = 0.2; benchmark = training 80th percentile). FDR and power are means over units (panel × trait × group) with panel-clustered 95% bootstrap intervals; bound = α(1 − π₁).",
+             ["Regime", "Method", "Units", "FDR [95% CI]", "Power [95% CI]", "Mean no. selected", "P(no selection)", "FDR given >=1 selection", "Guarantee bound alpha(1-pi1)"],
+             {"Method": ["Truncation selection (top 1-q)", "Gaussian plug-in, PEV-shaped", "Conformal selection, raw", "Conformal selection, PEV-normalised (proposed)",
+                         "Conformal selection, learned scale"]}),
+    "primary": ("T3_primary_comparisons", "Pre-specified primary comparisons (paired two-sided Wilcoxon signed-rank test on unit-level means; Holm correction over C1–C6; mean difference with panel-clustered 95% bootstrap interval).", None, None),
+    "strat": ("T26_stratified_excess_fdr", "Post hoc stratification by panel size class (six panels with about 100–230 calibration lines versus maize and SoyNAM with more than 1,300): FDR and excess FDR over the guarantee bound α(1 − π₁) with 95% bootstrap intervals clustered on held-out groups.",
+              ["Stratum", "Method", "Units", "FDR [95% CI]", "Excess FDR [95% CI]", "Power", "P(no selection)"],
+              {"Stratification": ["size class"], "Method": ["Truncation selection (top 1-q)", "Conformal selection, raw", "Conformal selection, PEV-normalised (proposed)",
+                                                              "Conformal selection, raw, group-aware calibration"]}),
+    "ablation": ("T5_ablation", "Ablation of conformal selection components (GBLUP; α = 0.2; selected variants, all variants in Supplementary Table S-T5).", ["Regime", "Method", "Units", "FDR [95% CI]", "Power [95% CI]", "P(no selection)", "FDR given >=1 selection"],
+                 {"Method": ["Conformal selection, raw", "Conformal selection, PEV-normalised (proposed)", "Conformal selection, learned scale", "Residual-score CS, raw", "Weighted CS, raw",
+                             "CS raw, group-aware calibration", "Clipped conformal p <= alpha (no BH), raw", "Lower-conformal-bound rule (no BH), raw"]}),
+    "targeted": ("T11_targeted_calibration", "Targeted calibration under held-out groups: 10 or 25 labelled candidates added to the calibration set (tc) versus matched control (ctl).", None, None),
+    "oracle": ("T25_oracle_ceiling", "Ceilings for rules that rank candidates by the point prediction and may use the labels (oracles; not valid procedures; GBLUP, α = 0.2, q = 0.8). Average-FDR oracle: list length per unit chosen with the labels so that the mean false discovery proportion is at most α. Strict oracle prefix: the longest prefix whose realised false discovery proportion is at most α in each replicate. Fixed lists: the top-k candidates. “none”: no fixed length k > 0 had unit-mean FDR at most α.", None, None),
+    "extension": ("T22_extension_crossfit", "Exploratory (post hoc) cross-fitted conformal selection versus matched split rules (GBLUP; α = 0.2).", None, None),
+}
+
+
 def _oc(S, regime, kind_prefix):
     return next(r for r in S.stats["oracle_ceiling"] if r["regime"] == regime and r["kind"].startswith(kind_prefix))
+
+
+CLASS = {"large": "large (median n_cal >= 1000)", "small": "small (median n_cal < 250)"}
+
+
+def _sc(S, cls, regime, method):
+    st = f"{CLASS[cls]} / {regime}"
+    return next(r for r in S.stats["stratified"] if r["kind"] == "size class" and r["stratum"] == st and r["method"] == method)
+
+
+def _ps(S, panel, scheme, method):
+    return next(r for r in S.stats["stratified"] if r["kind"] == "panel and scheme" and r["stratum"] == f"{panel} / {scheme}" and r["method"] == method)
+
+
+def _rem(S, cls, comparison, metric):
+    st = "all panels" if cls == "all" else CLASS[cls]
+    return next(r for r in S.stats["remedy_effects_by_class"] if r["stratum"] == st and r["comparison"] == comparison and r["metric"] == metric)
+
+
+def _mc(S, method, cls, feat):
+    return next(r for r in S.stats["mechanism_by_class"] if r["method"] == method and r["size_class"] == cls and r["feature"] == feat)
+
+
+def _ci(r, key="mean_diff", lo="lo", hi="hi", nd=3):
+    return f"{r[key]:+.{nd}f} (95% CI {r[lo]:+.{nd}f} to {r[hi]:+.{nd}f})"
+
+
+def _ncal_tab(S):
+    f = S.root / "tables" / "T28_calibration_size.csv"
+    return pd.read_csv(f) if f.exists() else None
 
 
 def ext_phrase(S, ext) -> str:
     """Sign-aware description of the exploratory cross-fitting effect (paired differences, cross-fitted minus split)."""
     tt = {t["name"]: t for t in ext["tests"]}
     pw, fd = tt["xcs_raw vs scs_raw [power, shift]"], tt["xcs_raw vs scs_raw [fdr, shift]"]
-    if pw["diff_ci_hi"] < 0:
-        pws = "slightly lowered power"
-    elif pw["diff_ci_lo"] > 0:
-        pws = "raised power"
-    else:
-        pws = "did not change power detectably"
-    if fd["diff_ci_hi"] < 0:
-        fds = "lowered the FDR"
-    elif fd["diff_ci_lo"] > 0:
-        fds = "raised the FDR"
-    else:
-        fds = "did not change the FDR detectably"
+    pws = "slightly lowered power" if pw["diff_ci_hi"] < 0 else ("raised power" if pw["diff_ci_lo"] > 0 else "did not change power detectably")
+    fds = "lowered the FDR" if fd["diff_ci_hi"] < 0 else ("raised the FDR" if fd["diff_ci_lo"] > 0 else "did not change the FDR detectably")
     return f"{pws} and {fds} under shift"
 
 
+def _ncal_story(S):
+    """Returns (supports_masking: bool|None, sentence) from the calibration-size experiment."""
+    t = _ncal_tab(S)
+    if t is None:
+        return None, ""
+    t = t[(t.method == "cs_clip_raw") & (t.regime == "shift")]
+    parts, inc, dec_none = [], [], []
+    for panel in ("maize", "soynam"):
+        s = t[t.panel == panel].sort_values("n_cal")
+        if len(s) < 3:
+            return None, ""
+        parts.append(f"{panel}: " + ", ".join(f"{r.fdr:.2f} at {r.n_cal:,.0f}" for r in s.itertuples()) + " calibration lines")
+        inc.append(bool(s.fdr.iloc[-1] > s.fdr.iloc[0]))
+        dec_none.append(bool(s.p_none.iloc[-1] < s.p_none.iloc[0]))
+    sup = all(inc) and all(dec_none)
+    if sup:
+        interp = ("In both panels the FDR under shift rose, and the share of empty lists fell, as the calibration set grew, which is what one expects if a small calibration set masks the inflation "
+                  "by making the rule too timid to advance anything")
+    else:
+        interp = "The FDR under shift did not rise consistently with the calibration size, so the data do not support the idea that small calibration sets merely mask the inflation"
+    return sup, f"Shrinking the calibration set of the two large panels (same candidates, GBLUP only) gave an FDR of conformal selection under held-out groups of {'; '.join(parts)}. {interp}."
+
+
+# ------------------------------------------------------------------------------------------------------------------------------
 def abstract_text(S) -> str:
     a, q = S.cfg_a, S.cfg_q
     ext = _ext(S)
     n_units_r, n_units_s = S.m("cs_clip_raw", "random")["n_units"], S.m("cs_clip_raw", "shift")["n_units"]
-    o_r, o_s = _oc(S, "random", "per-replicate")["power"], _oc(S, "shift", "per-replicate")["power"]
-    oa_r, oa_s = _oc(S, "random", "average-FDR")["power"], _oc(S, "shift", "average-FDR")["power"]
+    lg, sm = _sc(S, "large", "shift", "cs_clip_raw"), _sc(S, "small", "shift", "cs_clip_raw")
+    gl = _rem(S, "large", "cs_clip_raw_gc minus cs_clip_raw", "fdr")
     txt = (
         f"**Background:** Breeders must decide which untested lines to advance. Conformal selection promises finite-sample control of the false discovery rate (FDR) "
         f"of such decisions under exchangeability, but candidates are usually less related to the training lines than a random hold-out, and it is unknown how the "
@@ -107,20 +195,21 @@ def abstract_text(S) -> str:
         f"advanced lines whose phenotype exceeds the training {int(q * 100)}th percentile at nominal FDR {a}, under random splits and when whole genetic groups were "
         f"held out ({n_units_r} exchangeable and {n_units_s} held-out units). Hypotheses, operating point and primary tests were fixed before the experiments; "
         f"additions are labelled. **Results:** Truncation selection, the breeder default, advanced lists in which {S.fdr('truncation', 'random', nd=2)} (random) and "
-        f"{S.fdr('truncation', 'shift', nd=2)} (shift) of the lines were false discoveries. Conformal selection kept the FDR at {S.fdr('cs_clip_raw', 'random', nd=2)} and "
-        f"{S.fdr('cs_clip_raw', 'shift', nd=2)}, below the guarantee bound ({S.val('cs_clip_raw', 'random', 'bound', nd=2)}), including under relatedness shift, where accuracy fell from "
-        f"r = {_pred(S, 'gblup', 'random')['r_test']:.2f} to {_pred(S, 'gblup', 'shift')['r_test']:.2f}; shift lowered power rather than inflating errors. The price was power "
-        f"({S.val('cs_clip_raw', 'random', 'power', nd=2)} and {S.val('cs_clip_raw', 'shift', 'power', nd=2)} versus {S.val('truncation', 'random', 'power', nd=2)} and "
-        f"{S.val('truncation', 'shift', 'power', nd=2)} for truncation) and empty lists in {S.pct('cs_clip_raw', 'random', 'p_no_selection')} and {S.pct('cs_clip_raw', 'shift', 'p_no_selection')} of the "
-        f"replicates. No fixed list length met the FDR target (the single top-ranked candidate alone was a false discovery in {100 * _oc(S, 'random', 'fixed top-1')['fdr']:.0f}% and {100 * _oc(S, 'shift', 'fixed top-1')['fdr']:.0f}% of the replicates), so any valid rule must often return nothing; label-peeking oracles bracket the attainable power between {o_r:.2f}–{oa_r:.2f} (random) and {o_s:.2f}–{oa_s:.2f} (shift). " 
-        f"Normalising scores by the prediction-error variance of GBLUP did not improve validity or power, "
-        f"density-ratio weighting selected nothing under shift, and group-aware or targeted calibration brought no gain." + (
+        f"{S.fdr('truncation', 'shift', nd=2)} (shift) of the lines were false discoveries. Conformal selection kept the FDR at {S.fdr('cs_clip_raw', 'random', nd=2)} under random splits "
+        f"(bound {S.val('cs_clip_raw', 'random', 'bound', nd=2)}); across all panels the pre-specified expectation of inflation under relatedness shift was not met "
+        f"(FDR {S.fdr('cs_clip_raw', 'shift', nd=2)}). A post hoc split by panel size showed why: in the six small panels (about 100–230 calibration lines) the FDR under shift was {sm['fdr']:.2f} "
+        f"and the rule returned an empty list in {100 * sm['p_none']:.0f}% of the replicates, whereas in maize and SoyNAM (more than 1,300 calibration lines) the FDR rose from "
+        f"{_sc(S, 'large', 'random', 'cs_clip_raw')['fdr']:.2f} to {lg['fdr']:.2f}, above the bound of {lg['bound']:.2f}. Group-aware calibration lowered the FDR in these panels by {abs(gl['mean_diff']):.2f} at a similar loss of power; "
+        f"normalising scores by the prediction-error variance of GBLUP, density-ratio weighting and targeted labelling did not help. Power was low ({S.val('cs_clip_raw', 'random', 'power', nd=2)} and "
+        f"{S.val('cs_clip_raw', 'shift', 'power', nd=2)}), and no fixed list length met the FDR target, so any valid rule must often return nothing." + (
             f" A post hoc cross-fitted rule {ext_phrase(S, ext)}." if ext else "") +
-        f" **Conclusions:** On these panels conformal selection is a safe but timid decision rule: it avoids most of the false advances that truncation selection makes, "
-        f"but most replicates yield an empty list, and the lists it does produce are not error-free. Its error control did not depend on prediction-error-variance normalisation.")
-    claim("A1", "abstract: strict oracle ceiling lies at or above conformal power; average oracle above strict oracle",
-          o_r >= S.m("cs_clip_raw", "random")["power"] and o_s >= S.m("cs_clip_raw", "shift")["power"] - 0.02 and oa_r > o_r and oa_s > o_s, f"{o_r:.3f}-{oa_r:.3f}, {o_s:.3f}-{oa_s:.3f}")
-    claim("A2", "abstract: no fixed list length meets the FDR target", all(_oc(S, r, "best fixed")["power"] is None for r in ("random", "shift")), "best fixed list length infeasible")
+        f" **Conclusions:** Conformal selection avoids most of the false advances of truncation selection, but in the two panels with plentiful calibration data its error control was not maintained under relatedness shift, and "
+        f"the prediction-error variance did not repair it; calibrating on groups that resemble the deployment situation partly did.")
+    claim("A1", "abstract: pooled shift FDR below nominal alpha (pre-specified H2 not met)", S.m("cs_clip_raw", "shift")["fdr"] < a, f"{S.m('cs_clip_raw', 'shift')['fdr']:.3f}")
+    claim("A2", "abstract: large-panel shift FDR above its bound with CI excluding zero excess; small panels below bound", lg["excess_lo"] > 0 and sm["excess_hi"] < 0,
+          f"large {lg['excess']:.3f} [{lg['excess_lo']:.3f},{lg['excess_hi']:.3f}], small {sm['excess']:.3f} [{sm['excess_lo']:.3f},{sm['excess_hi']:.3f}]")
+    claim("A3", "abstract: group-aware calibration lowers FDR in large panels (CI excludes 0)", gl["hi"] < 0, _ci(gl))
+    claim("A4", "abstract: no fixed list length meets the FDR target", all(_oc(S, r, "best fixed")["power"] is None for r in ("random", "shift")), "best fixed list length infeasible")
     return txt
 
 
@@ -136,12 +225,15 @@ def results_md(S, fig_block, table_block) -> str:
     pr_r, pr_s = _pred(S, "gblup", "random"), _pred(S, "gblup", "shift")
     xr, xs = _pred(S, "xgb", "random"), _pred(S, "xgb", "shift")
     mr, ms = _pred(S, "mlp", "random"), _pred(S, "mlp", "shift")
+    bpn = _bypanel(S).drop_duplicates("panel").set_index("panel")
+    ncal_mz, ncal_sn = bpn.loc["maize", "n_cal"], bpn.loc["soynam", "n_cal"]
     md.append("### Panels, tasks and predictive ability\n")
     md.append(
-        f"The eight panels comprise {n_lines:,} genotyped lines (Table 1); {tasks:,} tasks (panel × trait × scheme × group × replicate) were completed; {n_skip} were skipped or failed "
-        f"(raw task diagnostics in the repository; leakage audit in Supplementary Table S-T20). Under random splits GBLUP predicted the held-out candidates with a mean correlation of r = {pr_r['r_test']:.2f}; XGBoost reached {xr['r_test']:.2f} and the "
+        f"The eight panels comprise {n_lines:,} genotyped lines ({T('datasets')}); {tasks:,} tasks (panel × trait × scheme × group × replicate) were completed and {n_skip} were skipped or failed "
+        f"(raw task diagnostics in the repository; leakage audit in Supplementary Table S-T20). Six panels are small (324–926 lines; median calibration sets of 85–230 lines) and two are large (maize and SoyNAM, "
+        f"median calibration sets of {ncal_mz:,.0f} and {ncal_sn:,.0f} lines). Under random splits GBLUP predicted the held-out candidates with a mean correlation of r = {pr_r['r_test']:.2f}; XGBoost reached {xr['r_test']:.2f} and the "
         f"neural network {mr['r_test']:.2f}. When a whole group was held out, the correlation fell to {pr_s['r_test']:.2f} (GBLUP), {xs['r_test']:.2f} (XGBoost) and {ms['r_test']:.2f} (MLP), "
-        f"while the calibration lines retained r = {pr_s['r_cal']:.2f}; the mean prediction-error variance of the candidates was {100 * (pr_s['pev_ratio'] - 1):.0f}% higher than that of the "
+        f"while the calibration lines retained r = {pr_s['r_cal']:.2f} (GBLUP); the mean prediction-error variance of the candidates was {100 * (pr_s['pev_ratio'] - 1):.0f}% higher than that of the "
         f"calibration lines (random splits: {100 * (pr_r['pev_ratio'] - 1):+.1f}%) and the mean maximal genomic relationship to the training lines dropped from {pr_s['maxrel_cal']:.2f} "
         f"(calibration) to {pr_s['maxrel_test']:.2f} (candidates). The held-out groups therefore constitute a genuine relatedness shift between calibration and candidates (Supplementary Table S-T14).\n")
     claim("R1a", "accuracy under shift is lower than under random splits", pr_s["r_test"] < pr_r["r_test"] - 0.05, f"{pr_s['r_test']:.3f} vs {pr_r['r_test']:.3f}")
@@ -150,113 +242,149 @@ def results_md(S, fig_block, table_block) -> str:
     # ---------------------------------------------------------------- 3.2
     c_r, c_s = S.m("cs_clip_raw", "random"), S.m("cs_clip_raw", "shift")
     t_r, t_s = S.m("truncation", "random"), S.m("truncation", "shift")
-    n_r, n_s = S.m("naive", "random"), S.m("naive", "shift")
+    n_r = S.m("naive", "random")
+    lr, sr_ = _sc(S, "large", "random", "cs_clip_raw"), _sc(S, "small", "random", "cs_clip_raw")
     md.append("### Exchangeable splits: validity and power (H1)\n")
     md.append(
         f"With random splits, the breeder default of truncation selection advanced on average {t_r['n_sel']:.0f} of the candidates and {S.pct('truncation', 'random', 'fdr')} of them were no better than "
-        f"the benchmark (FDR {S.ci('truncation', 'random')}; Fig. 2, Table 2); advancing every candidate whose predicted value exceeded the benchmark gave an FDR of {S.ci('naive', 'random')}. "
+        f"the benchmark (FDR {S.ci('truncation', 'random')}; {F('fdr')}, {T('main')}); advancing every candidate whose predicted value exceeded the benchmark gave an FDR of {S.ci('naive', 'random')}. "
         f"Conformal selection at α = {a} had an FDR of {S.ci('cs_clip_raw', 'random')}, below both the nominal level and the theoretical bound α(1 − π₁) = {c_r['bound']:.2f}, and "
-        f"{S.pct('cs_clip_raw', 'random', 'frac_units_over_alpha')} of the units had an FDR above α. The pre-specified test C1 (FDR − α) was {S.test('C1')}. H1 is therefore supported. "
+        f"{S.pct('cs_clip_raw', 'random', 'frac_units_over_alpha')} of the units had an FDR above α. The pre-specified test C1 (FDR − α) was {S.test('C1')} ({T('primary')}). H1 is therefore supported. "
         f"The price of this control was power: {S.ci('cs_clip_raw', 'random', 'power')} of the lines that truly exceeded the benchmark were found, compared with {S.val('truncation', 'random', 'power')} for truncation selection, "
-        f"and the rule advanced {c_r['n_sel']:.1f} of at most {S.m_cap} candidates on average, because no line was advanced at all in {S.pct('cs_clip_raw', 'random', 'p_no_selection')} of the replicates (Table 3 lists all pre-specified comparisons).\n")
+        f"and the rule advanced {c_r['n_sel']:.1f} of at most {S.m_cap} candidates on average, because no line was advanced at all in {S.pct('cs_clip_raw', 'random', 'p_no_selection')} of the replicates. "
+        f"The two panel classes behaved differently (post hoc; {T('strat')}): the six small panels were conservative (FDR {sr_['fdr']:.2f}, excess over the bound {_ci(sr_, 'excess', 'excess_lo', 'excess_hi')}; power {sr_['power']:.2f}; empty lists {100 * sr_['p_none']:.0f}%), "
+        f"whereas in maize and SoyNAM the rule was no longer timid and sat at the bound (FDR {lr['fdr']:.2f}, excess {_ci(lr, 'excess', 'excess_lo', 'excess_hi')}; power {lr['power']:.2f}; empty lists {100 * lr['p_none']:.0f}%).\n")
     claim("R2a", "truncation FDR is far above alpha under random splits", t_r["fdr"] > 2 * a, f"{t_r['fdr']:.3f}")
     claim("R2b", "conformal selection FDR at or below bound under random splits", c_r["fdr"] <= c_r["bound"], f"{c_r['fdr']:.3f} <= {c_r['bound']:.3f}")
     claim("R2c", "conformal selection power lower than truncation under random", c_r["power"] < t_r["power"], f"{c_r['power']:.3f} < {t_r['power']:.3f}")
     claim("R2d", "majority of replicates empty under random", c_r["p_no_selection"] > 0.5, f"{c_r['p_no_selection']:.3f}")
-    md.append(fig_block("fig03_fdr_by_method", f"Figure 2. False discovery rate of the selection rules (GBLUP; nominal α = {a}, benchmark = training {int(q * 100)}th percentile). Points are means over units (panel × trait × group) with panel-clustered 95% bootstrap intervals; the dashed line is the nominal level. CS = conformal selection; PEV = prediction-error variance; no BH = p-values thresholded at α without multiplicity control.", "100%"))
+    claim("R2e", "H1 supported: C1 CI excludes 0 on the negative side", S.prim["C1"]["diff_ci_hi"] < 0, f"{S.prim['C1']['diff_ci_hi']:.3f}")
+    claim("R2f", "small panels conservative under random splits (excess CI below 0); large panels at the bound (CI contains 0)", sr_["excess_hi"] < 0 and lr["excess_lo"] <= 0 <= lr["excess_hi"],
+          f"small {sr_['excess']:.3f}; large {lr['excess']:.3f} [{lr['excess_lo']:.3f},{lr['excess_hi']:.3f}]")
+    md.append(fig_block("fig03_fdr_by_method", f"{FC('fdr')} False discovery rate of the selection rules (GBLUP; nominal α = {a}, benchmark = training {int(q * 100)}th percentile). Points are means over units (panel × trait × group) with panel-clustered 95% bootstrap intervals; the dashed line is the nominal level. CS = conformal selection; PEV = prediction-error variance; no BH = p-values thresholded at α without multiplicity control.", "100%"))
 
     # ---------------------------------------------------------------- 3.3
-    h = _bypanel(S)
     cs_over = c_s["frac_units_over_alpha"]
     c2 = S.test("C2")
-    m_gap, m_acc = _mech(S, "cs_clip_raw", "gap"), _mech(S, "cs_clip_raw", "acc_drop")
-    t_acc = _mech(S, "truncation", "acc_drop")
+    lg, sm = _sc(S, "large", "shift", "cs_clip_raw"), _sc(S, "small", "shift", "cs_clip_raw")
+    tl, ts_ = _sc(S, "large", "shift", "truncation"), _sc(S, "small", "shift", "truncation")
+    mz_c, mz_t, sn_c, sn_f = _ps(S, "maize", "cluster", "cs_clip_raw"), _ps(S, "maize", "tester", "cs_clip_raw"), _ps(S, "soynam", "cluster", "cs_clip_raw"), _ps(S, "soynam", "family", "cs_clip_raw")
     md.append("### Relatedness shift (H2)\n")
     md.append(
-        f"When a whole genetic group was held out, truncation selection became worse (FDR {S.ci('truncation', 'shift')}). Conformal selection, in contrast, did not break: its FDR was {S.ci('cs_clip_raw', 'shift')} "
-        f"against a bound of {c_s['bound']:.2f} and its mean excess over α, test C2, was {c2}. H2, the pre-specified expectation that un-normalised conformal selection exceeds the nominal level under shift, "
-        f"is therefore not supported on average. The average hides heterogeneity: {S.pct('cs_clip_raw', 'shift', 'frac_units_over_alpha')} of the held-out units had an FDR above α, against "
-        f"{S.pct('cs_clip_raw', 'random', 'frac_units_over_alpha')} under random splits, although per-unit FDRs are means over only a few replicates and therefore noisy (Fig. 3). Shift acted on power instead: the candidates' "
-        f"predictions regressed towards the mean, the probability of an empty list rose from {S.pct('cs_clip_raw', 'random', 'p_no_selection')} to {S.pct('cs_clip_raw', 'shift', 'p_no_selection')} and power was {S.ci('cs_clip_raw', 'shift', 'power')}. "
-        f"Across held-out units, the excess FDR of conformal selection was negatively associated with the accuracy loss (Spearman ρ = {m_acc['spearman']:.2f}, p = {S._p(m_acc['p'])}), whereas that of truncation selection was positively associated "
-        f"(ρ = {t_acc['spearman']:.2f}, p = {S._p(t_acc['p'])}; Fig. 4; Supplementary Table S-T13): when predictions degrade, conformal selection advances fewer lines, truncation advances equally many wrong ones. The relatedness gap "
-        f"itself was not significantly associated with the excess FDR (ρ = {m_gap['spearman']:.2f}, p = {S._p(m_gap['p'])}).\n")
-    claim("R3a", "conformal FDR under shift below bound (H2 not supported)", c_s["fdr"] <= c_s["bound"], f"{c_s['fdr']:.3f} <= {c_s['bound']:.3f}")
-    claim("R3b", "truncation FDR increases under shift", t_s["fdr"] > t_r["fdr"], f"{t_s['fdr']:.3f} > {t_r['fdr']:.3f}")
-    claim("R3c", "no-selection probability higher under shift", c_s["p_no_selection"] > c_r["p_no_selection"], f"{c_s['p_no_selection']:.3f} > {c_r['p_no_selection']:.3f}")
-    claim("R3d", "more shift units exceed alpha than random units", cs_over > c_r["frac_units_over_alpha"], f"{cs_over:.3f} vs {c_r['frac_units_over_alpha']:.3f}")
-    claim("R3e", "inflation negatively correlated with accuracy drop (CS) and positively (truncation)", m_acc["spearman"] < 0 < t_acc["spearman"], f"{m_acc['spearman']:.3f}, {t_acc['spearman']:.3f}")
-    md.append(fig_block("fig08_per_panel_fdr", f"Figure 3. FDR by panel for truncation selection and conformal selection (raw and PEV-normalised scores) under random splits (left) and held-out groups (right); GBLUP, α = {a}. Each point is the mean over the traits and groups of a panel.", "100%"))
-    md.append(fig_block("fig06_mechanism_inflation", "Figure 4. Excess FDR (FDR − α(1 − π₁)) of conformal selection under held-out groups against three shift diagnostics: relatedness gap between calibration and candidate lines, ratio of prediction-error variance (candidates over calibration) and loss of prediction accuracy. Each point is one unit.", "100%"))
+        f"When a whole genetic group was held out, truncation selection became worse (FDR {S.ci('truncation', 'shift')}). Across all eight panels, conformal selection did not break: its FDR was {S.ci('cs_clip_raw', 'shift')} "
+        f"against a bound of {c_s['bound']:.2f}, and the pre-specified test C2 of FDR − α was {c2}. H2, the pre-specified expectation that un-normalised conformal selection exceeds the nominal level under shift on average, "
+        f"is therefore not supported. The pooled average, however, hides a strong dependence on panel size (post hoc; {T('strat')}, {F('excess')}). In the six small panels the FDR under shift was {sm['fdr']:.2f}, "
+        f"{abs(sm['excess']):.2f} below the bound (excess {_ci(sm, 'excess', 'excess_lo', 'excess_hi')}), and the rule returned an empty list in {100 * sm['p_none']:.0f}% of the replicates. In maize and SoyNAM, in contrast, the FDR rose from "
+        f"{lr['fdr']:.2f} under random splits to {lg['fdr']:.2f} (95% CI {lg['fdr_lo']:.2f}–{lg['fdr_hi']:.2f}) under shift, an excess over the bound of {_ci(lg, 'excess', 'excess_lo', 'excess_hi')}, with {100 * lg['frac_over_alpha']:.0f}% of the units above α "
+        f"(truncation selection: {tl['fdr']:.2f}). The inflation was largest in maize when the held-out groups were genomic clusters ({mz_c['fdr']:.2f}), and smaller for maize tester groups ({mz_t['fdr']:.2f}), "
+        f"SoyNAM clusters ({sn_c['fdr']:.2f}) and SoyNAM families ({sn_f['fdr']:.2f}); intervals of single panel–scheme strata are wide because they rest on 5–10 held-out groups. "
+        f"{_ncal_story(S)[1]}\n")
+    claim("R3a", "H2 not supported: pooled shift FDR below alpha and C2 bootstrap CI includes zero", c_s["fdr"] < a and S.prim["C2"]["diff_ci_lo"] <= 0 <= S.prim["C2"]["diff_ci_hi"], f"{c_s['fdr']:.3f}; C2 CI [{S.prim['C2']['diff_ci_lo']:.3f},{S.prim['C2']['diff_ci_hi']:.3f}]")
+    claim("R3b", "large panels: excess FDR over bound under shift with CI above zero", lg["excess_lo"] > 0, f"{lg['excess']:.3f} [{lg['excess_lo']:.3f},{lg['excess_hi']:.3f}]")
+    claim("R3c", "small panels: excess FDR under shift below zero (CI below zero)", sm["excess_hi"] < 0, f"{sm['excess']:.3f} [{sm['excess_lo']:.3f},{sm['excess_hi']:.3f}]")
+    claim("R3d", "truncation FDR increases under shift", t_s["fdr"] > t_r["fdr"], f"{t_s['fdr']:.3f} > {t_r['fdr']:.3f}")
+    claim("R3e", "large-panel FDR under shift exceeds that under random splits", lg["fdr"] > lr["fdr"], f"{lg['fdr']:.3f} > {lr['fdr']:.3f}")
+    claim("R3f", "maize cluster shift has the largest inflation among the four large-panel strata", mz_c["fdr"] > max(mz_t["fdr"], sn_c["fdr"], sn_f["fdr"]), f"{mz_c['fdr']:.3f}")
+    md.append(fig_block("fig17_excess_fdr_by_panel_scheme", f"{FC('excess')} Excess FDR over the guarantee bound, FDR − α(1 − π₁), of conformal selection with raw scores by panel and split scheme, ordered by calibration-set size (n_cal, median number of calibration lines); GBLUP, α = {a}. Black: random splits; blue: held-out groups; orange: held-out groups with group-aware calibration. Bars are 95% bootstrap intervals clustered on held-out groups (traits within a group share the same candidates).", "100%"))
+    # mechanism
+    m_gap_l, m_pev_l, m_acc_l = _mc(S, "cs_clip_raw", "large", "gap"), _mc(S, "cs_clip_raw", "large", "pev_ratio"), _mc(S, "cs_clip_raw", "large", "acc_drop")
+    m_acc_s, m_pev_s = _mc(S, "cs_clip_raw", "small", "acc_drop"), _mc(S, "cs_clip_raw", "small", "pev_ratio")
+    t_acc_l, t_acc_s = _mc(S, "truncation", "large", "acc_drop"), _mc(S, "truncation", "small", "acc_drop")
+    md.append(
+        f"We next asked whether the three shift diagnostics predict which units are inflated (post hoc within panel classes, because the pooled associations are confounded by panel size; {F('mechanism')}, Supplementary Table S-T13). "
+        f"In the large panels none of them did: the Spearman correlation of the excess FDR with the relatedness gap, the PEV ratio and the loss of accuracy was {m_gap_l['spearman']:.2f}, {m_pev_l['spearman']:.2f} and {m_acc_l['spearman']:.2f} "
+        f"(p = {S._p(m_gap_l['p'])}, {S._p(m_pev_l['p'])} and {S._p(m_acc_l['p'])}). In the small panels the PEV ratio was equally uninformative (ρ = {m_pev_s['spearman']:.2f}) and the excess FDR was lower where the loss of accuracy was larger "
+        f"(ρ = {m_acc_s['spearman']:.2f}, p = {S._p(m_acc_s['p'])}): when predictions degrade, conformal selection advances fewer lines, whereas the excess FDR of truncation selection rose with the accuracy loss (ρ = {t_acc_s['spearman']:.2f} in the small and {t_acc_l['spearman']:.2f} in the large panels). "
+        f"Under relatedness shift the prediction-error variance therefore did not identify the cases in which conformal selection fails.\n")
+    claim("R3g", "no shift diagnostic predicts excess FDR in the large panels (|rho| <= 0.3)", max(abs(m_gap_l["spearman"]), abs(m_pev_l["spearman"]), abs(m_acc_l["spearman"])) <= 0.3, f"{m_gap_l['spearman']:.3f},{m_pev_l['spearman']:.3f},{m_acc_l['spearman']:.3f}")
+    claim("R3h", "small panels: excess FDR decreases with accuracy loss (rho<0) while truncation increases", m_acc_s["spearman"] < 0 < t_acc_s["spearman"] and 0 < t_acc_l["spearman"], f"{m_acc_s['spearman']:.3f}, {t_acc_s['spearman']:.3f}, {t_acc_l['spearman']:.3f}")
+    claim("R3i", "PEV ratio not associated with excess FDR (|rho| <= 0.3) in either class", max(abs(m_pev_l["spearman"]), abs(m_pev_s["spearman"])) <= 0.3, f"{m_pev_l['spearman']:.3f}, {m_pev_s['spearman']:.3f}")
+    if _ncal_tab(S) is not None:
+        md.append(fig_block("fig18_calibration_size", f"{FC('ncal')} Calibration-size experiment in the two large panels (GBLUP; α = {a}; post hoc): FDR, excess FDR over the guarantee bound and power of conformal selection (raw scores) against the median number of calibration lines. The calibration fraction was 0.03, 0.08 and 0.35 (main run); candidates and held-out groups are the same. Dotted: random splits; solid: held-out groups (shaded: 95% bootstrap interval clustered on held-out groups).", "100%"))
+    md.append(fig_block("fig06_mechanism_inflation", f"{FC('mechanism')} Excess FDR, FDR − α(1 − π₁), of conformal selection under held-out groups against three shift diagnostics: relatedness gap between calibration and candidate lines, ratio of prediction-error variance (candidates over calibration) and loss of prediction accuracy. Each point is one unit.", "100%"))
 
     # ---------------------------------------------------------------- 3.4
     c3, c4, c5 = S.test("C3"), S.test("C4"), S.test("C5")
     l_s, p_s = S.m("cs_clip_learned", "shift"), S.m("cs_clip_pev", "shift")
-    pe_r = S.m("cs_clip_pev", "random")
     cr_res, cr_nb = S.m("cs_res_raw", "shift"), S.m("ucp_clip_raw", "shift")
     b_s = S.m("bayes_fdr_pev", "shift")
+    pe_l = _rem(S, "large", "cs_clip_pev minus cs_clip_raw", "fdr")
     md.append("### Prediction-error-variance normalisation, score construction and multiplicity (H3)\n")
     md.append(
-        f"Normalising the conformity scores by the GBLUP prediction-error variance did not help. Under held-out groups, the FDR difference between PEV-normalised and raw scores (C3) was {c3}, i.e. no reduction, "
-        f"and under random splits the power difference (C4) was {c4}. H3 is not supported. The learned relatedness-based scale gave a higher power under shift ({S.val('cs_clip_learned', 'shift', 'power')} versus {p_s['power']:.2f}) "
-        f"with an FDR of {l_s['fdr']:.2f} that stays below α but above that of PEV-normalised scores (C5: {c5}). A likely reason for the null effect of PEV is that the predictive standard deviation varies little among candidates "
+        f"Normalising the conformity scores by the GBLUP prediction-error variance did not help. Under held-out groups, the FDR difference between PEV-normalised and raw scores (C3) was {c3}, i.e. a very small increase rather than the expected reduction, "
+        f"and under random splits the power difference (C4) was {c4}; in the large panels the FDR difference under shift was {_ci(pe_l)}. H3 is not supported. A likely reason is that the predictive standard deviation varies little among candidates "
         f"(mean within-task coefficient of variation {_cv(S, 'shift'):.2f} under shift and {_cv(S, 'random'):.2f} under random splits), so that dividing by it reorders the candidates only slightly "
-        f"(Supplementary Table S-T15; AUC of raw versus PEV-standardised score in Supplementary Table S-T15). The construction of the p-values mattered far more than the scale (Fig. 5, Table 4). The residual-score variant advanced no line in "
+        f"(Supplementary Table S-T15). The learned relatedness-based scale, in contrast, changed the outcome: under shift its power was {l_s['power']:.2f} (PEV-normalised: {p_s['power']:.2f}), but its FDR was {l_s['fdr']:.2f}, above that of PEV-normalised scores (C5: {c5}) and above the nominal level. "
+        f"The construction of the p-values mattered far more than the scale ({F('ablation')}, {T('ablation')}). The residual-score variant advanced no line in "
         f"{S.pct('cs_res_raw', 'shift', 'p_no_selection')} of the replicates (power {cr_res['power']:.2f}); removing multiplicity control, i.e. thresholding the same conformal p-values at α, produced an FDR of {S.ci('ucp_clip_raw', 'shift')} "
         f"with power {cr_nb['power']:.2f}; and the Gaussian plug-in rule, which is the parametric analogue of the PEV idea, was more conservative than conformal selection (power {b_s['power']:.2f} under shift versus {p_s['power']:.2f}; difference "
         f"{S.sectest('cs_clip_pev vs bayes_fdr_pev [power, shift]')}).\n")
-    claim("R4a", "PEV normalisation does not lower FDR under shift (C3 >= 0 or CI includes 0)", S.prim["C3"]["mean_diff"] >= -0.002, f"{S.prim['C3']['mean_diff']:.4f}")
+    claim("R4a", "PEV normalisation does not lower FDR under shift (C3 CI lower bound >= 0)", S.prim["C3"]["diff_ci_lo"] >= 0, f"{S.prim['C3']['diff_ci_lo']:.4f}")
     claim("R4b", "PEV normalisation power difference under random negligible (|C4| < 0.02)", abs(S.prim["C4"]["mean_diff"]) < 0.02, f"{S.prim['C4']['mean_diff']:.4f}")
     claim("R4c", "learned scale higher power than PEV under shift", l_s["power"] > p_s["power"], f"{l_s['power']:.3f} > {p_s['power']:.3f}")
+    claim("R4c2", "learned scale FDR above PEV and above alpha under shift", l_s["fdr"] > p_s["fdr"] and l_s["fdr"] > a, f"{l_s['fdr']:.3f} vs {p_s['fdr']:.3f}")
     claim("R4d", "residual-score variant essentially powerless", cr_res["power"] < 0.02, f"{cr_res['power']:.3f}")
     claim("R4e", "no-BH variant FDR far above alpha under shift", cr_nb["fdr"] > 2 * a, f"{cr_nb['fdr']:.3f}")
     claim("R4f", "PEV SD varies little (CV < 0.3)", _cv(S, "shift") < 0.3 and _cv(S, "random") < 0.3, f"{_cv(S, 'shift'):.3f}, {_cv(S, 'random'):.3f}")
-    md.append(fig_block("fig07_ablation", f"Figure 5. Ablation of the conformal selection components (GBLUP; α = {a}): score scale (raw, PEV-normalised, learned), p-value construction (clipped versus residual), weighting, calibration design (_gc = group-aware calibration) and multiplicity control (no BH).", "100%"))
+    claim("R4g", "plug-in rule less powerful than PEV-normalised CS under shift", b_s["power"] < p_s["power"], f"{b_s['power']:.3f} < {p_s['power']:.3f}")
+    md.append(fig_block("fig07_ablation", f"{FC('ablation')} Ablation of the conformal selection components (GBLUP; α = {a}): score scale (raw, PEV-normalised, learned), p-value construction (clipped versus residual), weighting, calibration design (_gc = group-aware calibration) and multiplicity control (no BH).", "100%"))
 
     # ---------------------------------------------------------------- 3.5
     w_s, g_s = S.m("cs_clip_raw_w", "shift"), S.m("cs_clip_raw_gc", "shift")
     gt_s = S.m("truncation_gc", "shift")
+    gl_f, gl_p = _rem(S, "large", "cs_clip_raw_gc minus cs_clip_raw", "fdr"), _rem(S, "large", "cs_clip_raw_gc minus cs_clip_raw", "power")
+    gs_f, gs_p = _rem(S, "small", "cs_clip_raw_gc minus cs_clip_raw", "fdr"), _rem(S, "small", "cs_clip_raw_gc minus cs_clip_raw", "power")
+    wl_f, wl_p = _rem(S, "large", "cs_clip_raw_w minus cs_clip_raw", "fdr"), _rem(S, "large", "cs_clip_raw_w minus cs_clip_raw", "power")
+    gcl = _sc(S, "large", "shift", "cs_clip_raw_gc")
     t10f, t10p = _tctest(S, "tc10 vs ctl10 (raw) [fdr]"), _tctest(S, "tc10 vs ctl10 (raw) [power]")
     t25f, t25p = _tctest(S, "tc25 vs ctl25 (raw) [fdr]"), _tctest(S, "tc25 vs ctl25 (raw) [power]")
     md.append("### Remedies: weighting, group-aware calibration and targeted calibration (RQ4)\n")
     md.append(
         f"Weighted conformal selection with density ratios estimated from genomic principal components advanced no line in {S.pct('cs_clip_raw_w', 'shift', 'p_no_selection')} of the replicates under shift (power {w_s['power']:.2f}), "
-        f"because the held-out groups do not overlap the calibration lines in genotype space and the estimated weights of the candidates are large compared with the total calibration weight; under random splits "
-        f"the weighted rule was slightly less powerful than the unweighted rule ({S.sectest('cs_clip_raw_w vs cs_clip_raw [power, random]')}). Calibrating on whole groups that are disjoint from the training groups "
-        f"(group-aware calibration) raised the FDR to {S.ci('cs_clip_raw_gc', 'shift')} (power {g_s['power']:.2f}; the same group-trained model with truncation selection had an FDR of {gt_s['fdr']:.2f}), a modest "
-        f"increase in power at the cost of an FDR closer to, or above, the guarantee bound. Adding labelled candidates to the calibration set (targeted calibration) made the rule more conservative rather than more powerful: relative "
+        f"because the held-out groups do not overlap the calibration lines in genotype space and the estimated weights of the candidates are large compared with the total calibration weight; in the large panels it removed the inflation only by removing the power "
+        f"(FDR {_ci(wl_f)}, power {_ci(wl_p)} relative to the unweighted rule). Under random splits the weighted rule was slightly less powerful than the unweighted rule ({S.sectest('cs_clip_raw_w vs cs_clip_raw [power, random]')}). "
+        f"Calibrating on whole groups that are disjoint from the training groups (group-aware calibration) was the only remedy that acted on the large-panel inflation: relative to plain conformal selection it changed the FDR by {_ci(gl_f)} and the power by {_ci(gl_p)} in maize and SoyNAM, "
+        f"leaving an FDR of {gcl['fdr']:.2f} (excess over the bound {_ci(gcl, 'excess', 'excess_lo', 'excess_hi')}); the group-trained model with truncation selection still had an FDR of {gt_s['fdr']:.2f}. In the six small panels, in contrast, group-aware calibration raised the FDR by {_ci(gs_f)} "
+        f"(power {_ci(gs_p)}), because the calibration sets were then small and the rule was no longer protected by its timidity ({F('excess')}, Supplementary Table S-T27). Adding labelled candidates to the calibration set (targeted calibration) changed little: relative "
         f"to the matched control with unchanged calibration set, 10 labelled candidates changed the FDR by {t10f['mean_diff']:+.3f} (95% CI {t10f['diff_ci_lo']:+.3f} to {t10f['diff_ci_hi']:+.3f}) and the power by {t10p['mean_diff']:+.3f} "
         f"(95% CI {t10p['diff_ci_lo']:+.3f} to {t10p['diff_ci_hi']:+.3f}), and 25 labelled candidates changed the FDR by {t25f['mean_diff']:+.3f} (95% CI {t25f['diff_ci_lo']:+.3f} to {t25f['diff_ci_hi']:+.3f}) and the power by "
-        f"{t25p['mean_diff']:+.3f} (95% CI {t25p['diff_ci_lo']:+.3f} to {t25p['diff_ci_hi']:+.3f}; Table 5, Fig. 6). None of the remedies improved the power–validity trade-off relative to plain conformal selection.\n")
-    claim("R5a", "weighted CS advances nothing under shift", w_s["p_no_selection"] > 0.95, f"{w_s['p_no_selection']:.3f}")
-    claim("R5b", "group-aware calibration FDR higher than plain CS under shift", g_s["fdr"] > c_s["fdr"], f"{g_s['fdr']:.3f} > {c_s['fdr']:.3f}")
-    claim("R5c", "targeted calibration (25) does not raise power vs control", t25p["mean_diff"] <= 0.005 and t10p["mean_diff"] <= 0.005, f"{t25p['mean_diff']:.4f}, {t10p['mean_diff']:.4f}")
-    md.append(fig_block("fig09_targeted_calibration", "Figure 6. Targeted calibration under held-out groups: FDR (left) and power (right) when 10 or 25 labelled candidates are added to the calibration set (solid) or, as a control, when the same candidates are removed from evaluation but their labels are not used (dotted). Budget 0 is the plain rule.", "100%"))
+        f"{t25p['mean_diff']:+.3f} (95% CI {t25p['diff_ci_lo']:+.3f} to {t25p['diff_ci_hi']:+.3f}; {T('targeted')}, {F('targeted')}).\n")
+    claim("R5a", "weighted CS advances nothing under shift in most replicates", w_s["p_no_selection"] > 0.8, f"{w_s['p_no_selection']:.3f}")
+    claim("R5b", "group-aware calibration lowers FDR and power in large panels (CIs below 0)", gl_f["hi"] < 0 and gl_p["hi"] < 0, f"{_ci(gl_f)}; {_ci(gl_p)}")
+    claim("R5c", "group-aware calibration raises FDR in small panels (CI above 0)", gs_f["lo"] > 0, _ci(gs_f))
+    claim("R5d", "targeted calibration does not raise power vs control (CI upper bounds <= 0.005)", t25p["diff_ci_hi"] <= 0.005 and t10p["diff_ci_hi"] <= 0.005, f"{t25p['diff_ci_hi']:.4f}, {t10p['diff_ci_hi']:.4f}")
+    claim("R5e", "truncation with the group-trained model still has FDR > 2*alpha", gt_s["fdr"] > 2 * a, f"{gt_s['fdr']:.3f}")
+    md.append(fig_block("fig09_targeted_calibration", f"{FC('targeted')} Targeted calibration under held-out groups: FDR (left) and power (right) when 10 or 25 labelled candidates are added to the calibration set (solid) or, as a control, when the same candidates are removed from evaluation but their labels are not used (dotted). Budget 0 is the plain rule.", "100%"))
 
     # ---------------------------------------------------------------- 3.6
     tail_r, tail_s = _tail(S, "cs_clip_raw", "random"), _tail(S, "cs_clip_raw", "shift")
     er = _err(S, "cs_clip_raw", "shift")
+    er_r = _err(S, "cs_clip_raw", "random")
     et = _err(S, "truncation", "shift")
     md.append("### What an advanced list looks like\n")
     md.append(
         f"The FDR guarantee is an average over all replicates, including those with an empty list. Given that at least one line was advanced, the FDR of conformal selection was {S.val('cs_clip_raw', 'random', 'fdr_cond', nd=2)} under random splits "
-        f"and {S.val('cs_clip_raw', 'shift', 'fdr_cond', nd=2)} under shift (Table 2): when a list is produced it is, on average, well above α(1 − π₁), because most replicates contribute an FDP of zero through an empty list. "
+        f"and {S.val('cs_clip_raw', 'shift', 'fdr_cond', nd=2)} under shift ({T('main')}): when a list is produced it is, on average, well above α(1 − π₁), because most replicates contribute an FDP of zero through an empty list. "
         f"The FDP was above 0.5 in {100 * tail_r['frac_fdp_gt_0p5']:.0f}% (random) and {100 * tail_s['frac_fdp_gt_0p5']:.0f}% (shift) of the replicates, and its 95th percentile was {tail_r['p95']:.2f} and {tail_s['p95']:.2f} "
-        f"(Supplementary Table S-T18). False discoveries under conformal selection had lower reliability ({er['rel_fp']:.2f} versus {er['rel_tp']:.2f} for true discoveries) and a smaller standardised margin above the benchmark "
-        f"({er['margin_fp']:.2f} versus {er['margin_tp']:.2f}), as did those of truncation selection ({et['margin_fp']:.2f} versus {et['margin_tp']:.2f}; Fig. 8, Supplementary Table S-T16). Power increased with calibration set size: "
+        f"(Supplementary Table S-T18). False discoveries under conformal selection had a smaller standardised margin above the benchmark under shift "
+        f"({er['margin_fp']:.2f} versus {er['margin_tp']:.2f} for true discoveries), as did those of truncation selection ({et['margin_fp']:.2f} versus {et['margin_tp']:.2f}; {F('errors')}, Supplementary Table S-T16). "
+        f"The GBLUP reliability of the advanced lines separated false from true discoveries under random splits ({er_r['rel_fp']:.2f} versus {er_r['rel_tp']:.2f}) but not under shift ({er['rel_fp']:.2f} versus {er['rel_tp']:.2f}), "
+        f"so that reliability could not be used to flag the risky lines of a shifted list. Power increased with calibration set size: "
         f"{_power_size(S)}.\n")
     claim("R6a", "conditional FDR above bound (empty lists dilute the average)", (S.m("cs_clip_raw", "shift")["fdr_cond"] or 0) > c_s["bound"], f"{S.m('cs_clip_raw', 'shift')['fdr_cond']}")
-    claim("R6b", "false discoveries have lower reliability", er["rel_fp"] < er["rel_tp"], f"{er['rel_fp']:.3f} < {er['rel_tp']:.3f}")
-    md.append(fig_block("fig12_error_analysis", "Figure 8. Error anatomy (GBLUP, α = 0.2). Left and middle: distribution of the per-replicate false discovery proportion for replicates in which at least one line was advanced. Right: GBLUP reliability of the lines advanced by conformal selection under shift, split into false and true discoveries.", "100%"))
+    claim("R6b", "reliability separates false from true discoveries under random splits", er_r["rel_fp"] < er_r["rel_tp"], f"{er_r['rel_fp']:.3f} < {er_r['rel_tp']:.3f}")
+    claim("R6b2", "reliability does not separate them under shift (difference < 0.02)", abs(er["rel_fp"] - er["rel_tp"]) < 0.02, f"{er['rel_fp']:.3f} vs {er['rel_tp']:.3f}")
+    claim("R6b3", "false discoveries have smaller standardised margin (shift; CS and truncation)", er["margin_fp"] < er["margin_tp"] and et["margin_fp"] < et["margin_tp"], f"{er['margin_fp']:.3f}<{er['margin_tp']:.3f}")
+    md.append(fig_block("fig12_error_analysis", f"{FC('errors')} Error anatomy (GBLUP, α = 0.2). Left and middle: distribution of the per-replicate false discovery proportion for replicates in which at least one line was advanced. Right: GBLUP reliability of the lines advanced by conformal selection, split into false and true discoveries, under random splits and under shift.", "100%"))
 
-    # ---------------------------------------------------------------- 3.6b ceilings
+    # ---------------------------------------------------------------- 3.7 ceilings
     o_sr, o_ss = _oc(S, "random", "per-replicate"), _oc(S, "shift", "per-replicate")
     o_ar, o_as = _oc(S, "random", "average-FDR"), _oc(S, "shift", "average-FDR")
     k1r, k1s, k5r, k5s, k12r, k12s = (_oc(S, "random", "fixed top-1"), _oc(S, "shift", "fixed top-1"), _oc(S, "random", "fixed top-5"),
                                       _oc(S, "shift", "fixed top-5"), _oc(S, "random", "fixed top-12"), _oc(S, "shift", "fixed top-12"))
     md.append("### How much power could any rule ranking by the point prediction reach?\n")
     md.append(
-        f"Because the power of conformal selection was low, we asked what rules that rank candidates by the point prediction could reach if they were allowed to use the labels (these are oracles, not procedures; Table 6). "
+        f"Because the power of conformal selection was low, we asked what rules that rank candidates by the point prediction could reach if they were allowed to use the labels (these are oracles, not procedures; {T('oracle')}). "
         f"No fixed list length met the target: the single top-ranked candidate was a false discovery in {100 * k1r['fdr']:.0f}% (random) and {100 * k1s['fdr']:.0f}% (shift) of the replicates, "
         f"the top five in {100 * k5r['fdr']:.0f}% and {100 * k5s['fdr']:.0f}%, and the top 12 (truncation) in {100 * k12r['fdr']:.0f}% and {100 * k12s['fdr']:.0f}% of the advanced lines. Any valid rule must therefore be adaptive and often return an empty list. "
         f"If the list had to be cut so that the realised FDP of every single replicate stayed below α (strict oracle), the power would be {o_sr['power']:.2f} (random; mean list length {o_sr['mean_k']:.1f}) and {o_ss['power']:.2f} (shift; {o_ss['mean_k']:.1f}), "
@@ -266,9 +394,8 @@ def results_md(S, fig_block, table_block) -> str:
         f"(Supplementary Table S-T25).\n")
     claim("R6c", "no fixed list length k>0 met FDR<=alpha in either regime", all(_oc(S, r, "best fixed")["power"] is None for r in ("random", "shift")), f"{k1r['fdr']:.3f}, {k1s['fdr']:.3f}")
     claim("R6d", "strict oracle power is lower than average oracle power", o_sr["power"] < o_ar["power"] and o_ss["power"] < o_as["power"], f"{o_sr['power']:.3f}<{o_ar['power']:.3f}; {o_ss['power']:.3f}<{o_as['power']:.3f}")
-    claim("R6e", "conformal selection power at least half of the strict oracle under shift", c_s["power"] >= 0.5 * o_ss["power"], f"{c_s['power']:.3f} vs {o_ss['power']:.3f}")
 
-    # ---------------------------------------------------------------- 3.7
+    # ---------------------------------------------------------------- 3.8
     md.append("### Other predictive models\n")
     parts = []
     for model, nm in (("xgb", "XGBoost"), ("mlp", "the neural network")):
@@ -278,46 +405,51 @@ def results_md(S, fig_block, table_block) -> str:
             tr2 = S.m("truncation", "shift", model)
             parts.append(f"with {nm}, conformal selection had an FDR of {r1['fdr']:.2f} (random) and {r2['fdr']:.2f} (shift) with power {r1['power']:.2f} and {r2['power']:.2f}, "
                          f"PEV-normalised scores gave {p2['fdr']:.2f} and {p2['power']:.2f} under shift, and truncation selection had an FDR of {tr2['fdr']:.2f} under shift")
-    md.append("The pattern did not depend on the predictor: " + "; ".join(parts) + " (Fig. 7, Supplementary Table S-T6). Conformal selection is model-agnostic, as designed, and the ranking of the models by power followed their predictive ability.\n")
-    for model in ("xgb", "mlp"):
-        if (model, "cs_clip_raw", "shift") in S._main:
-            claim(f"R7_{model}", f"conformal FDR with {model} below the bound under shift", S.m("cs_clip_raw", "shift", model)["fdr"] <= S.m("cs_clip_raw", "shift", model)["bound"] + 0.01, f"{S.m('cs_clip_raw', 'shift', model)['fdr']:.3f}")
-    md.append(fig_block("fig10_model_comparison", "Figure 7. FDR (top) and power (bottom) of truncation selection and conformal selection for the three predictive models, under random splits (left) and held-out groups (right).", "100%"))
-
-    # ---------------------------------------------------------------- 3.8
-    qa = [(0.7, _sens_q(S, 0.7, "cs_clip_raw", "shift")), (0.9, _sens_q(S, 0.9, "cs_clip_raw", "shift"))]
-    ala = [(al, _sens_a(S, al, "cs_clip_raw", "shift")) for al in (0.05, 0.1, 0.3)]
-    md.append("### Sensitivity to the nominal level, the benchmark and the design\n")
-    md.append(
-        f"The FDR of conformal selection tracked the nominal level without exceeding the bound at α = 0.05, 0.1, 0.2 and 0.3 (shift: " + ", ".join(f"{al}: {r['fdr']:.2f}" for al, r in ala) + f"; Supplementary Fig. S-fig05, Table S-T9). "
-        f"A harder benchmark reduced power (q = 0.9: power {qa[1][1]['power']:.2f} and an empty list in {100 * qa[1][1]['p_none']:.0f}% of the replicates under shift; q = 0.7: power {qa[0][1]['power']:.2f}, empty lists {100 * qa[0][1]['p_none']:.0f}%; Supplementary Table S-T10). "
-        f"{_robust_sentence(S)}\n")
-    claim("R8a", "FDR does not exceed bound by more than 0.03 at every alpha (shift)", all(r["fdr"] <= (al * (1 - 0.2)) + 0.03 for al, r in ala), str([(al, round(r['fdr'], 3)) for al, r in ala]))
+    md.append("The pattern did not depend on the predictor in kind, although its size did: " + "; ".join(parts) + f" ({F('models')}, Supplementary Table S-T6). Conformal selection is model-agnostic, as designed; the neural network, the weakest predictor under shift, had the highest FDR under shift, "
+              f"in line with a calibration set that no longer represents the candidates.\n")
+    mlp_s, xgb_s = S.m("cs_clip_raw", "shift", "mlp"), S.m("cs_clip_raw", "shift", "xgb")
+    claim("R7a", "all three predictors: conformal FDR under random splits at or below bound + 0.03", all(S.m("cs_clip_raw", "random", m)["fdr"] <= S.m("cs_clip_raw", "random", m)["bound"] + 0.03 for m in ("gblup", "xgb", "mlp")), "")
+    claim("R7b", "neural network has higher shift FDR than GBLUP and XGBoost", mlp_s["fdr"] > c_s["fdr"] and mlp_s["fdr"] > xgb_s["fdr"], f"{mlp_s['fdr']:.3f}, {c_s['fdr']:.3f}, {xgb_s['fdr']:.3f}")
+    claim("R7c", "truncation FDR above 2*alpha for all predictors under shift", all(S.m("truncation", "shift", m)["fdr"] > 2 * a for m in ("gblup", "xgb", "mlp")), "")
+    md.append(fig_block("fig10_model_comparison", f"{FC('models')} FDR (top) and power (bottom) of truncation selection and conformal selection for the three predictive models, under random splits (left) and held-out groups (right).", "100%"))
 
     # ---------------------------------------------------------------- 3.9
+    ala = [(al, _sens_a(S, al, "cs_clip_raw", "shift"), _sens_a(S, al, "cs_clip_raw", "random")) for al in (0.05, 0.1, 0.2, 0.3)]
+    qa = {qq: (_sens_q(S, qq, "cs_clip_raw", "shift"), _sens_q(S, qq, "cs_clip_raw", "random")) for qq in (0.7, 0.8, 0.9)}
+    md.append("### Sensitivity to the nominal level, the benchmark and the design\n")
+    md.append(
+        f"The FDR of conformal selection rose with the nominal level without a change of pattern (random splits / shift: " + ", ".join(f"α = {al}: {r2['fdr']:.2f} / {r1['fdr']:.2f}" for al, r1, r2 in ala) +
+        f"; Supplementary Table S-T9), and at every level it stayed below that of truncation selection ({S.fdr('truncation', 'random')} / {S.fdr('truncation', 'shift')}). "
+        f"A harder benchmark reduced power and increased the share of empty lists (q = 0.9: power {qa[0.9][0]['power']:.2f} and empty lists in {100 * qa[0.9][0]['p_none']:.0f}% of the replicates under shift; q = 0.7: power {qa[0.7][0]['power']:.2f}, empty lists {100 * qa[0.7][0]['p_none']:.0f}%; Supplementary Table S-T10). "
+        f"{_robust_sentence(S)}\n")
+    claim("R8a", "FDR of CS stays below that of truncation at every alpha in both regimes", all(max(r1["fdr"], r2["fdr"]) < S.m("truncation", "random")["fdr"] for al, r1, r2 in ala), "")
+    claim("R8b", "FDR increases with alpha (random)", all(ala[i][2]["fdr"] < ala[i + 1][2]["fdr"] for i in range(3)), "")
+    claim("R8c", "power lower for q=0.9 than q=0.7 (shift)", qa[0.9][0]["power"] < qa[0.7][0]["power"], "")
+
+    # ---------------------------------------------------------------- 3.10
     ext = _ext(S)
     if ext:
         idx = {(r["method"], r["regime"]): r for r in ext["main"]}
-        xr_, sr_ = idx[("xcs_raw", "random")], idx[("scs_raw", "random")]
+        xr_, sr2 = idx[("xcs_raw", "random")], idx[("scs_raw", "random")]
         xs_, ss_ = idx[("xcs_raw", "shift")], idx[("scs_raw", "shift")]
         tt = {t["name"]: t for t in ext["tests"]}
         md.append("### Exploratory extension: cross-fitted conformal selection\n")
         md.append(
-            f"Because a single split leaves only about a third of the labels for calibration, we added a cross-fitted rule after the main results were known (post hoc; Table 7, Fig. 9). Relative to the matched split rule with the same benchmark and truth, "
-            f"cross-fitting changed the FDR from {ss_['fdr']:.2f} to {xs_['fdr']:.2f} and the power from {ss_['power']:.2f} to {xs_['power']:.2f} under shift, and the FDR from {sr_['fdr']:.2f} to {xr_['fdr']:.2f} and the power from {sr_['power']:.2f} to {xr_['power']:.2f} "
-            f"under random splits; empty lists changed from {100 * ss_['p_no_selection']:.0f}% to {100 * xs_['p_no_selection']:.0f}% (shift) and from {100 * sr_['p_no_selection']:.0f}% to {100 * xr_['p_no_selection']:.0f}% (random). "
+            f"Because a single split leaves only about a third of the labels for calibration, we added a cross-fitted rule after the main results were known (post hoc; {T('extension')}, {F('extension')}). Relative to the matched split rule with the same benchmark and truth, "
+            f"cross-fitting changed the FDR from {ss_['fdr']:.2f} to {xs_['fdr']:.2f} and the power from {ss_['power']:.2f} to {xs_['power']:.2f} under shift, and the FDR from {sr2['fdr']:.2f} to {xr_['fdr']:.2f} and the power from {sr2['power']:.2f} to {xr_['power']:.2f} "
+            f"under random splits; empty lists changed from {100 * ss_['p_no_selection']:.0f}% to {100 * xs_['p_no_selection']:.0f}% (shift) and from {100 * sr2['p_no_selection']:.0f}% to {100 * xr_['p_no_selection']:.0f}% (random). "
             f"The paired differences (cross-fitted minus split) were {_t(tt, 'xcs_raw vs scs_raw [power, shift]')} for power and {_t(tt, 'xcs_raw vs scs_raw [fdr, shift]')} for FDR under shift. The cross-fitted rule therefore {ext_phrase(S, ext)}; it did not "
             f"provide the hoped-for gain in power. No finite-sample guarantee is claimed for it; relative to the bound α(1 − π₁) its FDR was "
             f"{_t(tt, 'FDR - alpha(1-pi1): xcs_raw [shift]')} under shift and {_t(tt, 'FDR - alpha(1-pi1): xcs_raw [random]')} under random splits.\n")
         claim("R9a", "cross-fitting does not raise power under shift (CI upper bound <= 0.01)", tt["xcs_raw vs scs_raw [power, shift]"]["diff_ci_hi"] <= 0.01, f"{tt['xcs_raw vs scs_raw [power, shift]']['diff_ci_hi']:.4f}")
-        md.append(fig_block("fig16_extension_crossfit", "Figure 9. Exploratory cross-fitted conformal selection compared with the matched split rules, plug-in and truncation selection (benchmark from all pool labels); GBLUP, α = 0.2. Left pair: FDR; right pair: power.", "100%"))
+        md.append(fig_block("fig16_extension_crossfit", f"{FC('extension')} Exploratory cross-fitted conformal selection compared with the matched split rules, plug-in and truncation selection (benchmark from all pool labels); GBLUP, α = 0.2. Left pair: FDR; right pair: power.", "100%"))
 
-    # ---------------------------------------------------------------- 3.10
+    # ---------------------------------------------------------------- 3.11
     ef = pd.DataFrame(st["efficiency_by_panel"])
     big = ef.sort_values("n_train").iloc[-1]
     md.append("### Computational cost\n")
     md.append(
-        f"Computing the prediction-error variances added a median of {1000 * ef.t_pev.median():.0f} ms per task (largest panel, {big['panel']}, n_train ≈ {big['n_train']:.0f}: {big['t_pev']:.2f} s) on top of the GBLUP fit "
+        f"Computing the prediction-error variances added a median of {1000 * ef.t_pev.median():.0f} ms per task (largest panel, {big['panel']}, n_train ≈ {big['n_train']:,.0f}: {big['t_pev']:.2f} s) on top of the GBLUP fit "
         f"({ef.t_gblup_fit.median():.2f} s median; {big['t_gblup_fit']:.1f} s for {big['panel']}); the learned scale needed {ef.t_learned_scale.median():.2f} s, and fitting XGBoost or the neural network took {ef.t_xgb_fit.median():.1f} s and {ef.t_mlp_fit.median():.1f} s (medians; "
         f"Supplementary Table S-T19). The conformal step itself (all rules, all α and q) cost {ef.t_select.median():.2f} s per task. The whole study ran on CPUs only.\n")
     return "\n".join(md)
@@ -341,7 +473,7 @@ def _power_size(S) -> str:
     from scipy.stats import spearmanr
     rho, p = spearmanr(h.n_cal, h.power)
     lo, hi = h.sort_values("n_cal").iloc[0], h.sort_values("n_cal").iloc[-1]
-    return (f"across panels, power under random splits was {lo['power']:.2f} for {lo['panel']} (median calibration size {lo['n_cal']:.0f}) and {hi['power']:.2f} for {hi['panel']} ({hi['n_cal']:.0f}; Spearman ρ = {rho:.2f} over {len(h)} panels, "
+    return (f"across panels, power under random splits was {lo['power']:.2f} for {lo['panel']} (median calibration size {lo['n_cal']:.0f}) and {hi['power']:.2f} for {hi['panel']} ({hi['n_cal']:,.0f}; Spearman ρ = {rho:.2f} over {len(h)} panels, "
             f"descriptive; Supplementary Table S-T8)")
 
 
@@ -355,7 +487,7 @@ def _robust_sentence(S) -> str:
         return ""
     ref = d[d.design.str.startswith("main")].iloc[0]
     bits = "; ".join(f"{r.design}: FDR {r.fdr:.2f}, power {r.power:.2f}, empty {100 * r.p_none:.0f}%" for r in d.itertuples() if not r.design.startswith("main"))
-    return (f"Design changes left the conclusions unchanged (shift, conformal selection with raw scores; reference FDR {ref.fdr:.2f}, power {ref.power:.2f}, empty {100 * ref.p_none:.0f}%; {bits}; Table S-T24).")
+    return (f"Design changes in the six small panels (GBLUP, 3 traits) left their picture unchanged (shift, conformal selection with raw scores; reference FDR {ref.fdr:.2f}, power {ref.power:.2f}, empty {100 * ref.p_none:.0f}%; {bits}; Supplementary Table S-T24).")
 
 
 # ------------------------------------------------------------------------------------------------------------------------------
@@ -363,61 +495,68 @@ def discussion_md(S) -> str:
     a = S.cfg_a
     c_r, c_s = S.m("cs_clip_raw", "random"), S.m("cs_clip_raw", "shift")
     t_r, t_s = S.m("truncation", "random"), S.m("truncation", "shift")
-    l_r, l_s = S.m("cs_clip_learned", "random"), S.m("cs_clip_learned", "shift")
+    l_s = S.m("cs_clip_learned", "shift")
     p_s = S.m("cs_clip_pev", "shift")
     pr_r, pr_s = _pred(S, "gblup", "random"), _pred(S, "gblup", "shift")
+    lg, sm = _sc(S, "large", "shift", "cs_clip_raw"), _sc(S, "small", "shift", "cs_clip_raw")
+    lr = _sc(S, "large", "random", "cs_clip_raw")
+    gl_f, gl_p = _rem(S, "large", "cs_clip_raw_gc minus cs_clip_raw", "fdr"), _rem(S, "large", "cs_clip_raw_gc minus cs_clip_raw", "power")
+    gcl = _sc(S, "large", "shift", "cs_clip_raw_gc")
     ext = _ext(S)
     o_ss, o_as = _oc(S, "shift", "per-replicate"), _oc(S, "shift", "average-FDR")
+    sup, nc = _ncal_story(S)
     h1 = S.prim["C1"]["mean_diff"] < 0 and c_r["fdr"] <= c_r["bound"]
     h2 = S.prim["C2"]["mean_diff"] > 0
     h3 = S.prim["C3"]["mean_diff"] < 0 and S.prim["C4"]["mean_diff"] >= 0
     claim("D1", "H1 supported, H2 and H3 not supported", h1 and not h2 and not h3, f"C1 {S.prim['C1']['mean_diff']:.3f}, C2 {S.prim['C2']['mean_diff']:.3f}, C3 {S.prim['C3']['mean_diff']:.4f}")
-    claim("D2", "learned scale gives higher power than raw under shift with FDR below alpha", l_s["power"] > c_s["power"] and l_s["fdr"] < a, f"{l_s['power']:.3f}>{c_s['power']:.3f}; FDR {l_s['fdr']:.3f}")
     md = ["## Discussion\n"]
     md.append(
         f"We asked whether conformal selection, a method with a finite-sample FDR guarantee under exchangeability, keeps its promise when the candidates are less related to the labelled lines than a random hold-out, and whether a quantitative-genetics "
-        f"measure of prediction reliability can help. On eight real panels the answers are: yes in practice, at a steep price in power; and no, PEV normalisation brought no measurable gain. Of the three pre-specified hypotheses, one (H1, validity under exchangeable splits) "
-        f"was supported and two (H2, inflation under shift; H3, benefit of PEV normalisation) were not, and we report these refutations as results rather than as failures to be repaired.\n")
+        f"measure of prediction reliability can help. On eight real panels the answers depend on how much calibration data there is. With the few hundred labelled lines of the small panels, conformal selection was safe and timid: its FDR under shift stayed below the bound, and most replicates "
+        f"returned an empty list. With the thousands of lines of maize and SoyNAM it was no longer timid, and under relatedness shift its FDR rose above the bound and, on average, towards the nominal level. PEV normalisation did not help in either case. Of the three pre-specified hypotheses, one (H1, validity under exchangeable splits) "
+        f"was supported and two (H2, inflation under shift, in its pooled form; H3, benefit of PEV normalisation) were not; the post hoc stratification qualifies the first of these refutations, and we report both.\n")
     md.append(
         f"**What the breeder gains.** Truncation selection, the standard practice, advanced lists in which {100 * t_r['fdr']:.0f}% (exchangeable) to {100 * t_s['fdr']:.0f}% (shifted) of the lines did not exceed the benchmark. For a programme that must "
-        f"pay for the next stage per line, that is a large waste that is rarely quantified. Conformal selection reduced it to {100 * c_r['fdr']:.0f}–{100 * c_s['fdr']:.0f}% and the reduction did not require a well-specified model: it held for GBLUP, "
-        f"XGBoost and a neural network alike. The guarantee is a statement about an average over the randomness of the data; our measurements show that, at least on these panels and with these shifts, it was not overturned by the relatedness shift.\n")
+        f"pay for the next stage per line, that is a large waste that is rarely quantified. Conformal selection reduced it to {100 * c_r['fdr']:.0f}% under exchangeability and to {100 * sm['fdr']:.0f}–{100 * lg['fdr']:.0f}% under shift, and the reduction did not require a well-specified model: it held for GBLUP, "
+        f"XGBoost and a neural network alike.\n")
     md.append(
-        f"**Why the shift did not inflate errors.** Under held-out groups, the accuracy of the predictions dropped from r = {pr_r['r_test']:.2f} to {pr_s['r_test']:.2f}, yet FDR did not rise above the bound. The data point to a fail-safe response rather than to robustness of the "
-        f"p-values themselves: the candidates' predictions regress towards the mean, so fewer of them clear the calibrated margin, and the rule advances fewer lines (empty lists rose from {100 * c_r['p_no_selection']:.0f}% to "
-        f"{100 * c_s['p_no_selection']:.0f}% of the replicates). Truncation selection has no such valve. We caution against generalising: our shifts are shifts in relatedness inside a panel (families, tester groups, genomic clusters), not shifts in environment, "
-        f"management or selection history, and {100 * c_s['frac_units_over_alpha']:.0f}% of the held-out units had a mean FDP above α (partly Monte-Carlo noise from few replicates per unit), so the guarantee should not be read unit by unit. Barber et al. [-@barber2023] bound the coverage gap of conformal "
-        f"prediction under non-exchangeability by the distance between calibration and test distributions; our empirical finding is that, on real panels, the realised gap in error rate was small relative to the conservativeness of the procedure, not that the gap is absent.\n")
+        f"**Why the small panels hid the inflation, and why it appeared in the large ones.** The conformal p-value of a candidate is bounded below by 1/(n_cal + 1), and the Benjamini–Hochberg step needs several candidates with very small p-values to advance anything. "
+        f"With 85–230 calibration lines, a 60-candidate list and α = {a} this is a high bar, and when relatedness shift degrades the predictions the rule simply advances fewer lines (empty lists rose from {100 * _sc(S, 'small', 'random', 'cs_clip_raw')['p_none']:.0f}% to {100 * sm['p_none']:.0f}% in the small panels). "
+        f"This fail-safe is a by-product of low power rather than a property of the p-values. With more than 1,300 calibration lines the rule advanced lines in most replicates, and the mismatch between the calibration nulls and the candidates' nulls became visible. "
+        f"{nc} We stress that panel size is confounded with species, marker density and the kind of shift (families and testers in the large panels), although the k-means cluster shift, which is defined identically in all panels, gave the largest inflation in maize. "
+        f"Barber et al. [-@barber2023] bound the coverage gap of conformal prediction under non-exchangeability by the distance between calibration and test distributions; the large panels show that, for selection decisions, the gap can reach the nominal level when power is non-trivial.\n")
     md.append(
         f"**Why PEV normalisation did not help.** The motivation was sound: PEV rises as candidates become less related to the training set, which is what happened (+{100 * (pr_s['pev_ratio'] - 1):.0f}% under shift). But the within-task spread of the predictive SD among candidates is small "
-        f"(coefficient of variation {_cv(S, 'shift'):.2f}), so the normalised margin differs little from the raw margin and neither ranking nor p-values change materially. Mixed-model theory describes how the average uncertainty changes with relatedness; the conformal calibration "
-        f"already absorbs that average through the calibration residuals. A learned, relatedness-based scale did increase power under shift ({l_s['power']:.2f} versus {c_s['power']:.2f}) at an FDR of {l_s['fdr']:.2f}, below α but close to the guarantee bound, which suggests that a per-line scale is useful only when it is "
-        f"fitted to the residuals that matter instead of derived from the model.\n")
+        f"(coefficient of variation {_cv(S, 'shift'):.2f}), so the normalised margin differs little from the raw margin and neither ranking nor p-values change materially, and the PEV ratio did not predict which units were inflated. Mixed-model theory describes how the average uncertainty changes with relatedness; the conformal calibration "
+        f"already absorbs the average through the calibration residuals, but not the difference between the calibration lines and the held-out group. A learned, relatedness-based scale did increase power under shift ({l_s['power']:.2f} versus {c_s['power']:.2f}), but at an FDR of {l_s['fdr']:.2f}, above the nominal level.\n")
     md.append(
-        f"**Power and empty lists.** The dominant limitation is power. A conformal p-value cannot be smaller than 1/(n_cal + 1), so with m candidates and level α the Benjamini–Hochberg step needs several candidates with very small p-values at the same time; "
-        f"with 60 candidates, α = {a} and calibration sets of a few hundred lines this is a high bar, and the Gaussian plug-in rule, which does not use calibration data, was even more conservative. The power we measured ({100 * c_r['power']:.0f}% random, {100 * c_s['power']:.0f}% shift) is "
+        f"**Power and empty lists.** The dominant limitation in the small panels is power. The power we measured ({100 * c_r['power']:.0f}% random, {100 * c_s['power']:.0f}% shift) is "
         f"in line with what prediction accuracies of r ≈ {pr_r['r_test']:.1f} allow for a threshold at the 80th percentile [@daetwyler2008]. The oracle analysis separates what is imposed by the predictions from what is due to estimation: no fixed list length reaches the target, and a rule that could cut the list so that "
         f"every replicate had a realised FDP below α would still reach only {o_ss['power']:.2f} power under shift, close to what conformal selection achieves ({c_s['power']:.2f}); only an oracle that knows the labels well enough to place long lists in the replicates where the ranking is accurate could reach {o_as['power']:.2f}. "
-        f"Kumar et al. [-@kumar2026] had already noted, in simulation, that the rule often advanced no line; our results show that this is not a simulation artefact but the typical outcome on real panels. "
+        f"Kumar et al. [-@kumar2026] had already noted, in simulation, that the rule often advanced no line; our results show that this is not a simulation artefact but the typical outcome on real panels with a few hundred lines. "
         f"The FDR guarantee also averages over empty lists: given that a list was produced, its realised FDP was {S.val('cs_clip_raw', 'shift', 'fdr_cond', nd=2)} on average, which a user should know before relying on a non-empty list.\n")
     md.append(
-        f"**Remedies.** Density-ratio weighting cannot work without overlap, and genetically distinct held-out groups do not overlap; the weighted rule consequently advanced nothing under shift. Group-aware calibration and targeted labels, the two practical routes a breeder could take "
-        f"[@rincent2012; @akdemir2019], did not improve the trade-off in our experiments. Varying the calibration share of the labelled pool and the candidate cap left the conclusions unchanged (Supplementary Table S-T24), which is expected because a larger calibration share takes labels away from the predictor. " + (
+        f"**Remedies.** Density-ratio weighting cannot work without overlap, and genetically distinct held-out groups do not overlap; the weighted rule consequently advanced nothing under shift. Targeted labels [@rincent2012; @isidro2015] did not improve the trade-off. "
+        f"Group-aware calibration, in which the calibration lines are whole groups that are disjoint from the training groups, mimics the deployment situation in the same way as blocked cross-validation does for genomic prediction [@akdemir2019]; in the large panels it lowered the FDR by {abs(gl_f['mean_diff']):.2f} to {gcl['fdr']:.2f} "
+        f"(bound {gcl['bound']:.2f}) at a cost of {abs(gl_p['mean_diff']):.2f} in power. It needs labelled groups that are distant from the training groups, which a breeder may not have, and it hurt in the small panels, where the calibration sets became too small. " + (
             f"The post hoc cross-fitted rule, which uses all labels for both training and calibration, {ext_phrase(S, ext)}; it is exploratory, carries no finite-sample guarantee and was proposed after the main results were seen. " if ext else "") +
-        f"We therefore have no evidence that the calibration design is the lever for power. What did raise power at a tolerable FDR was a better-adapted score (the learned scale), so that improvements are more likely to come from the ranking than from the calibration scheme; this remains to be tested on more panels.\n")
+        f"Varying the calibration share of the pool and the candidate cap in the small panels left their conclusions unchanged (Supplementary Table S-T24).\n")
     md.append(
         f"**Limitations.** (i) The ground truth for a candidate is its observed phenotype (a line mean), not its unobserved genetic value; the error rate we measure is the one a breeder experiences in the next trial, but it includes measurement error. (ii) Units (panel × trait × group) share genotypes and traits and are "
-        f"not independent; we therefore rely on panel-clustered intervals, and p-values are indicative. (iii) Most panels are small (324–926 lines), only maize and SoyNAM exceed 4,000, and the shifts were defined within panels; the findings need confirmation on multi-environment and multi-cycle data. (iv) XGBoost and the neural network were "
-        f"tuned minimally on purpose, so that differences among predictors are not the focus; their accuracy is at most indicative. (v) The weighted rule uses estimated weights, so no finite-sample guarantee holds for it. (vi) The cross-fitted rule and the oracle analysis are post hoc. "
-        f"(vii) The operating point (α = {a}, 80th percentile, at most {S.m_cap} candidates) is only one of many a breeder might use; Supplementary Tables S-T9, S-T10 and S-T24 vary it. (viii) The study measures realised error rates on public panels; it does not demonstrate gains in genetic progress.\n")
+        f"not independent; we therefore rely on clustered intervals, and p-values are indicative. (iii) Only two panels are large, so the size effect rests on maize and SoyNAM and is confounded with species and with the type of shift; the calibration-size experiment addresses this only within these panels. (iv) The shifts were defined within panels; the findings need confirmation on multi-environment and multi-cycle data. (v) XGBoost and the neural network were "
+        f"tuned minimally on purpose, so that differences among predictors are not the focus. (vi) The weighted rule uses estimated weights, so no finite-sample guarantee holds for it. (vii) The stratification by panel size, the calibration-size experiment, the oracle analysis and the cross-fitted rule are post hoc. "
+        f"(viii) The operating point (α = {a}, 80th percentile, at most {S.m_cap} candidates) is only one of many a breeder might use; Supplementary Tables S-T9, S-T10 and S-T24 vary it. (ix) The study measures realised error rates on public panels; it does not demonstrate gains in genetic progress.\n")
     md.append(
         f"**Relation to earlier work.** Kumar et al. [-@kumar2026] introduced split-conformal intervals and conformal p-values for genomic prediction on simulated data; we extend that to real panels and to relatedness shift, add the FDR-controlled selection that Jin and Candès "
         f"[-@jin2023] proposed to a plant-breeding setting and evaluate the weighted version [@jin2025] and several remedies. For human polygenic scores, calibrated intervals have been studied across ancestry groups [@hou2024]; the analogue for crop selection decisions "
         f"has, to our knowledge, not been measured on real panels, but absence from our literature search is not proof of absence.\n")
     md.append(
-        f"## Conclusions\n\nOn eight real genotype–phenotype panels, conformal selection controlled the false discovery rate of advancement decisions at the nominal level, including when the candidates were less related to the labelled lines than a random hold-out, "
-        f"whereas truncation selection advanced mostly lines that did not exceed the benchmark. The control was bought with power: most replicates yielded an empty list, and non-empty lists were far from error-free. Normalising by the prediction-error variance, density-ratio weighting, "
-        f"group-aware calibration, targeted labelling and cross-fitting did not improve on the plain rule; breeders who need non-empty lists should expect to relax the nominal level or the benchmark, or to invest in better predictions rather than in calibration design.\n")
+        f"## Conclusions\n\nOn eight real genotype–phenotype panels, conformal selection controlled the false discovery rate of advancement decisions at the nominal level under exchangeable splits, whereas truncation selection advanced mostly lines that did not exceed the benchmark. "
+        f"The control was bought with power, and most replicates yielded an empty list in the small panels. Under relatedness shift the guarantee could not be trusted once calibration data were plentiful: in maize and SoyNAM the FDR rose above the bound, normalising by the prediction-error variance "
+        f"did not prevent this, and only group-aware calibration reduced it, at a cost in power. Breeders who want to use conformal selection should calibrate on groups that resemble the deployment situation and should expect to relax the nominal level or the benchmark if they need non-empty lists.\n")
+    claim("D2", "learned scale gives higher power than raw under shift with FDR above alpha", l_s["power"] > c_s["power"] and l_s["fdr"] > a, f"{l_s['power']:.3f}>{c_s['power']:.3f}; FDR {l_s['fdr']:.3f}")
+    claim("D3", "small-panel empty lists rise under shift", sm["p_none"] > _sc(S, "small", "random", "cs_clip_raw")["p_none"], f"{sm['p_none']:.3f}")
+    claim("D4", "group-aware calibration brings large-panel FDR to within 0.03 of the bound", gcl["fdr"] <= gcl["bound"] + 0.03, f"{gcl['fdr']:.3f} vs {gcl['bound']:.3f}")
     return "\n".join(md)
 
 

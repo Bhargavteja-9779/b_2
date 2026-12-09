@@ -70,6 +70,25 @@ def boot_mean(u: pd.DataFrame, col: str, B: int, seed: int = 1) -> tuple[float, 
     return est, float(lo), float(hi)
 
 
+def boot_cluster(u: pd.DataFrame, col: str, B: int, cluster: list[str], seed: int = 1) -> tuple[float, float, float]:
+    """Mean over units with a one-stage cluster bootstrap (clusters = e.g. held-out groups, whose units share the candidates)."""
+    u = u.dropna(subset=[col])
+    if len(u) == 0:
+        return (np.nan, np.nan, np.nan)
+    rng = np.random.default_rng(seed)
+    parts = [v[col].values for _, v in u.groupby(cluster)]
+    est = float(u[col].mean())
+    sums = np.array([p.sum() for p in parts])
+    cnt = np.array([len(p) for p in parts])
+    k = len(parts)
+    means = np.empty(B)
+    for b in range(B):
+        i = rng.integers(0, k, k)
+        means[b] = sums[i].sum() / cnt[i].sum()
+    lo, hi = np.percentile(means, [2.5, 97.5])
+    return est, float(lo), float(hi)
+
+
 def holm(pvals: list[float]) -> list[float]:
     m = len(pvals)
     order = np.argsort(pvals)
@@ -242,6 +261,20 @@ def run_statistics(rows: pd.DataFrame, task: pd.DataFrame, ranking: pd.DataFrame
                 rho, p = spearmanr(ok[feat], ok["inflation"])
                 mech.append(dict(method=meth, feature=feat, n=len(ok), spearman=float(rho), p=float(p)))
     res["mechanism"] = mech
+    # post hoc: the same associations within panel size classes (the pooled association is confounded by panel size)
+    mech_c = []
+    ncal_p = task[task.model == "gblup"].groupby("panel").n_cal.median()
+    for meth in ("cs_clip_raw", "truncation"):
+        s = main[(main.method == meth) & (main.regime == "shift")].merge(gk, on=UNIT, suffixes=("", "_t"))
+        s["inflation"] = s.fdr - s.bound
+        s["size_class"] = s.panel.map(lambda p_: "large" if ncal_p[p_] >= 1000 else "small")
+        for sc, g in s.groupby("size_class"):
+            for feat in ("gap", "pev_ratio", "acc_drop"):
+                ok = g[[feat, "inflation"]].dropna()
+                if len(ok) >= 8:
+                    rho, pv = spearmanr(ok[feat], ok["inflation"])
+                    mech_c.append(dict(method=meth, size_class=sc, feature=feat, n=len(ok), spearman=float(rho), p=float(pv)))
+    res["mechanism_by_class"] = mech_c
     res["mechanism_units"] = gk.to_dict("records")
 
     # ---- ranking quality of the scores (AUC / AP)
@@ -297,6 +330,36 @@ def run_statistics(rows: pd.DataFrame, task: pd.DataFrame, ranking: pd.DataFrame
         per_task["cv"] = per_task.sd_std / per_task.sd_mean
         res["predictive_sd_cv"] = [dict(regime=r, mean_cv=float(s.cv.mean()), median_cv=float(s.cv.median()), n_tasks=len(s))
                                    for r, s in per_task.groupby("regime")]
+    # ---- post hoc stratified analysis: panel size class and scheme (group-clustered bootstrap); remedy effects within strata
+    ncal = task[task.model == "gblup"].groupby("panel").n_cal.median()
+    cls = {p: ("large (median n_cal >= 1000)" if v >= 1000 else "small (median n_cal < 250)") for p, v in ncal.items()}
+    strat, gce = [], []
+    mm = main.copy()
+    mm["size_class"] = mm.panel.map(cls)
+    mm["excess"] = mm.fdr - mm.bound
+    S_METHODS = ["truncation", "bayes_fdr_pev", "cs_clip_raw", "cs_clip_pev", "cs_clip_learned", "cs_clip_raw_w", "cs_clip_raw_gc", "truncation_gc"]
+    for meth in S_METHODS:
+        for kind, keys in (("size class", ["size_class", "regime"]), ("panel and scheme", ["panel", "scheme"])):
+            for k_, g in mm[mm.method == meth].groupby(keys):
+                cl = ["panel", "trait"] if k_[-1] == "random" or (kind == "size class" and k_[1] == "random") else ["panel", "scheme", "group"]
+                e = boot_cluster(g, "excess", B, cl)
+                f = boot_cluster(g, "fdr", B, cl)
+                strat.append(dict(kind=kind, stratum=" / ".join(map(str, k_)), method=meth, n_units=len(g), n_panels=int(g.panel.nunique()),
+                                  fdr=f[0], fdr_lo=f[1], fdr_hi=f[2], excess=e[0], excess_lo=e[1], excess_hi=e[2], bound=float(g.bound.mean()),
+                                  power=float(g.power.mean()), p_none=float(g.p_none.mean()),
+                                  frac_over_alpha=float((g.fdr > a0).mean())))
+    res["stratified"] = strat
+    for ref, alt in (("cs_clip_raw", "cs_clip_raw_gc"), ("cs_clip_raw", "cs_clip_raw_w"), ("cs_clip_raw", "cs_clip_pev"), ("cs_clip_raw", "cs_clip_learned")):
+        sh = mm[mm.regime == "shift"]
+        x = sh[sh.method == ref].merge(sh[sh.method == alt], on=UNIT + ["size_class"], suffixes=("_a", "_b"))
+        for sc, g in list(x.groupby("size_class")) + [("all panels", x)]:
+            for col in ("fdr", "power"):
+                d = g.assign(d=g[f"{col}_b"] - g[f"{col}_a"])
+                cl = ["panel", "scheme", "group"]
+                m_, lo, hi = boot_cluster(d, "d", B, cl)
+                gce.append(dict(stratum=sc, comparison=f"{alt} minus {ref}", metric=col, n_units=len(g), mean_diff=m_, lo=lo, hi=hi))
+    res["remedy_effects_by_class"] = gce
+
     # ---- oracle ceilings for any rule that ranks candidates by the point prediction (uses labels: NOT a valid procedure)
     if len(cands):
         res["oracle_ceiling"] = oracle_ceiling(cands, a0)

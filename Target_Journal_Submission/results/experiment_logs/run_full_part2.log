@@ -2,3 +2,36 @@
 [tasks] 50/480  {'done': 50, 'cached': 0, 'skipped': 0, 'error': 0}  391s
 [tasks] 100/480  {'done': 100, 'cached': 0, 'skipped': 0, 'error': 0}  696s
 [tasks] 150/480  {'done': 150, 'cached': 0, 'skipped': 0, 'error': 0}  1010s
+[tasks] 200/480  {'done': 200, 'cached': 0, 'skipped': 0, 'error': 0}  1344s
+[tasks] 250/480  {'done': 250, 'cached': 0, 'skipped': 0, 'error': 0}  1809s
+[tasks] 300/480  {'done': 300, 'cached': 0, 'skipped': 0, 'error': 0}  2240s
+[tasks] 350/480  {'done': 350, 'cached': 0, 'skipped': 0, 'error': 0}  2741s
+[tasks] 400/480  {'done': 400, 'cached': 0, 'skipped': 0, 'error': 0}  3247s
+[tasks] 450/480  {'done': 450, 'cached': 0, 'skipped': 0, 'error': 0}  3697s
+[tasks] 480/480  {'done': 480, 'cached': 0, 'skipped': 0, 'error': 0}  4065s
+== collecting
+{'rows': (1580256, 16), 'task': (7110, 38), 'ranking': (49770, 11), 'candidates': (412632, 18), 'skipped': (0, 0)}
+== statistics
+== tables
+Traceback (most recent call last):
+  File "/home/user/b_2/Target_Journal_Submission/code/run_all.py", line 86, in <module>
+    raise ModuleNotFoundError("visualization skipped (--no-viz)")
+    
+  File "/home/user/b_2/Target_Journal_Submission/code/run_all.py", line 75, in main
+    return
+  File "/home/user/b_2/Target_Journal_Submission/code/src/csel/visualization/tables.py", line 135, in make_tables
+    bp.rename(columns={"panel": "Panel", "regime": "Regime", "n_units": "Units", "fdr": "FDR", "power": "Power", "p_none": "P(no selection)", "pi1": "Positive fraction",
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       "n_cal": "Median n_cal", "n_train": "Median n_train"})
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      [["Panel", "Median n_train", "Median n_cal", "Regime", "Method", "Units", "FDR", "Power", "P(no selection)", "Positive fraction"]].round(3))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/frame.py", line 4384, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 6302, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 6355, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['Median n_train', 'Median n_cal'] not in index"

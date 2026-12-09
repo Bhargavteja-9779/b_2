@@ -35,5 +35,10 @@ for nm, sz in (("Title", 16), ("Heading 1", 14), ("Heading 2", 12), ("Heading 3"
 for nm in ("Table Caption", "Image Caption", "Caption"):
     font(by[nm], 10, italic=False)
 font(by["Table"], 9)
+font(by["Compact"], 8)
+from docx.shared import Cm
+for sec in d.sections:
+    sec.page_width, sec.page_height = Cm(21.0), Cm(29.7)
+    sec.left_margin = sec.right_margin = sec.top_margin = sec.bottom_margin = Cm(2.54)
 d.save("reference.docx")
 print("reference.docx written")

@@ -30,38 +30,45 @@ def fig_block(name: str, caption: str, width: str = "100%") -> str:
     return f"![{caption}]({f}){{width={width}}}\n"
 
 
-def table_block(name: str, caption: str, cols: list[str] | None = None, max_rows: int | None = None, float_fmt: str = "g") -> str:
+def table_block(name: str, caption: str, cols: list[str] | None = None, max_rows: int | None = None, float_fmt: str = "g", where: dict | None = None) -> str:
     import pandas as pd
     f = ROOT / "tables" / f"{name}.csv"
     assert f.exists(), f"missing table {f}"
     df = pd.read_csv(f)
+    for col, vals in (where or {}).items():
+        df = df[df[col].isin(vals)]
+        assert len(df), f"row filter {col}={vals} removed every row of {name}"
     if cols:
         df = df[cols]
     if max_rows:
         df = df.head(max_rows)
+    # display-only shortening (filters above use the original CSV labels)
+    rg = {"Exchangeable (random split)": "Random split", "Covariate shift (held-out group)": "Held-out group"}
+    for c in ("Regime",):
+        if c in df.columns:
+            df[c] = df[c].replace(rg)
+    if "Stratum" in df.columns:
+        df["Stratum"] = (df["Stratum"].astype(str).str.replace("large (median n_cal >= 1000)", "Large panels", regex=False)
+                         .str.replace("small (median n_cal < 250)", "Small panels", regex=False)
+                         .str.replace("/ random", "/ random split", regex=False).str.replace("/ shift", "/ held-out group", regex=False))
+    df = df.rename(columns={"Guarantee bound alpha(1-pi1)": "Bound α(1−π₁)", "FDR given >=1 selection": "FDR if ≥1 selected", "Mean no. selected": "Mean no. selected",
+                            "P(no selection)": "P(empty list)", "Rule (uses the labels; not a valid procedure)": "Rule (uses labels)"})
+    for c in df.columns:
+        if df[c].dtype.kind == "f":
+            dec = 1 if str(c).startswith("Mean ") else 3
+            df[c] = df[c].map(lambda v, d=dec: "" if v != v else f"{v:.{d}f}")
     df = df.fillna("")
     return f"Table: {caption}\n\n" + df.to_markdown(index=False) + "\n"
 
 
-MAIN_TABLES = [  # (file, caption, columns)
-    ("T1_dataset_summary", "Table 1. Panels analysed. n_train, n_cal and n_test are medians over tasks of the training, calibration and candidate set sizes.",
-     ["Panel", "Species", "Genotyped lines (n)", "Markers (GRM)", "Traits analysed", "Median n_train", "Median n_cal", "Median n_test"]),
-    ("T2_main_results_gblup", "Table 2. Main results (GBLUP; α = 0.2; benchmark = training 80th percentile). FDR and power are means over units (panel × trait × group) with panel-clustered 95% bootstrap intervals; bound = α(1 − π₁).",
-     ["Regime", "Method", "Units", "FDR [95% CI]", "Power [95% CI]", "Mean no. selected", "P(no selection)", "FDR given >=1 selection", "Guarantee bound alpha(1-pi1)"]),
-    ("T3_primary_comparisons", "Table 3. Pre-specified primary comparisons (paired two-sided Wilcoxon signed-rank test on unit-level means; Holm correction over C1–C6; mean difference with panel-clustered 95% bootstrap interval).", None),
-    ("T5_ablation", "Table 4. Ablation of conformal selection components (GBLUP; α = 0.2).",
-     ["Regime", "Method", "Units", "FDR [95% CI]", "Power [95% CI]", "P(no selection)", "FDR given >=1 selection"]),
-    ("T11_targeted_calibration", "Table 5. Targeted calibration under held-out groups: 10 or 25 labelled candidates added to the calibration set (tc) versus matched control (ctl).", None),
-    ("T25_oracle_ceiling", "Table 6. Ceilings for rules that rank candidates by the point prediction and may use the labels (oracles; not valid procedures; GBLUP, α = 0.2, q = 0.8).", None),
-    ("T22_extension_crossfit", "Table 7. Exploratory (post hoc) cross-fitted conformal selection versus matched split rules (GBLUP; α = 0.2).", None),
-]
-
-
 def tables_md() -> str:
     out = ["## Tables\n"]
-    for name, cap, cols in MAIN_TABLES:
-        if (ROOT / "tables" / f"{name}.csv").exists():
-            out.append(table_block(name, cap, cols))
+    for k in results_text.TABS:
+        stem, cap, cols, where = results_text.TABLES[k]
+        if (ROOT / "tables" / f"{stem}.csv").exists():
+            out.append(table_block(stem, results_text.TC(k) + " " + cap, cols, where=where))
+        else:
+            raise SystemExit(f"main-text table {k} ({stem}) is missing")
     return "\n".join(out)
 
 
@@ -105,10 +112,63 @@ def main() -> None:
         raise SystemExit(r.stderr)
     if "citation" in r.stderr.lower() and "not found" in r.stderr.lower():
         raise SystemExit("pandoc could not resolve some citations:\n" + r.stderr)
+    fit_tables(docx)
     print("built", docx)
     pdf = subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(MS), str(docx)], capture_output=True, text=True)
     print("pdf:", "ok" if (MS / "Final_Manuscript.pdf").exists() else "FAILED " + pdf.stderr[-300:])
     audit_docx(docx, md)
+
+
+def fit_tables(docx: Path) -> None:
+    """Post-process pandoc tables: fixed layout, column widths from content (so numbers never break), repeated header rows, no row splitting."""
+    import docx as dx
+    from docx.shared import Inches
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    d = dx.Document(str(docx))
+    sec = d.sections[0]
+    avail = (sec.page_width - sec.left_margin - sec.right_margin) / 914400.0 if sec.page_width else 6.27  # inches
+    ch = 0.060  # inches per character at 8 pt Times (average, conservative)
+    pad = 0.14
+    for t in d.tables:
+        ncol = len(t.columns)
+        nat, mn = [], []
+        for ci in range(ncol):
+            cells = [row.cells[ci].text for row in t.rows]
+            longest_word = max((len(w) for c in cells for w in c.replace("\n", " ").split()), default=1)
+            nat.append(min(max(len(c) for c in cells), 30))
+            mn.append(min(longest_word, 16))
+        nat_w = [n * ch + pad for n in nat]
+        min_w = [m * ch + pad for m in mn]
+        if sum(nat_w) <= avail:
+            scale = avail / sum(nat_w)
+            w = [x * scale for x in nat_w]
+        else:
+            spare = avail - sum(min_w)
+            extra = [max(a - b, 0) for a, b in zip(nat_w, min_w)]
+            tot = sum(extra) or 1
+            w = [m + (spare * e / tot if spare > 0 else 0) for m, e in zip(min_w, extra)]
+            if spare <= 0:
+                sc = avail / sum(min_w)
+                w = [m * sc for m in min_w]
+        tblPr = t._tbl.tblPr
+        for el in tblPr.findall(qn("w:tblLayout")):
+            tblPr.remove(el)
+        lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); tblPr.append(lay)
+        for el in tblPr.findall(qn("w:tblW")):
+            tblPr.remove(el)
+        tw = OxmlElement("w:tblW"); tw.set(qn("w:w"), str(int(sum(w) * 1440))); tw.set(qn("w:type"), "dxa"); tblPr.append(tw)
+        grid = t._tbl.tblGrid
+        for gc, wi in zip(grid.findall(qn("w:gridCol")), w):
+            gc.set(qn("w:w"), str(int(wi * 1440)))
+        for ri, row in enumerate(t.rows):
+            trPr = row._tr.get_or_add_trPr()
+            if ri == 0:
+                h = OxmlElement("w:tblHeader"); trPr.append(h)
+            cs = OxmlElement("w:cantSplit"); trPr.append(cs)
+            for ci, c in enumerate(row.cells):
+                c.width = Inches(w[ci])
+    d.save(str(docx))
 
 
 def audit_docx(docx: Path, md: str) -> None:

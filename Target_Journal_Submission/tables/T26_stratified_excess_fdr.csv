@@ -1,0 +1,157 @@
+Stratification,Stratum,Method,Units,FDR [95% CI],Excess FDR [95% CI],Power,P(no selection),Units with FDR > alpha
+size class,large (median n_cal >= 1000) / random,Truncation selection (top 1-q),7,"0.477 [0.373, 0.584]","+0.318 [+0.214, +0.423]",0.525,0.0,1.0
+size class,large (median n_cal >= 1000) / shift,Truncation selection (top 1-q),99,"0.599 [0.555, 0.641]","+0.439 [+0.401, +0.475]",0.492,0.0,0.899
+size class,small (median n_cal < 250) / random,Truncation selection (top 1-q),27,"0.511 [0.458, 0.565]","+0.351 [+0.299, +0.405]",0.497,0.0,1.0
+size class,small (median n_cal < 250) / shift,Truncation selection (top 1-q),135,"0.630 [0.574, 0.684]","+0.471 [+0.423, +0.520]",0.403,0.0,0.919
+panel and scheme,bean / cluster,Truncation selection (top 1-q),25,"0.539 [0.502, 0.589]","+0.381 [+0.347, +0.426]",0.459,0.0,0.88
+panel and scheme,bean / random,Truncation selection (top 1-q),5,"0.504 [0.409, 0.600]","+0.345 [+0.251, +0.440]",0.491,0.0,1.0
+panel and scheme,lentil / cluster,Truncation selection (top 1-q),25,"0.696 [0.440, 0.897]","+0.537 [+0.323, +0.705]",0.333,0.0,0.84
+panel and scheme,lentil / random,Truncation selection (top 1-q),5,"0.364 [0.327, 0.422]","+0.205 [+0.167, +0.263]",0.652,0.0,1.0
+panel and scheme,maize / cluster,Truncation selection (top 1-q),15,"0.567 [0.424, 0.690]","+0.408 [+0.291, +0.511]",0.57,0.0,0.867
+panel and scheme,maize / random,Truncation selection (top 1-q),3,"0.380 [0.285, 0.556]","+0.220 [+0.124, +0.395]",0.626,0.0,1.0
+panel and scheme,maize / tester,Truncation selection (top 1-q),24,"0.618 [0.493, 0.738]","+0.456 [+0.347, +0.561]",0.524,0.0,0.875
+panel and scheme,pine / cluster,Truncation selection (top 1-q),25,"0.555 [0.488, 0.622]","+0.397 [+0.332, +0.456]",0.524,0.0,0.84
+panel and scheme,pine / random,Truncation selection (top 1-q),5,"0.378 [0.343, 0.406]","+0.217 [+0.183, +0.245]",0.654,0.0,1.0
+panel and scheme,rice / cluster,Truncation selection (top 1-q),25,"0.628 [0.575, 0.706]","+0.470 [+0.424, +0.541]",0.381,0.0,1.0
+panel and scheme,rice / random,Truncation selection (top 1-q),5,"0.636 [0.536, 0.734]","+0.477 [+0.377, +0.574]",0.359,0.0,1.0
+panel and scheme,soybean / cluster,Truncation selection (top 1-q),10,"0.719 [0.663, 0.774]","+0.558 [+0.513, +0.603]",0.314,0.0,1.0
+panel and scheme,soybean / random,Truncation selection (top 1-q),2,"0.671 [0.658, 0.683]","+0.513 [+0.502, +0.523]",0.329,0.0,1.0
+panel and scheme,soynam / cluster,Truncation selection (top 1-q),20,"0.609 [0.570, 0.643]","+0.448 [+0.411, +0.480]",0.4,0.0,1.0
+panel and scheme,soynam / family,Truncation selection (top 1-q),40,"0.595 [0.540, 0.642]","+0.436 [+0.388, +0.478]",0.489,0.0,0.875
+panel and scheme,soynam / random,Truncation selection (top 1-q),4,"0.550 [0.474, 0.681]","+0.391 [+0.317, +0.519]",0.45,0.0,1.0
+panel and scheme,wheat / cluster,Truncation selection (top 1-q),25,"0.694 [0.641, 0.758]","+0.534 [+0.487, +0.590]",0.343,0.0,1.0
+panel and scheme,wheat / random,Truncation selection (top 1-q),5,"0.607 [0.568, 0.647]","+0.448 [+0.407, +0.489]",0.396,0.0,1.0
+size class,large (median n_cal >= 1000) / random,"Gaussian plug-in, PEV-shaped",7,"0.087 [0.035, 0.143]","-0.072 [-0.125, -0.015]",0.154,0.56,0.0
+size class,large (median n_cal >= 1000) / shift,"Gaussian plug-in, PEV-shaped",99,"0.142 [0.096, 0.197]","-0.018 [-0.066, +0.037]",0.135,0.606,0.293
+size class,small (median n_cal < 250) / random,"Gaussian plug-in, PEV-shaped",27,"0.085 [0.052, 0.120]","-0.075 [-0.107, -0.039]",0.132,0.591,0.185
+size class,small (median n_cal < 250) / shift,"Gaussian plug-in, PEV-shaped",135,"0.027 [0.014, 0.043]","-0.132 [-0.149, -0.112]",0.035,0.858,0.044
+panel and scheme,bean / cluster,"Gaussian plug-in, PEV-shaped",25,"0.049 [0.015, 0.090]","-0.109 [-0.143, -0.066]",0.055,0.695,0.08
+panel and scheme,bean / random,"Gaussian plug-in, PEV-shaped",5,"0.065 [0.007, 0.161]","-0.094 [-0.153, +0.002]",0.078,0.6,0.2
+panel and scheme,lentil / cluster,"Gaussian plug-in, PEV-shaped",25,"0.012 [0.000, 0.037]","-0.146 [-0.191, -0.076]",0.04,0.83,0.0
+panel and scheme,lentil / random,"Gaussian plug-in, PEV-shaped",5,"0.152 [0.096, 0.191]","-0.007 [-0.065, +0.034]",0.328,0.173,0.2
+panel and scheme,maize / cluster,"Gaussian plug-in, PEV-shaped",15,"0.310 [0.119, 0.470]","+0.152 [-0.031, +0.301]",0.334,0.317,0.6
+panel and scheme,maize / random,"Gaussian plug-in, PEV-shaped",3,"0.120 [0.042, 0.197]","-0.040 [-0.119, +0.039]",0.328,0.278,0.0
+panel and scheme,maize / tester,"Gaussian plug-in, PEV-shaped",24,"0.191 [0.101, 0.301]","+0.028 [-0.061, +0.137]",0.248,0.552,0.417
+panel and scheme,pine / cluster,"Gaussian plug-in, PEV-shaped",25,"0.041 [0.012, 0.077]","-0.117 [-0.155, -0.076]",0.086,0.78,0.08
+panel and scheme,pine / random,"Gaussian plug-in, PEV-shaped",5,"0.185 [0.135, 0.229]","+0.025 [-0.024, +0.068]",0.298,0.133,0.6
+panel and scheme,rice / cluster,"Gaussian plug-in, PEV-shaped",25,"0.005 [0.000, 0.014]","-0.154 [-0.165, -0.142]",0.005,0.985,0.0
+panel and scheme,rice / random,"Gaussian plug-in, PEV-shaped",5,"0.000 [0.000, 0.000]","-0.159 [-0.160, -0.156]",0.001,0.993,0.0
+panel and scheme,soybean / cluster,"Gaussian plug-in, PEV-shaped",10,"0.000 [0.000, 0.000]","-0.161 [-0.171, -0.150]",0.0,1.0,0.0
+panel and scheme,soybean / random,"Gaussian plug-in, PEV-shaped",2,"0.069 [0.000, 0.138]","-0.089 [-0.157, -0.022]",0.016,0.85,0.0
+panel and scheme,soynam / cluster,"Gaussian plug-in, PEV-shaped",20,"0.043 [0.025, 0.065]","-0.118 [-0.136, -0.096]",0.038,0.7,0.05
+panel and scheme,soynam / family,"Gaussian plug-in, PEV-shaped",40,"0.100 [0.055, 0.143]","-0.059 [-0.107, -0.015]",0.042,0.7,0.225
+panel and scheme,soynam / random,"Gaussian plug-in, PEV-shaped",4,"0.062 [0.010, 0.142]","-0.097 [-0.153, -0.014]",0.024,0.771,0.0
+panel and scheme,wheat / cluster,"Gaussian plug-in, PEV-shaped",25,"0.039 [0.005, 0.083]","-0.120 [-0.155, -0.074]",0.003,0.945,0.08
+panel and scheme,wheat / random,"Gaussian plug-in, PEV-shaped",5,"0.027 [0.000, 0.067]","-0.133 [-0.159, -0.094]",0.002,0.953,0.0
+size class,large (median n_cal >= 1000) / random,"Conformal selection, raw",7,"0.167 [0.128, 0.208]","+0.008 [-0.033, +0.050]",0.245,0.345,0.143
+size class,large (median n_cal >= 1000) / shift,"Conformal selection, raw",99,"0.255 [0.197, 0.318]","+0.095 [+0.037, +0.159]",0.23,0.452,0.465
+size class,small (median n_cal < 250) / random,"Conformal selection, raw",27,"0.109 [0.086, 0.131]","-0.050 [-0.073, -0.029]",0.159,0.647,0.0
+size class,small (median n_cal < 250) / shift,"Conformal selection, raw",135,"0.103 [0.068, 0.139]","-0.056 [-0.096, -0.014]",0.163,0.758,0.23
+panel and scheme,bean / cluster,"Conformal selection, raw",25,"0.109 [0.066, 0.154]","-0.048 [-0.093, +0.000]",0.16,0.66,0.24
+panel and scheme,bean / random,"Conformal selection, raw",5,"0.082 [0.043, 0.121]","-0.077 [-0.116, -0.038]",0.131,0.68,0.0
+panel and scheme,lentil / cluster,"Conformal selection, raw",25,"0.099 [0.002, 0.239]","-0.060 [-0.189, +0.126]",0.259,0.745,0.24
+panel and scheme,lentil / random,"Conformal selection, raw",5,"0.164 [0.136, 0.188]","+0.005 [-0.025, +0.029]",0.315,0.447,0.0
+panel and scheme,maize / cluster,"Conformal selection, raw",15,"0.405 [0.179, 0.605]","+0.247 [+0.037, +0.440]",0.45,0.317,0.6
+panel and scheme,maize / random,"Conformal selection, raw",3,"0.173 [0.162, 0.184]","+0.013 [+0.001, +0.026]",0.438,0.194,0.0
+panel and scheme,maize / tester,"Conformal selection, raw",24,"0.224 [0.116, 0.345]","+0.062 [-0.048, +0.181]",0.305,0.562,0.375
+panel and scheme,pine / cluster,"Conformal selection, raw",25,"0.065 [0.019, 0.111]","-0.093 [-0.144, -0.041]",0.177,0.76,0.16
+panel and scheme,pine / random,"Conformal selection, raw",5,"0.152 [0.113, 0.177]","-0.009 [-0.046, +0.016]",0.319,0.32,0.0
+panel and scheme,rice / cluster,"Conformal selection, raw",25,"0.169 [0.081, 0.254]","+0.010 [-0.082, +0.104]",0.204,0.71,0.32
+panel and scheme,rice / random,"Conformal selection, raw",5,"0.089 [0.039, 0.132]","-0.070 [-0.120, -0.025]",0.033,0.847,0.0
+panel and scheme,soybean / cluster,"Conformal selection, raw",10,"0.016 [0.000, 0.038]","-0.145 [-0.168, -0.122]",0.012,0.975,0.0
+panel and scheme,soybean / random,"Conformal selection, raw",2,"0.128 [0.087, 0.169]","-0.030 [-0.073, +0.013]",0.05,0.783,0.0
+panel and scheme,soynam / cluster,"Conformal selection, raw",20,"0.224 [0.142, 0.285]","+0.063 [-0.020, +0.122]",0.133,0.4,0.55
+panel and scheme,soynam / family,"Conformal selection, raw",40,"0.232 [0.147, 0.324]","+0.074 [-0.011, +0.162]",0.151,0.462,0.425
+panel and scheme,soynam / random,"Conformal selection, raw",4,"0.163 [0.097, 0.230]","+0.004 [-0.065, +0.074]",0.1,0.458,0.25
+panel and scheme,wheat / cluster,"Conformal selection, raw",25,"0.106 [0.039, 0.193]","-0.053 [-0.115, +0.032]",0.09,0.83,0.28
+panel and scheme,wheat / random,"Conformal selection, raw",5,"0.051 [0.018, 0.096]","-0.109 [-0.140, -0.065]",0.039,0.887,0.0
+size class,large (median n_cal >= 1000) / random,"Conformal selection, PEV-normalised (proposed)",7,"0.153 [0.092, 0.208]","-0.006 [-0.069, +0.050]",0.243,0.369,0.143
+size class,large (median n_cal >= 1000) / shift,"Conformal selection, PEV-normalised (proposed)",99,"0.257 [0.199, 0.320]","+0.097 [+0.039, +0.159]",0.23,0.449,0.475
+size class,small (median n_cal < 250) / random,"Conformal selection, PEV-normalised (proposed)",27,"0.113 [0.090, 0.135]","-0.046 [-0.069, -0.024]",0.16,0.636,0.0
+size class,small (median n_cal < 250) / shift,"Conformal selection, PEV-normalised (proposed)",135,"0.108 [0.072, 0.145]","-0.050 [-0.091, -0.008]",0.172,0.753,0.237
+panel and scheme,bean / cluster,"Conformal selection, PEV-normalised (proposed)",25,"0.110 [0.066, 0.154]","-0.048 [-0.093, +0.000]",0.16,0.665,0.24
+panel and scheme,bean / random,"Conformal selection, PEV-normalised (proposed)",5,"0.086 [0.042, 0.130]","-0.073 [-0.117, -0.029]",0.13,0.673,0.0
+panel and scheme,lentil / cluster,"Conformal selection, PEV-normalised (proposed)",25,"0.104 [0.006, 0.242]","-0.054 [-0.185, +0.129]",0.271,0.74,0.24
+panel and scheme,lentil / random,"Conformal selection, PEV-normalised (proposed)",5,"0.164 [0.139, 0.188]","+0.005 [-0.022, +0.029]",0.322,0.413,0.0
+panel and scheme,maize / cluster,"Conformal selection, PEV-normalised (proposed)",15,"0.407 [0.180, 0.609]","+0.249 [+0.038, +0.444]",0.451,0.317,0.6
+panel and scheme,maize / random,"Conformal selection, PEV-normalised (proposed)",3,"0.168 [0.134, 0.195]","+0.008 [-0.027, +0.038]",0.433,0.222,0.0
+panel and scheme,maize / tester,"Conformal selection, PEV-normalised (proposed)",24,"0.223 [0.116, 0.342]","+0.060 [-0.047, +0.179]",0.309,0.552,0.375
+panel and scheme,pine / cluster,"Conformal selection, PEV-normalised (proposed)",25,"0.072 [0.021, 0.123]","-0.086 [-0.141, -0.030]",0.186,0.76,0.16
+panel and scheme,pine / random,"Conformal selection, PEV-normalised (proposed)",5,"0.164 [0.144, 0.181]","+0.004 [-0.016, +0.020]",0.324,0.3,0.0
+panel and scheme,rice / cluster,"Conformal selection, PEV-normalised (proposed)",25,"0.181 [0.087, 0.272]","+0.022 [-0.078, +0.117]",0.227,0.69,0.36
+panel and scheme,rice / random,"Conformal selection, PEV-normalised (proposed)",5,"0.090 [0.045, 0.132]","-0.069 [-0.115, -0.026]",0.034,0.847,0.0
+panel and scheme,soybean / cluster,"Conformal selection, PEV-normalised (proposed)",10,"0.016 [0.000, 0.039]","-0.145 [-0.168, -0.122]",0.012,0.975,0.0
+panel and scheme,soybean / random,"Conformal selection, PEV-normalised (proposed)",2,"0.141 [0.109, 0.172]","-0.018 [-0.051, +0.016]",0.047,0.767,0.0
+panel and scheme,soynam / cluster,"Conformal selection, PEV-normalised (proposed)",20,"0.229 [0.146, 0.290]","+0.067 [-0.016, +0.127]",0.133,0.4,0.55
+panel and scheme,soynam / family,"Conformal selection, PEV-normalised (proposed)",40,"0.235 [0.149, 0.327]","+0.076 [-0.009, +0.165]",0.148,0.462,0.45
+panel and scheme,soynam / random,"Conformal selection, PEV-normalised (proposed)",4,"0.143 [0.048, 0.230]","-0.017 [-0.114, +0.074]",0.1,0.479,0.25
+panel and scheme,wheat / cluster,"Conformal selection, PEV-normalised (proposed)",25,"0.111 [0.044, 0.196]","-0.049 [-0.111, +0.031]",0.096,0.82,0.28
+panel and scheme,wheat / random,"Conformal selection, PEV-normalised (proposed)",5,"0.051 [0.018, 0.104]","-0.109 [-0.141, -0.057]",0.033,0.893,0.0
+size class,large (median n_cal >= 1000) / random,"Conformal selection, learned scale",7,"0.170 [0.096, 0.251]","+0.010 [-0.065, +0.093]",0.248,0.357,0.143
+size class,large (median n_cal >= 1000) / shift,"Conformal selection, learned scale",99,"0.271 [0.208, 0.337]","+0.111 [+0.049, +0.178]",0.266,0.442,0.505
+size class,small (median n_cal < 250) / random,"Conformal selection, learned scale",27,"0.110 [0.087, 0.135]","-0.049 [-0.073, -0.025]",0.157,0.648,0.074
+size class,small (median n_cal < 250) / shift,"Conformal selection, learned scale",135,"0.167 [0.122, 0.214]","+0.009 [-0.041, +0.059]",0.237,0.695,0.356
+panel and scheme,bean / cluster,"Conformal selection, learned scale",25,"0.144 [0.087, 0.221]","-0.014 [-0.073, +0.065]",0.191,0.66,0.32
+panel and scheme,bean / random,"Conformal selection, learned scale",5,"0.067 [0.032, 0.101]","-0.092 [-0.127, -0.058]",0.12,0.72,0.0
+panel and scheme,lentil / cluster,"Conformal selection, learned scale",25,"0.124 [0.026, 0.254]","-0.035 [-0.165, +0.139]",0.299,0.72,0.28
+panel and scheme,lentil / random,"Conformal selection, learned scale",5,"0.172 [0.151, 0.193]","+0.013 [-0.010, +0.034]",0.336,0.387,0.2
+panel and scheme,maize / cluster,"Conformal selection, learned scale",15,"0.413 [0.218, 0.607]","+0.254 [+0.057, +0.441]",0.52,0.35,0.733
+panel and scheme,maize / random,"Conformal selection, learned scale",3,"0.161 [0.127, 0.179]","+0.001 [-0.034, +0.020]",0.44,0.222,0.0
+panel and scheme,maize / tester,"Conformal selection, learned scale",24,"0.279 [0.124, 0.451]","+0.116 [-0.039, +0.284]",0.402,0.521,0.5
+panel and scheme,pine / cluster,"Conformal selection, learned scale",25,"0.146 [0.095, 0.177]","-0.012 [-0.072, +0.025]",0.265,0.705,0.28
+panel and scheme,pine / random,"Conformal selection, learned scale",5,"0.163 [0.127, 0.189]","+0.003 [-0.032, +0.028]",0.318,0.327,0.0
+panel and scheme,rice / cluster,"Conformal selection, learned scale",25,"0.344 [0.258, 0.431]","+0.186 [+0.095, +0.273]",0.402,0.495,0.72
+panel and scheme,rice / random,"Conformal selection, learned scale",5,"0.060 [0.047, 0.071]","-0.099 [-0.112, -0.087]",0.017,0.907,0.0
+panel and scheme,soybean / cluster,"Conformal selection, learned scale",10,"0.088 [0.012, 0.167]","-0.072 [-0.151, +0.010]",0.085,0.9,0.2
+panel and scheme,soybean / random,"Conformal selection, learned scale",2,"0.182 [0.101, 0.264]","+0.024 [-0.059, +0.107]",0.046,0.733,0.5
+panel and scheme,soynam / cluster,"Conformal selection, learned scale",20,"0.252 [0.152, 0.353]","+0.091 [-0.009, +0.189]",0.134,0.388,0.5
+panel and scheme,soynam / family,"Conformal selection, learned scale",40,"0.223 [0.147, 0.299]","+0.065 [-0.010, +0.137]",0.155,0.456,0.425
+panel and scheme,soynam / random,"Conformal selection, learned scale",4,"0.176 [0.048, 0.315]","+0.017 [-0.114, +0.158]",0.104,0.458,0.25
+panel and scheme,wheat / cluster,"Conformal selection, learned scale",25,"0.110 [0.050, 0.172]","-0.050 [-0.111, +0.012]",0.107,0.815,0.24
+panel and scheme,wheat / random,"Conformal selection, learned scale",5,"0.061 [0.047, 0.081]","-0.099 [-0.113, -0.079]",0.04,0.867,0.0
+size class,large (median n_cal >= 1000) / random,"Weighted CS, raw",7,"0.176 [0.146, 0.213]","+0.016 [-0.015, +0.055]",0.235,0.345,0.143
+size class,large (median n_cal >= 1000) / shift,"Weighted CS, raw",99,"0.110 [0.056, 0.167]","-0.050 [-0.105, +0.007]",0.083,0.742,0.212
+size class,small (median n_cal < 250) / random,"Weighted CS, raw",27,"0.077 [0.059, 0.096]","-0.082 [-0.101, -0.064]",0.113,0.719,0.0
+size class,small (median n_cal < 250) / shift,"Weighted CS, raw",135,"0.000 [0.000, 0.000]","-0.159 [-0.166, -0.150]",0.0,1.0,0.0
+panel and scheme,bean / cluster,"Weighted CS, raw",25,"0.000 [0.000, 0.000]","-0.158 [-0.163, -0.154]",0.0,1.0,0.0
+panel and scheme,bean / random,"Weighted CS, raw",5,"0.078 [0.042, 0.114]","-0.081 [-0.117, -0.045]",0.098,0.713,0.0
+panel and scheme,lentil / cluster,"Weighted CS, raw",25,"0.000 [0.000, 0.000]","-0.158 [-0.191, -0.113]",0.0,1.0,0.0
+panel and scheme,lentil / random,"Weighted CS, raw",5,"0.095 [0.070, 0.120]","-0.065 [-0.091, -0.039]",0.19,0.613,0.0
+panel and scheme,maize / cluster,"Weighted CS, raw",15,"0.002 [0.000, 0.005]","-0.157 [-0.179, -0.124]",0.017,0.983,0.0
+panel and scheme,maize / random,"Weighted CS, raw",3,"0.164 [0.155, 0.170]","+0.005 [-0.006, +0.012]",0.425,0.194,0.0
+panel and scheme,maize / tester,"Weighted CS, raw",24,"0.047 [0.000, 0.128]","-0.116 [-0.172, -0.029]",0.066,0.885,0.125
+panel and scheme,pine / cluster,"Weighted CS, raw",25,"0.000 [0.000, 0.000]","-0.158 [-0.170, -0.146]",0.0,1.0,0.0
+panel and scheme,pine / random,"Weighted CS, raw",5,"0.144 [0.128, 0.161]","-0.016 [-0.032, +0.000]",0.285,0.353,0.0
+panel and scheme,rice / cluster,"Weighted CS, raw",25,"0.000 [0.000, 0.000]","-0.159 [-0.166, -0.149]",0.0,1.0,0.0
+panel and scheme,rice / random,"Weighted CS, raw",5,"0.054 [0.023, 0.085]","-0.104 [-0.137, -0.074]",0.015,0.907,0.0
+panel and scheme,soybean / cluster,"Weighted CS, raw",10,"0.000 [0.000, 0.000]","-0.161 [-0.171, -0.150]",0.0,1.0,0.0
+panel and scheme,soybean / random,"Weighted CS, raw",2,"0.030 [0.027, 0.033]","-0.128 [-0.130, -0.127]",0.014,0.933,0.0
+panel and scheme,soynam / cluster,"Weighted CS, raw",20,"0.019 [0.000, 0.044]","-0.142 [-0.160, -0.120]",0.005,0.938,0.05
+panel and scheme,soynam / family,"Weighted CS, raw",40,"0.235 [0.150, 0.332]","+0.076 [-0.007, +0.170]",0.156,0.469,0.425
+panel and scheme,soynam / random,"Weighted CS, raw",4,"0.185 [0.129, 0.246]","+0.025 [-0.031, +0.088]",0.093,0.458,0.25
+panel and scheme,wheat / cluster,"Weighted CS, raw",25,"0.000 [0.000, 0.000]","-0.160 [-0.168, -0.154]",0.0,1.0,0.0
+panel and scheme,wheat / random,"Weighted CS, raw",5,"0.033 [0.013, 0.055]","-0.127 [-0.147, -0.106]",0.018,0.92,0.0
+size class,large (median n_cal >= 1000) / shift,"CS raw, group-aware calibration",99,"0.174 [0.126, 0.227]","+0.014 [-0.033, +0.067]",0.153,0.566,0.364
+size class,small (median n_cal < 250) / shift,"CS raw, group-aware calibration",135,"0.180 [0.146, 0.213]","+0.021 [-0.017, +0.058]",0.198,0.658,0.437
+panel and scheme,bean / cluster,"CS raw, group-aware calibration",25,"0.162 [0.127, 0.192]","+0.004 [-0.029, +0.037]",0.166,0.62,0.4
+panel and scheme,lentil / cluster,"CS raw, group-aware calibration",25,"0.138 [0.040, 0.261]","-0.020 [-0.149, +0.127]",0.217,0.7,0.28
+panel and scheme,maize / cluster,"CS raw, group-aware calibration",15,"0.190 [0.041, 0.405]","+0.031 [-0.123, +0.238]",0.209,0.617,0.4
+panel and scheme,maize / tester,"CS raw, group-aware calibration",24,"0.163 [0.066, 0.281]","+0.000 [-0.095, +0.117]",0.221,0.615,0.333
+panel and scheme,pine / cluster,"CS raw, group-aware calibration",25,"0.195 [0.139, 0.245]","+0.037 [-0.022, +0.086]",0.264,0.565,0.52
+panel and scheme,rice / cluster,"CS raw, group-aware calibration",25,"0.202 [0.136, 0.272]","+0.043 [-0.025, +0.121]",0.218,0.67,0.44
+panel and scheme,soybean / cluster,"CS raw, group-aware calibration",10,"0.224 [0.102, 0.326]","+0.063 [-0.063, +0.162]",0.114,0.712,0.7
+panel and scheme,soynam / cluster,"CS raw, group-aware calibration",20,"0.181 [0.102, 0.257]","+0.019 [-0.056, +0.095]",0.071,0.55,0.35
+panel and scheme,soynam / family,"CS raw, group-aware calibration",40,"0.172 [0.102, 0.245]","+0.013 [-0.056, +0.083]",0.133,0.525,0.375
+panel and scheme,wheat / cluster,"CS raw, group-aware calibration",25,"0.186 [0.108, 0.249]","+0.026 [-0.060, +0.092]",0.16,0.715,0.44
+size class,large (median n_cal >= 1000) / shift,"Truncation, group-trained model",99,"0.611 [0.564, 0.656]","+0.451 [+0.410, +0.491]",0.476,0.0,0.899
+size class,small (median n_cal < 250) / shift,"Truncation, group-trained model",135,"0.654 [0.599, 0.708]","+0.495 [+0.447, +0.543]",0.362,0.0,0.948
+panel and scheme,bean / cluster,"Truncation, group-trained model",25,"0.556 [0.518, 0.606]","+0.398 [+0.363, +0.444]",0.442,0.0,0.92
+panel and scheme,lentil / cluster,"Truncation, group-trained model",25,"0.695 [0.415, 0.916]","+0.536 [+0.305, +0.725]",0.311,0.0,0.88
+panel and scheme,maize / cluster,"Truncation, group-trained model",15,"0.637 [0.461, 0.775]","+0.479 [+0.333, +0.593]",0.477,0.0,0.867
+panel and scheme,maize / tester,"Truncation, group-trained model",24,"0.606 [0.468, 0.737]","+0.443 [+0.323, +0.559]",0.534,0.0,0.875
+panel and scheme,pine / cluster,"Truncation, group-trained model",25,"0.646 [0.567, 0.723]","+0.488 [+0.420, +0.553]",0.386,0.0,0.92
+panel and scheme,rice / cluster,"Truncation, group-trained model",25,"0.631 [0.563, 0.713]","+0.472 [+0.413, +0.547]",0.377,0.0,1.0
+panel and scheme,soybean / cluster,"Truncation, group-trained model",10,"0.727 [0.684, 0.776]","+0.566 [+0.532, +0.607]",0.313,0.0,1.0
+panel and scheme,soynam / cluster,"Truncation, group-trained model",20,"0.620 [0.572, 0.651]","+0.459 [+0.413, +0.488]",0.388,0.0,1.0
+panel and scheme,soynam / family,"Truncation, group-trained model",40,"0.600 [0.543, 0.651]","+0.441 [+0.390, +0.486]",0.484,0.0,0.875
+panel and scheme,wheat / cluster,"Truncation, group-trained model",25,"0.711 [0.665, 0.767]","+0.552 [+0.510, +0.598]",0.304,0.0,1.0

@@ -1,7 +1,7 @@
-# csel — reliability-normalised conformal selection for genomic breeding under relatedness shift
+# csel — conformal selection of breeding candidates on real genomic panels
 
-Reproducible code for the study *"Conformal selection of breeding candidates under relatedness shift: finite-sample FDR control, its failure
-modes and remedies on real crop and tree panels"* (manuscript in `../manuscript/`).
+Reproducible code for the study *"Conformal selection for advancing breeding candidates on real genomic panels: error control, power and
+relatedness shift"* (manuscript in `../manuscript/`).
 
 Everything reported in the manuscript is produced by `run_all.py`; no number is typed by hand. All settings are in
 `config/default.yaml` and were fixed **before** the experiments were run (see `../supplementary/S1_topic_selection_novelty_and_preregistration.md`).
@@ -20,8 +20,12 @@ python run_all.py --mode quick           # pipeline check on 2 small panels (abo
 python run_all.py --mode full            # the complete study (hours on 4 CPU cores; resumable, see below)
 python run_all.py --mode full --skip-run # re-do statistics/tables/figures from existing raw task files
 python run_all.py --mode full --only bean wheat   # restrict to some panels
-python -m pytest tests -q                # 14+ unit and validity tests (REML, PEV, BH, FDR control under exchangeability, splits)
-python experiments/mlp_training_curves.py          # supplementary figure S1 (MLP convergence)
+python run_all.py --mode full --ext      # + exploratory post hoc cross-fitted conformal selection (needs the main run first)
+python run_all.py --mode full --config config/robust_cal20.yaml --no-viz --jobs 1   # design-robustness runs (cal20, cal50, mcap30, mcap120, dup095)
+python experiments/robustness_summary.py                # supplementary robustness table from the runs above
+python -m pytest tests -q                # unit and validity tests (REML, PEV, BH, FDR control under exchangeability, splits, cross-fit, oracle ceilings)
+python experiments/mlp_training_curves.py          # supplementary figure (MLP convergence)
+python ../manuscript/build/build_manuscript.py     # manuscript (md/docx/pdf), claim-evidence audit; also build_supplement.py, build_cover_letter.py
 ```
 
 * **Data** are downloaded automatically and checksum-verified (EasyGeSe on Zenodo, doi:10.5281/zenodo.15348871, CC-BY-4.0, MD5 from
@@ -42,10 +46,10 @@ python experiments/mlp_training_curves.py          # supplementary figure S1 (ML
 | `src/csel/models` | kernel BLUP with exact REML, PEV, reliability, LOO residuals (`blup.py`); XGBoost/MLP (`ml.py`); learned difficulty scale |
 | `src/csel/selection` | conformal p-values (clipped / residual, weighted), BH, Gaussian plug-in, truncation and threshold baselines |
 | `src/csel/training` | per-panel cached context, per-task pipeline (`runner.py`), tidy-table collection |
-| `src/csel/statistics` | unit-level aggregation, cluster bootstrap, Wilcoxon + Holm, mechanism analysis |
+| `src/csel/statistics` | unit-level aggregation, cluster bootstrap, Wilcoxon + Holm, mechanism analysis, oracle ceilings |
 | `src/csel/visualization` | tables and figures generated from the result files |
 | `tests/` | unit tests and an end-to-end validity test on a simulated structured panel |
-| `experiments/` | supplementary experiments (MLP convergence, calibration-fraction robustness) |
+| `experiments/` | supplementary experiments (MLP convergence, design-robustness summary) |
 | `scripts/` | journal-timeline measurement and citation verification (Crossref/OpenAlex/arXiv) |
 | `../results/` | `raw_results.csv`, `metrics.json`, `statistics.json`, diagnostics, per-task raw files, `experiment_logs/` |
 | `../figures/`, `../tables/` | all figures (PNG 300 dpi + PDF) and tables (CSV + `tables.md`) |

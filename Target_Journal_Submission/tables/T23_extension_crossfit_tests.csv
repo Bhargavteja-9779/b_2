@@ -1,0 +1,23 @@
+Comparison,Units,Mean difference,Wilcoxon p (uncorrected)
+"xcs_raw vs scs_raw [fdr, random]",27,"-0.018 [-0.052, 0.013]",0.052
+"xcs_raw vs scs_raw [power, random]",27,"-0.013 [-0.034, 0.006]",0.058
+"xcs_raw vs scs_raw [p_none, random]",27,"-0.041 [-0.120, 0.044]",0.078
+"xcs_raw vs scs_raw [fdr, shift]",135,"-0.032 [-0.058, -0.011]",<0.001
+"xcs_raw vs scs_raw [power, shift]",130,"-0.027 [-0.049, -0.008]",<0.001
+"xcs_raw vs scs_raw [p_none, shift]",135,"0.027 [-0.025, 0.075]",0.135
+"xcs_pev vs scs_pev [fdr, random]",27,"-0.022 [-0.054, 0.006]",0.065
+"xcs_pev vs scs_pev [power, random]",27,"-0.014 [-0.037, 0.007]",0.077
+"xcs_pev vs scs_pev [p_none, random]",27,"-0.032 [-0.115, 0.058]",0.269
+"xcs_pev vs scs_pev [fdr, shift]",135,"-0.035 [-0.060, -0.014]",<0.001
+"xcs_pev vs scs_pev [power, shift]",130,"-0.031 [-0.056, -0.010]",<0.001
+"xcs_pev vs scs_pev [p_none, shift]",135,"0.034 [-0.019, 0.082]",0.055
+"xcs_pev vs xcs_raw [fdr, random]",27,"0.001 [-0.006, 0.006]",0.653
+"xcs_pev vs xcs_raw [power, random]",27,"0.001 [-0.004, 0.005]",0.629
+"xcs_pev vs xcs_raw [p_none, random]",27,"-0.004 [-0.019, 0.014]",0.521
+"xcs_pev vs xcs_raw [fdr, shift]",135,"0.003 [-0.003, 0.008]",0.025
+"xcs_pev vs xcs_raw [power, shift]",130,"0.004 [-0.000, 0.010]",0.016
+"xcs_pev vs xcs_raw [p_none, shift]",135,"0.001 [-0.013, 0.011]",0.796
+FDR - alpha(1-pi1): xcs_raw [random],27,"-0.072 [-0.117, -0.026]",<0.001
+FDR - alpha(1-pi1): xcs_raw [shift],135,"-0.088 [-0.129, -0.047]",<0.001
+FDR - alpha(1-pi1): xcs_pev [random],27,"-0.071 [-0.116, -0.026]",<0.001
+FDR - alpha(1-pi1): xcs_pev [shift],135,"-0.085 [-0.126, -0.044]",<0.001

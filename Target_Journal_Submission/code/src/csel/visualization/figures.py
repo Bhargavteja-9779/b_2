@@ -251,6 +251,43 @@ def fig_panels(cfg, stats):
     _save(fig, cfg, "fig08_per_panel_fdr")
 
 
+def fig_excess(cfg, stats):
+    """Excess FDR over the guarantee bound by panel x scheme (CS raw; group-aware calibration for shifts), ordered by calibration size."""
+    st = pd.DataFrame(stats.get("stratified", []))
+    if not len(st):
+        return
+    st = st[st.kind == "panel and scheme"].copy()
+    bp = pd.DataFrame(stats.get("by_panel", []))
+    ncal = bp.drop_duplicates("panel").set_index("panel").n_cal.to_dict()
+    st["panel"] = st.stratum.str.split(" / ").str[0]
+    st["scheme"] = st.stratum.str.split(" / ").str[1]
+    base = st[st.method == "cs_clip_raw"].copy()
+    order = base.assign(n=base.panel.map(ncal), sr=base.scheme.map(lambda x: 0 if x == "random" else 1)).sort_values(["n", "panel", "sr", "scheme"])
+    keys = list(zip(order.panel, order.scheme))
+    fig, ax = plt.subplots(figsize=(7.2, 0.19 * len(keys) + 1.4))
+    gc = st[st.method == "cs_clip_raw_gc"].set_index(["panel", "scheme"])
+    for i, (p_, sc) in enumerate(keys):
+        r = base[(base.panel == p_) & (base.scheme == sc)].iloc[0]
+        c = INK if sc == "random" else BLUE
+        ax.plot([r.excess_lo, r.excess_hi], [i, i], color=c, lw=1.1, zorder=2)
+        ax.scatter([r.excess], [i], s=24, color=c, zorder=3, lw=0.5, edgecolor="white", label=("Exchangeable split" if (i == 0 and sc == "random") else None))
+        if (p_, sc) in gc.index:
+            g = gc.loc[(p_, sc)]
+            ax.plot([g.excess_lo, g.excess_hi], [i + 0.28, i + 0.28], color=ORANGE, lw=1.0, zorder=2)
+            ax.scatter([g.excess], [i + 0.28], s=16, marker="D", color=ORANGE, zorder=3, lw=0.4, edgecolor="white")
+    ax.axvline(0, color=INK, lw=1, ls="--")
+    ax.set_yticks(range(len(keys)))
+    ax.set_yticklabels([f"{p_} (n_cal {ncal[p_]:.0f}) \u00b7 {sc}" for p_, sc in keys], fontsize=6.5)
+    ax.invert_yaxis()
+    ax.set_xlabel("Excess FDR = FDR \u2212 \u03b1(1 \u2212 \u03c0\u2081), 95% group-clustered bootstrap interval")
+    ax.grid(axis="y", visible=False)
+    h = [plt.Line2D([], [], marker="o", color=INK, lw=0, ms=4, label="CS raw, random split"), plt.Line2D([], [], marker="o", color=BLUE, lw=0, ms=4, label="CS raw, held-out groups"),
+         plt.Line2D([], [], marker="D", color=ORANGE, lw=0, ms=3.5, label="CS raw, group-aware calibration")]
+    ax.legend(handles=h, fontsize=6.5, loc="lower right")
+    fig.tight_layout()
+    _save(fig, cfg, "fig17_excess_fdr_by_panel_scheme")
+
+
 def fig_targeted(cfg, stats):
     tc = pd.DataFrame(stats.get("targeted_calibration", []))
     idx = _idx(stats, "main_gblup")
@@ -467,7 +504,7 @@ def make_figures(cfg: dict, tabs: dict, stats: dict) -> None:
             ("mechanism", lambda: fig_mechanism(cfg, stats)), ("ablation", lambda: fig_ablation(cfg, stats)), ("panels", lambda: fig_panels(cfg, stats)),
             ("targeted", lambda: fig_targeted(cfg, stats)), ("models", lambda: fig_models(cfg, stats)), ("efficiency", lambda: fig_efficiency(cfg, stats)),
             ("errors", lambda: fig_errors(cfg, tabs, stats)), ("roc", lambda: fig_roc(cfg, tabs)), ("confusion", lambda: fig_confusion(cfg, stats)),
-            ("nosel", lambda: fig_nosel(cfg, stats)), ("extension", lambda: fig_extension(cfg))]
+            ("nosel", lambda: fig_nosel(cfg, stats)), ("extension", lambda: fig_extension(cfg)), ("excess", lambda: fig_excess(cfg, stats))]
     failed = []
     for name, fn in jobs:
         try:

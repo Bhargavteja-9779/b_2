@@ -1,0 +1,308 @@
+[
+ {
+  "id": "R1a",
+  "text": "accuracy under shift is lower than under random splits",
+  "supported": true,
+  "evidence": "0.418 vs 0.560"
+ },
+ {
+  "id": "R1b",
+  "text": "PEV of candidates is higher under shift",
+  "supported": true,
+  "evidence": "1.211, 1.005"
+ },
+ {
+  "id": "R2a",
+  "text": "truncation FDR is far above alpha under random splits",
+  "supported": true,
+  "evidence": "0.504"
+ },
+ {
+  "id": "R2b",
+  "text": "conformal selection FDR at or below bound under random splits",
+  "supported": true,
+  "evidence": "0.121 <= 0.159"
+ },
+ {
+  "id": "R2c",
+  "text": "conformal selection power lower than truncation under random",
+  "supported": true,
+  "evidence": "0.177 < 0.503"
+ },
+ {
+  "id": "R2d",
+  "text": "majority of replicates empty under random",
+  "supported": true,
+  "evidence": "0.585"
+ },
+ {
+  "id": "R2e",
+  "text": "H1 supported: C1 CI excludes 0 on the negative side",
+  "supported": true,
+  "evidence": "-0.043"
+ },
+ {
+  "id": "R2f",
+  "text": "small panels conservative under random splits (excess CI below 0); large panels at the bound (CI contains 0)",
+  "supported": true,
+  "evidence": "small -0.050; large 0.008 [-0.033,0.050]"
+ },
+ {
+  "id": "R3a",
+  "text": "H2 not supported: pooled shift FDR below alpha and C2 bootstrap CI includes zero",
+  "supported": true,
+  "evidence": "0.167; C2 CI [-0.110,0.028]"
+ },
+ {
+  "id": "R3b",
+  "text": "large panels: excess FDR over bound under shift with CI above zero",
+  "supported": true,
+  "evidence": "0.095 [0.037,0.159]"
+ },
+ {
+  "id": "R3c",
+  "text": "small panels: excess FDR under shift below zero (CI below zero)",
+  "supported": true,
+  "evidence": "-0.056 [-0.096,-0.014]"
+ },
+ {
+  "id": "R3d",
+  "text": "truncation FDR increases under shift",
+  "supported": true,
+  "evidence": "0.617 > 0.504"
+ },
+ {
+  "id": "R3e",
+  "text": "large-panel FDR under shift exceeds that under random splits",
+  "supported": true,
+  "evidence": "0.255 > 0.167"
+ },
+ {
+  "id": "R3f",
+  "text": "maize cluster shift has the largest inflation among the four large-panel strata",
+  "supported": true,
+  "evidence": "0.405"
+ },
+ {
+  "id": "R3g",
+  "text": "no shift diagnostic predicts excess FDR in the large panels (|rho| <= 0.3)",
+  "supported": true,
+  "evidence": "0.026,0.150,0.030"
+ },
+ {
+  "id": "R3h",
+  "text": "small panels: excess FDR decreases with accuracy loss (rho<0) while truncation increases",
+  "supported": true,
+  "evidence": "-0.344, 0.397, 0.360"
+ },
+ {
+  "id": "R3i",
+  "text": "PEV ratio not associated with excess FDR (|rho| <= 0.3) in either class",
+  "supported": true,
+  "evidence": "0.150, 0.007"
+ },
+ {
+  "id": "R4a",
+  "text": "PEV normalisation does not lower FDR under shift (C3 CI lower bound >= 0)",
+  "supported": true,
+  "evidence": "0.0010"
+ },
+ {
+  "id": "R4b",
+  "text": "PEV normalisation power difference under random negligible (|C4| < 0.02)",
+  "supported": true,
+  "evidence": "0.0001"
+ },
+ {
+  "id": "R4c",
+  "text": "learned scale higher power than PEV under shift",
+  "supported": true,
+  "evidence": "0.250 > 0.197"
+ },
+ {
+  "id": "R4c2",
+  "text": "learned scale FDR above PEV and above alpha under shift",
+  "supported": true,
+  "evidence": "0.211 vs 0.171"
+ },
+ {
+  "id": "R4d",
+  "text": "residual-score variant essentially powerless",
+  "supported": true,
+  "evidence": "0.010"
+ },
+ {
+  "id": "R4e",
+  "text": "no-BH variant FDR far above alpha under shift",
+  "supported": true,
+  "evidence": "0.576"
+ },
+ {
+  "id": "R4f",
+  "text": "PEV SD varies little (CV < 0.3)",
+  "supported": true,
+  "evidence": "0.048, 0.073"
+ },
+ {
+  "id": "R4g",
+  "text": "plug-in rule less powerful than PEV-normalised CS under shift",
+  "supported": true,
+  "evidence": "0.078 < 0.197"
+ },
+ {
+  "id": "R5a",
+  "text": "weighted CS advances nothing under shift in most replicates",
+  "supported": true,
+  "evidence": "0.891"
+ },
+ {
+  "id": "R5b",
+  "text": "group-aware calibration lowers FDR and power in large panels (CIs below 0)",
+  "supported": true,
+  "evidence": "-0.081 (95% CI -0.130 to -0.035); -0.077 (95% CI -0.120 to -0.040)"
+ },
+ {
+  "id": "R5c",
+  "text": "group-aware calibration raises FDR in small panels (CI above 0)",
+  "supported": true,
+  "evidence": "+0.077 (95% CI +0.043 to +0.113)"
+ },
+ {
+  "id": "R5d",
+  "text": "targeted calibration does not raise power vs control (CI upper bounds <= 0.005)",
+  "supported": true,
+  "evidence": "-0.0044, -0.0008"
+ },
+ {
+  "id": "R5e",
+  "text": "truncation with the group-trained model still has FDR > 2*alpha",
+  "supported": true,
+  "evidence": "0.636"
+ },
+ {
+  "id": "R6a",
+  "text": "conditional FDR above bound (empty lists dilute the average)",
+  "supported": true,
+  "evidence": "0.47413768155174457"
+ },
+ {
+  "id": "R6b",
+  "text": "reliability separates false from true discoveries under random splits",
+  "supported": true,
+  "evidence": "0.556 < 0.599"
+ },
+ {
+  "id": "R6b2",
+  "text": "reliability does not separate them under shift (difference < 0.02)",
+  "supported": true,
+  "evidence": "0.566 vs 0.564"
+ },
+ {
+  "id": "R6b3",
+  "text": "false discoveries have smaller standardised margin (shift; CS and truncation)",
+  "supported": true,
+  "evidence": "-0.003<0.460"
+ },
+ {
+  "id": "R6c",
+  "text": "no fixed list length k>0 met FDR<=alpha in either regime",
+  "supported": true,
+  "evidence": "0.318, 0.499"
+ },
+ {
+  "id": "R6d",
+  "text": "strict oracle power is lower than average oracle power",
+  "supported": true,
+  "evidence": "0.270<0.522; 0.193<0.469"
+ },
+ {
+  "id": "R7a",
+  "text": "all three predictors: conformal FDR under random splits at or below bound + 0.03",
+  "supported": true,
+  "evidence": ""
+ },
+ {
+  "id": "R7b",
+  "text": "neural network has higher shift FDR than GBLUP and XGBoost",
+  "supported": true,
+  "evidence": "0.249, 0.167, 0.127"
+ },
+ {
+  "id": "R7c",
+  "text": "truncation FDR above 2*alpha for all predictors under shift",
+  "supported": true,
+  "evidence": ""
+ },
+ {
+  "id": "R8a",
+  "text": "FDR of CS stays below that of truncation at every alpha in both regimes",
+  "supported": true,
+  "evidence": ""
+ },
+ {
+  "id": "R8b",
+  "text": "FDR increases with alpha (random)",
+  "supported": true,
+  "evidence": ""
+ },
+ {
+  "id": "R8c",
+  "text": "power lower for q=0.9 than q=0.7 (shift)",
+  "supported": true,
+  "evidence": ""
+ },
+ {
+  "id": "R9a",
+  "text": "cross-fitting does not raise power under shift (CI upper bound <= 0.01)",
+  "supported": true,
+  "evidence": "-0.0084"
+ },
+ {
+  "id": "D1",
+  "text": "H1 supported, H2 and H3 not supported",
+  "supported": true,
+  "evidence": "C1 -0.079, C2 -0.033, C3 0.0040"
+ },
+ {
+  "id": "D2",
+  "text": "learned scale gives higher power than raw under shift with FDR above alpha",
+  "supported": true,
+  "evidence": "0.250>0.192; FDR 0.211"
+ },
+ {
+  "id": "D3",
+  "text": "small-panel empty lists rise under shift",
+  "supported": true,
+  "evidence": "0.758"
+ },
+ {
+  "id": "D4",
+  "text": "group-aware calibration brings large-panel FDR to within 0.03 of the bound",
+  "supported": true,
+  "evidence": "0.174 vs 0.160"
+ },
+ {
+  "id": "A1",
+  "text": "abstract: pooled shift FDR below nominal alpha (pre-specified H2 not met)",
+  "supported": true,
+  "evidence": "0.167"
+ },
+ {
+  "id": "A2",
+  "text": "abstract: large-panel shift FDR above its bound with CI excluding zero excess; small panels below bound",
+  "supported": true,
+  "evidence": "large 0.095 [0.037,0.159], small -0.056 [-0.096,-0.014]"
+ },
+ {
+  "id": "A3",
+  "text": "abstract: group-aware calibration lowers FDR in large panels (CI excludes 0)",
+  "supported": true,
+  "evidence": "-0.081 (95% CI -0.130 to -0.035)"
+ },
+ {
+  "id": "A4",
+  "text": "abstract: no fixed list length meets the FDR target",
+  "supported": true,
+  "evidence": "best fixed list length infeasible"
+ }
+]

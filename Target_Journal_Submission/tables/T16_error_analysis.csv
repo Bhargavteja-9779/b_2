@@ -1,7 +1,7 @@
 Regime,Method,Selected,False,True,Reliability FP,Reliability TP,Pred. SD FP,Pred. SD TP,Std. margin FP,Std. margin TP
-random,Truncation selection (top 1-q),9720,4965,4755,0.45,0.513,16.21,10.683,-0.14,0.252
-random,"Conformal selection, raw",2527,868,1659,0.514,0.554,7.426,4.444,0.209,0.662
-random,"Conformal selection, PEV-normalised (proposed)",2527,864,1663,0.515,0.557,7.618,4.343,0.22,0.685
-shift,Truncation selection (top 1-q),12008,7461,4547,0.382,0.421,14.906,12.687,-0.617,-0.019
-shift,"Conformal selection, raw",7207,3254,3953,0.416,0.443,9.32,6.986,-0.119,0.23
-shift,"Conformal selection, PEV-normalised (proposed)",7694,3571,4123,0.412,0.44,9.336,7.138,-0.16,0.198
+random,Truncation selection (top 1-q),10728,5446,5282,0.484,0.549,21.839,12.351,-0.142,0.262
+random,"Conformal selection, raw",2903,978,1925,0.556,0.599,7.343,4.638,0.218,0.683
+random,"Conformal selection, PEV-normalised (proposed)",2901,974,1927,0.557,0.602,7.17,4.554,0.227,0.703
+shift,Truncation selection (top 1-q),16760,10308,6452,0.521,0.56,29.347,19.193,-0.512,0.1
+shift,"Conformal selection, raw",10215,4782,5433,0.566,0.564,10.018,6.6,-0.003,0.46
+shift,"Conformal selection, PEV-normalised (proposed)",10708,5103,5605,0.553,0.558,9.977,6.725,-0.039,0.429

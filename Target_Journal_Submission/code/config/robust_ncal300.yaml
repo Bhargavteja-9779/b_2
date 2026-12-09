@@ -1,0 +1,10 @@
+# Calibration-size experiment on the two large panels (post hoc, supplementary): only the calibration fraction changes (about 300 calibration lines for maize/SoyNAM).
+base: default.yaml
+paths: {results: ../results_robust/ncal300, figures: ../results_robust/ncal300/figures, tables: ../results_robust/ncal300/tables, supplementary: ../results_robust/ncal300/supplementary}
+data: {datasets: [maize, soynam]}
+split:
+  cal_frac: 0.08
+  reps_random: {default: 6, maize: 6, soynam: 6}
+  reps_group: {default: 3, maize: 3, soynam: 3}
+models: {use: []}
+stats: {bootstrap: 1000}

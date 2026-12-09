@@ -155,7 +155,15 @@ def make_tables(cfg: dict, tabs: dict, stats: dict) -> None:
     tc = pd.DataFrame(stats.get("targeted_calibration", []))
     if len(tc):
         tc["FDR [95% CI]"] = [_ci(a, b, c) for a, b, c in zip(tc.fdr, tc.fdr_lo, tc.fdr_hi)]
-        tc["Method"] = tc.method
+        def _tc_label(m):
+            import re as _re
+            g = _re.fullmatch(r"cs_clip_(pev|raw)_(tc|ctl)(\d+)", m)
+            if not g:
+                return LABEL.get(m, m)
+            sc = "PEV-normalised" if g.group(1) == "pev" else "raw"
+            kind = "targeted labels" if g.group(2) == "tc" else "matched control labels"
+            return f"Conformal selection, {sc}, +{g.group(3)} {kind}"
+        tc["Method"] = tc.method.map(_tc_label)
         w.add("T11_targeted_calibration", "Targeted calibration: labelled target-population candidates added to the calibration set vs matched random-control labels",
               tc.rename(columns={"n_units": "Units", "power": "Power", "p_none": "P(no selection)", "m": "Mean test size"})
                 [["Method", "Units", "FDR [95% CI]", "Power", "P(no selection)", "Mean test size"]].round(3))
@@ -211,9 +219,26 @@ def make_tables(cfg: dict, tabs: dict, stats: dict) -> None:
     oc = pd.DataFrame(stats.get("oracle_ceiling", []))
     if len(oc):
         oc["Regime"] = oc.regime.map({"random": "Exchangeable (random split)", "shift": "Covariate shift (held-out group)"})
+        short = lambda k: ("Average-FDR oracle" if k.startswith("average-FDR") else "Strict oracle prefix" if k.startswith("per-replicate")
+                           else "Best fixed length meeting FDR <= alpha" if k.startswith("best fixed") else k.replace("fixed ", "Fixed ").replace(" list", ""))
+        oc["kind"] = oc.kind.map(short)
         oc = oc.rename(columns={"kind": "Rule (uses the labels; not a valid procedure)", "power": "Power", "fdr": "FDR", "mean_k": "Mean list length", "n_units": "Units"})
         w.add("T25_oracle_ceiling", "Ceilings for rules that rank candidates by the point prediction (GBLUP, alpha = 0.2, q = 0.8)",
-              oc[["Regime", "Rule (uses the labels; not a valid procedure)", "Units", "FDR", "Power", "Mean list length"]].round(3).fillna(""))
+              oc[["Regime", "Rule (uses the labels; not a valid procedure)", "Units", "FDR", "Power", "Mean list length"]].round(3).fillna("none"))
+
+    stt = pd.DataFrame(stats.get("stratified", []))
+    if len(stt):
+        stt["Method"] = stt.method.map(lambda m: LABEL.get(m, m))
+        stt["FDR [95% CI]"] = stt.apply(lambda r: f"{r.fdr:.3f} [{r.fdr_lo:.3f}, {r.fdr_hi:.3f}]", axis=1)
+        stt["Excess FDR [95% CI]"] = stt.apply(lambda r: f"{r.excess:+.3f} [{r.excess_lo:+.3f}, {r.excess_hi:+.3f}]", axis=1)
+        cols = {"kind": "Stratification", "stratum": "Stratum", "n_units": "Units", "power": "Power", "p_none": "P(no selection)", "frac_over_alpha": "Units with FDR > alpha"}
+        w.add("T26_stratified_excess_fdr", "Post hoc stratified analysis: FDR and excess FDR (FDR - alpha(1-pi1)) by panel size class and by panel x scheme (group-clustered bootstrap)",
+              stt.rename(columns=cols)[["Stratification", "Stratum", "Method", "Units", "FDR [95% CI]", "Excess FDR [95% CI]", "Power", "P(no selection)", "Units with FDR > alpha"]].round(3))
+    rb = pd.DataFrame(stats.get("remedy_effects_by_class", []))
+    if len(rb):
+        rb["Difference [95% CI]"] = rb.apply(lambda r: f"{r.mean_diff:+.3f} [{r.lo:+.3f}, {r.hi:+.3f}]", axis=1)
+        w.add("T27_remedy_effects_by_class", "Post hoc: paired effects of remedies (minus plain CS raw) on FDR and power under held-out groups, by panel size class",
+              rb.rename(columns={"stratum": "Panel class", "comparison": "Comparison", "metric": "Metric", "n_units": "Units"})[["Panel class", "Comparison", "Metric", "Units", "Difference [95% CI]"]])
 
     # ---- T19 efficiency
     ef = pd.DataFrame(stats.get("efficiency_by_panel", []))
