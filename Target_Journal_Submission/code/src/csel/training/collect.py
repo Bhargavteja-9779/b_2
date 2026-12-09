@@ -35,7 +35,8 @@ def collect(cfg: dict) -> dict[str, pd.DataFrame]:
         cand[c] = cand[c].astype(bool)
     res = resolve(cfg, "results")
     res.mkdir(parents=True, exist_ok=True)
-    out["rows"].to_csv(res / "raw_results.csv", index=False)           # manifest name: results/raw_results.csv
+    out["rows"].to_csv(res / "raw_results.csv", index=False)           # manifest name: results/raw_results.csv (plain text, git-ignored: > 100 MB)
+    out["rows"].to_csv(res / "raw_results.csv.gz", index=False, compression="gzip")   # committed copy of the same table
     for k in ("task", "ranking", "skipped"):
         out[k].to_csv(res / f"{k}_diagnostics.csv", index=False)
     out["candidates"].to_csv(res / "candidates.csv.gz", index=False)

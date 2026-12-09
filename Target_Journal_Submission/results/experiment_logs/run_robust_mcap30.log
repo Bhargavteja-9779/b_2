@@ -4,3 +4,14 @@
 [tasks] 150/510  {'done': 150, 'cached': 0, 'skipped': 0, 'error': 0}  21s
 [tasks] 200/510  {'done': 200, 'cached': 0, 'skipped': 0, 'error': 0}  26s
 [tasks] 250/510  {'done': 250, 'cached': 0, 'skipped': 0, 'error': 0}  31s
+[tasks] 300/510  {'done': 300, 'cached': 0, 'skipped': 0, 'error': 0}  37s
+[tasks] 350/510  {'done': 350, 'cached': 0, 'skipped': 0, 'error': 0}  43s
+[tasks] 400/510  {'done': 400, 'cached': 0, 'skipped': 0, 'error': 0}  49s
+[tasks] 450/510  {'done': 450, 'cached': 0, 'skipped': 0, 'error': 0}  56s
+[tasks] 500/510  {'done': 500, 'cached': 0, 'skipped': 0, 'error': 0}  66s
+[tasks] 510/510  {'done': 510, 'cached': 0, 'skipped': 0, 'error': 0}  67s
+== collecting
+{'rows': (114240, 16), 'task': (510, 34), 'ranking': (4590, 11), 'candidates': (15300, 18), 'skipped': (0, 0)}
+== statistics
+[warn] visualization modules not available: visualization skipped (--no-viz)
+done in 79s

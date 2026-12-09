@@ -182,6 +182,9 @@ def run_statistics(rows: pd.DataFrame, task: pd.DataFrame, ranking: pd.DataFrame
     for (p, reg, meth), s in main[main.method.isin(["truncation", "cs_clip_raw", "cs_clip_pev"])].groupby(["panel", "regime", "method"]):
         by_panel.append(dict(panel=p, regime=reg, method=meth, n_units=len(s), fdr=float(s.fdr.mean()), power=float(s.power.mean()),
                              p_none=float(s.p_none.mean()), pi1=float(s.pi1.mean())))
+    nn = task[task.model == "gblup"].groupby("panel").agg(n_cal=("n_cal", "median"), n_train=("n_train", "median"), m=("n_test", "median"))
+    for r in by_panel:
+        r["n_cal"], r["n_train"] = float(nn.loc[r["panel"], "n_cal"]), float(nn.loc[r["panel"], "n_train"])
     res["by_scheme"], res["by_panel"] = by_scheme, by_panel
 
     # ---- sensitivity: alpha and q curves; targeted-calibration budgets
@@ -287,6 +290,16 @@ def run_statistics(rows: pd.DataFrame, task: pd.DataFrame, ranking: pd.DataFrame
                 conf.append(dict(regime=reg, method=meth, TP=int((sel & s.above).sum()), FP=int((sel & ~s.above).sum()),
                                  FN=int((~sel & s.above).sum()), TN=int((~sel & ~s.above).sum())))
         res["confusion"] = conf
+    if len(cands):
+        cg = cands[cands.model == "gblup"].copy()
+        cg["regime"] = cg.scheme.map(regime_of)
+        per_task = cg.groupby(UNIT + ["rep", "regime"]).agg(sd_mean=("sd", "mean"), sd_std=("sd", "std")).reset_index()
+        per_task["cv"] = per_task.sd_std / per_task.sd_mean
+        res["predictive_sd_cv"] = [dict(regime=r, mean_cv=float(s.cv.mean()), median_cv=float(s.cv.median()), n_tasks=len(s))
+                                   for r, s in per_task.groupby("regime")]
+    # ---- oracle ceilings for any rule that ranks candidates by the point prediction (uses labels: NOT a valid procedure)
+    if len(cands):
+        res["oracle_ceiling"] = oracle_ceiling(cands, a0)
     fdp = rows[(rows.model == "gblup") & (rows.q == q0) & (rows.alpha == a0) & rows.method.isin(["cs_clip_raw", "cs_clip_pev"])].copy()
     fdp["regime"] = fdp.scheme.map(regime_of)
     res["fdp_tail"] = [dict(method=m, regime=r, frac_fdp_gt_0p5=float((s.fdp > 0.5).mean()), frac_fdp_eq_1=float((s.fdp >= 0.999).mean()),
@@ -294,6 +307,84 @@ def run_statistics(rows: pd.DataFrame, task: pd.DataFrame, ranking: pd.DataFrame
                       for (m, r), s in fdp.groupby(["method", "regime"])]
     res["_units"] = {m: t for m, t in tables.items()}
     return res
+
+
+def oracle_ceiling(cands: pd.DataFrame, alpha: float, model: str = "gblup") -> list[dict]:
+    """Ceilings for rules that rank candidates by the point prediction mu (identical to the raw-margin ranking).
+    (a) per-replicate oracle: in every task the longest prefix of the ranking whose *realised* FDP <= alpha (needs the labels);
+    (b) tuned top-fraction: one fraction f of candidates per regime, chosen with the labels so that the unit-mean FDR is <= alpha, maximising power.
+    Both are upper bounds on what a label-free rule using this ranking can achieve; they show whether low power stems from the
+    conformal machinery or from the information in the predictions."""
+    cg = cands[cands.model == model].copy()
+    cg["regime"] = cg.scheme.map(regime_of)
+    keys = UNIT + ["rep"]
+    ks = list(range(0, 31))
+    per_task, per_f = [], []
+    for k_, g in cg.groupby(keys + ["regime"], sort=False):
+        g = g.sort_values("mu", ascending=False)
+        ab = g.above.to_numpy(bool)
+        m, n1 = len(ab), int(ab.sum())
+        tp = np.cumsum(ab)
+        fp = np.cumsum(~ab)
+        kk = np.arange(1, m + 1)
+        ok = np.where(fp / kk <= alpha)[0]
+        kstar = int(ok.max()) + 1 if len(ok) else 0
+        pw = (tp[kstar - 1] / n1) if (kstar > 0 and n1 > 0) else 0.0
+        per_task.append(dict(zip(keys + ["regime"], k_), kstar=kstar, power=pw if n1 > 0 else np.nan,
+                             fdp=(fp[kstar - 1] / kstar) if kstar else 0.0, n1=n1, m=m))
+        for k in ks:
+            kc = min(k, m)
+            per_f.append(dict(zip(keys + ["regime"], k_), k=k, fdp=(fp[kc - 1] / kc) if kc else 0.0,
+                              power=(tp[kc - 1] / n1) if (kc and n1) else (0.0 if n1 else np.nan)))
+    pt = pd.DataFrame(per_task)
+    out = []
+    # (c) average-FDR oracle: choose the list length of every replicate with the labels to maximise mean power subject to mean FDP <= alpha
+    #     (Lagrangian relaxation, bisection on the multiplier); the strictest-possible ceiling for any rule that ranks by mu and controls the average FDR
+    for reg, s_ in cg.groupby("regime"):
+        P, F = [], []
+        for k_, g in s_.groupby(keys, sort=False):
+            g = g.sort_values("mu", ascending=False)
+            ab = g.above.to_numpy(bool)
+            m, n1 = len(ab), int(ab.sum())
+            if n1 == 0:
+                continue
+            kk = np.arange(0, m + 1)
+            tp = np.concatenate([[0], np.cumsum(ab)])
+            fp = np.concatenate([[0], np.cumsum(~ab)])
+            P.append(tp / n1)
+            F.append(np.where(kk > 0, fp / np.maximum(kk, 1), 0.0))
+        w = max(len(x) for x in P)
+        P = np.array([np.pad(x, (0, w - len(x)), constant_values=x[-1]) for x in P])
+        F = np.array([np.pad(x, (0, w - len(x)), constant_values=x[-1]) for x in F])
+        lo, hi = 0.0, 1e4
+        for _ in range(60):
+            lam = (lo + hi) / 2
+            kbest = np.argmax(P - lam * F, axis=1)
+            fdr_l = F[np.arange(len(F)), kbest].mean()
+            if fdr_l > alpha:
+                lo = lam
+            else:
+                hi = lam
+        kbest = np.argmax(P - hi * F, axis=1)
+        out.append(dict(regime=reg, kind="average-FDR oracle (list length per replicate chosen with labels; mean FDP <= alpha)",
+                        power=float(P[np.arange(len(P)), kbest].mean()), fdr=float(F[np.arange(len(F)), kbest].mean()),
+                        mean_k=float(kbest.mean()), n_units=int(s_[UNIT].drop_duplicates().shape[0])))
+    for reg, s in pt.groupby("regime"):
+        u = s.groupby(UNIT, as_index=False).agg(power=("power", "mean"), fdp=("fdp", "mean"), kstar=("kstar", "mean"))
+        out.append(dict(regime=reg, kind="per-replicate oracle prefix (realised FDP <= alpha)", power=float(u.power.mean()), fdr=float(u.fdp.mean()),
+                        mean_k=float(u.kstar.mean()), n_units=len(u)))
+    pf = pd.DataFrame(per_f)
+    for reg, s in pf.groupby("regime"):
+        u = s.groupby(UNIT + ["k"], as_index=False).agg(power=("power", "mean"), fdp=("fdp", "mean"))
+        a = u.groupby("k", as_index=False).agg(power=("power", "mean"), fdr=("fdp", "mean"))
+        feas = a[(a.fdr <= alpha) & (a.k > 0)]
+        best = feas.sort_values("power").iloc[-1] if len(feas) else None
+        out.append(dict(regime=reg, kind="best fixed list length k>0 (unit-mean FDR <= alpha)", power=float(best.power) if best is not None else None,
+                        fdr=float(best.fdr) if best is not None else None, mean_k=float(best.k) if best is not None else None, n_units=int(u[UNIT].drop_duplicates().shape[0])))
+        for k in (1, 3, 5, 12):
+            r = a[a.k == k].iloc[0]
+            out.append(dict(regime=reg, kind=f"fixed top-{k} list", power=float(r.power), fdr=float(r.fdr), mean_k=float(k), n_units=int(u[UNIT].drop_duplicates().shape[0])))
+    return out
 
 
 EXT_LABEL = {"xcs_raw": "Cross-fitted CS, raw", "xcs_pev": "Cross-fitted CS, PEV-normalised", "scs_raw": "Split CS, raw (matched)",

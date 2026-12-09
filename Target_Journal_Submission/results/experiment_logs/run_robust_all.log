@@ -5,3 +5,12 @@ done in 98s
 [warn] visualization modules not available: visualization skipped (--no-viz)
 done in 75s
 == robust mcap30 Wed Dec  9 18:40:34 UTC 2026
+[warn] visualization modules not available: visualization skipped (--no-viz)
+done in 79s
+== robust mcap120 Wed Dec  9 18:41:55 UTC 2026
+[warn] visualization modules not available: visualization skipped (--no-viz)
+done in 85s
+== robust dup095 Wed Dec  9 18:43:22 UTC 2026
+[warn] visualization modules not available: visualization skipped (--no-viz)
+done in 93s
+ALL_ROBUST_DONE

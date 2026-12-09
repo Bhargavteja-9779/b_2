@@ -1,0 +1,21 @@
+== running extension tasks
+[ext tasks] 100/1890  {'done': 100, 'cached': 0, 'skipped': 0, 'error': 0}  8s
+[ext tasks] 200/1890  {'done': 200, 'cached': 0, 'skipped': 0, 'error': 0}  17s
+[ext tasks] 300/1890  {'done': 300, 'cached': 0, 'skipped': 0, 'error': 0}  25s
+[ext tasks] 400/1890  {'done': 400, 'cached': 0, 'skipped': 0, 'error': 0}  31s
+[ext tasks] 500/1890  {'done': 500, 'cached': 0, 'skipped': 0, 'error': 0}  36s
+[ext tasks] 600/1890  {'done': 600, 'cached': 0, 'skipped': 0, 'error': 0}  41s
+[ext tasks] 700/1890  {'done': 700, 'cached': 0, 'skipped': 0, 'error': 0}  46s
+[ext tasks] 800/1890  {'done': 800, 'cached': 0, 'skipped': 0, 'error': 0}  50s
+[ext tasks] 900/1890  {'done': 900, 'cached': 0, 'skipped': 0, 'error': 0}  55s
+[ext tasks] 1000/1890  {'done': 1000, 'cached': 0, 'skipped': 0, 'error': 0}  60s
+[ext tasks] 1100/1890  {'done': 1100, 'cached': 0, 'skipped': 0, 'error': 0}  66s
+[ext tasks] 1200/1890  {'done': 1200, 'cached': 0, 'skipped': 0, 'error': 0}  72s
+[ext tasks] 1300/1890  {'done': 1300, 'cached': 0, 'skipped': 0, 'error': 0}  78s
+[ext tasks] 1400/1890  {'done': 1400, 'cached': 0, 'skipped': 0, 'error': 0}  84s
+[ext tasks] 1500/1890  {'done': 1500, 'cached': 0, 'skipped': 0, 'error': 0}  90s
+[ext tasks] 1600/1890  {'done': 1600, 'cached': 0, 'skipped': 0, 'error': 0}  112s
+[ext tasks] 1700/1890  {'done': 1700, 'cached': 0, 'skipped': 0, 'error': 0}  143s
+[ext tasks] 1800/1890  {'done': 1800, 'cached': 0, 'skipped': 0, 'error': 0}  174s
+[ext tasks] 1890/1890  {'done': 1890, 'cached': 0, 'skipped': 0, 'error': 0}  203s
+== extension statistics saved

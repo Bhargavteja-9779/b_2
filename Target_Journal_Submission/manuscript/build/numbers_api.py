@@ -18,6 +18,13 @@ class Numbers:
         for k in ("main_gblup", "main_xgb", "main_mlp"):
             for r in self.stats.get(k) or []:
                 self._main[(r["model"], r["method"], r["regime"])] = r
+        import yaml
+        self.cfg = yaml.safe_load((self.root / "code" / "config" / "default.yaml").read_text())
+        self.m_cap = self.cfg["split"]["m_cap"]
+        td = pd.read_csv(self.root / "results" / "task_diagnostics.csv", usecols=["panel", "model"])
+        self.n_tasks = int((td.model == "gblup").sum())
+        sk = self.root / "results" / "skipped_diagnostics.csv"
+        self.n_skipped = max(0, sum(1 for _ in open(sk)) - 1) if sk.exists() else 0
         self.prim = {r["name"].split(" ")[0]: r for r in self.stats["primary_comparisons"]}
         self.sec = {r["name"]: r for r in self.stats["secondary_comparisons"]}
 

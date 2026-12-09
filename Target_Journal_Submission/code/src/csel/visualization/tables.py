@@ -132,8 +132,9 @@ def make_tables(cfg: dict, tabs: dict, stats: dict) -> None:
     if len(bp):
         bp["Method"] = bp.method.map(lambda m: LABEL.get(m, m))
         w.add("T8_by_panel", "FDR and power by panel and regime (GBLUP)",
-              bp.rename(columns={"panel": "Panel", "regime": "Regime", "n_units": "Units", "fdr": "FDR", "power": "Power", "p_none": "P(no selection)", "pi1": "Positive fraction"})
-                [["Panel", "Regime", "Method", "Units", "FDR", "Power", "P(no selection)", "Positive fraction"]].round(3))
+              bp.rename(columns={"panel": "Panel", "regime": "Regime", "n_units": "Units", "fdr": "FDR", "power": "Power", "p_none": "P(no selection)", "pi1": "Positive fraction",
+                                 "n_cal": "Median n_cal", "n_train": "Median n_train"})
+                [["Panel", "Median n_train", "Median n_cal", "Regime", "Method", "Units", "FDR", "Power", "P(no selection)", "Positive fraction"]].round(3))
 
     # ---- T9 sensitivity
     sa = pd.DataFrame(stats.get("sens_alpha", []))
@@ -206,6 +207,13 @@ def make_tables(cfg: dict, tabs: dict, stats: dict) -> None:
               ft.rename(columns={"regime": "Regime", "frac_fdp_gt_0p5": "P(FDP>0.5)", "frac_fdp_eq_1": "P(FDP=1)", "p95": "95th pct FDP",
                                  "frac_no_selection": "P(no selection)", "n": "Replicates"})
                 [["Regime", "Method", "Replicates", "P(FDP>0.5)", "P(FDP=1)", "95th pct FDP", "P(no selection)"]].round(3))
+
+    oc = pd.DataFrame(stats.get("oracle_ceiling", []))
+    if len(oc):
+        oc["Regime"] = oc.regime.map({"random": "Exchangeable (random split)", "shift": "Covariate shift (held-out group)"})
+        oc = oc.rename(columns={"kind": "Rule (uses the labels; not a valid procedure)", "power": "Power", "fdr": "FDR", "mean_k": "Mean list length", "n_units": "Units"})
+        w.add("T25_oracle_ceiling", "Ceilings for rules that rank candidates by the point prediction (GBLUP, alpha = 0.2, q = 0.8)",
+              oc[["Regime", "Rule (uses the labels; not a valid procedure)", "Units", "FDR", "Power", "Mean list length"]].round(3).fillna(""))
 
     # ---- T19 efficiency
     ef = pd.DataFrame(stats.get("efficiency_by_panel", []))
