@@ -1,5 +1,11 @@
 [
  {
+  "id": "L1",
+  "text": "independent leakage audit found no violation in any task and max cross-role correlation below the duplicate threshold",
+  "supported": true,
+  "evidence": "2370 tasks, max 0.979 < 0.98"
+ },
+ {
   "id": "R1a",
   "text": "accuracy under shift is lower than under random splits",
   "supported": true,
@@ -48,6 +54,12 @@
   "evidence": "small -0.050; large 0.008 [-0.033,0.050]"
  },
  {
+  "id": "R3m",
+  "text": "t interval over panel means: FDR - alpha below zero under random splits, includes zero under shift",
+  "supported": true,
+  "evidence": "random [-0.113,-0.036], shift [-0.140,0.012]"
+ },
+ {
   "id": "R3a",
   "text": "H2 not supported: pooled shift FDR below alpha and C2 bootstrap CI includes zero",
   "supported": true,
@@ -82,6 +94,24 @@
   "text": "maize cluster shift has the largest inflation among the four large-panel strata",
   "supported": true,
   "evidence": "0.405"
+ },
+ {
+  "id": "R3j",
+  "text": "within-panel shift excess FDR CI above zero in maize and SoyNAM",
+  "supported": true,
+  "evidence": "maize [0.020,0.247], soynam [0.010,0.133]"
+ },
+ {
+  "id": "R3k",
+  "text": "dropping either large panel removes the pooled excess",
+  "supported": true,
+  "evidence": "-0.017, -0.014"
+ },
+ {
+  "id": "R3l",
+  "text": "panel-level size association not significant (exact permutation p > 0.05)",
+  "supported": true,
+  "evidence": "rho 0.500, p 0.216"
  },
  {
   "id": "R3g",
@@ -180,6 +210,24 @@
   "evidence": "0.636"
  },
  {
+  "id": "R6e",
+  "text": "power across panels only loosely related to calibration size (|rho| < 0.7, 8 panels)",
+  "supported": true,
+  "evidence": "rho 0.429"
+ },
+ {
+  "id": "R6f",
+  "text": "power under random splits increases with trait heritability (rho > 0.5), weakly under shift (rho < 0.3)",
+  "supported": true,
+  "evidence": "0.764, 0.141"
+ },
+ {
+  "id": "R6g",
+  "text": "per list under shift, conformal selection advances fewer false lines than truncation selection but also fewer true lines",
+  "supported": true,
+  "evidence": "3.37<7.03; 3.69<4.46"
+ },
+ {
   "id": "R6a",
   "text": "conditional FDR above bound (empty lists dilute the average)",
   "supported": true,
@@ -264,6 +312,12 @@
   "evidence": "C1 -0.079, C2 -0.033, C3 0.0040"
  },
  {
+  "id": "D1",
+  "text": "large panels, shift: share of positives equal in calibration and candidates (|difference| < 0.01) and not associated with FDR (|rho| < 0.3)",
+  "supported": true,
+  "evidence": "gap 0.0012, rho 0.078"
+ },
+ {
   "id": "D2",
   "text": "learned scale gives higher power than raw under shift with FDR above alpha",
   "supported": true,
@@ -280,6 +334,12 @@
   "text": "group-aware calibration brings large-panel FDR to within 0.03 of the bound",
   "supported": true,
   "evidence": "0.174 vs 0.160"
+ },
+ {
+  "id": "A5",
+  "text": "abstract: conformal selection advances fewer incorrect lines per list than truncation selection in both regimes",
+  "supported": true,
+  "evidence": "3.37<7.03; 1.12<6.05"
  },
  {
   "id": "A1",

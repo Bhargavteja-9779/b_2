@@ -1,0 +1,20 @@
+# Review round 8 — Reviewer 8: handling editor of the target journal (scope, format, policy)
+
+*Adversarial self-review by a simulated reviewer; not external peer review. Journal requirements were read from the journal's own pages on 2026-12-09 and are recorded in `journal_selection/selected_journal.md`.*
+
+**Materials examined:** `journal_selection/*`, the compiled manuscript (DOCX/PDF), `REVIEW/consistency_audit.json`, `REVIEW/docx_audit.json`, figures.
+
+| # | Severity | Check / concern | Resolution | Status |
+|---|---|---|---|---|
+| 8.1 | Major | Scope: is a methodological benchmark of conformal selection within *Frontiers in Plant Science — Plant Breeding*? | Genomic selection/prediction is core to the section; an open Research Topic on AI for plant breeding exists; the closest article (Kumar et al. 2026) is in the same journal. Plant Breeding guidance expects genomic-selection studies to have N > 200 lines: all panels have 324–5,143 genotyped lines. | Verified |
+| 8.2 | Major | Required structure: Introduction (no sub-headings) / Materials and methods / Results / Discussion / Conclusions + statements. | Structure matches; the Introduction has no sub-headings. Added the missing **Ethics statement** and **Supplementary material** statement; Data availability, Author contributions, Funding, Conflict of interest, Acknowledgments and Generative-AI statement are present. | Fixed |
+| 8.3 | Major | Abstract: one structured paragraph, ≤ 350 words, no citations. | Structured (Background/Methods/Results/Conclusions) and in one paragraph; was 350 words (at the limit; 354 by a stricter counter), now 315 (319 stricter) after tightening, leaving room. No citations. | Fixed |
+| 8.4 | Moderate | Keywords 5–8; word limit 12,000. | 7 keywords; main text about 7,000 words (`consistency_audit.json` counts 7,360 including captions). | Verified |
+| 8.5 | Moderate | Tables: editable, captions before tables, placed at the end; figures at 300 dpi, 85 or 180 mm wide. | Eight real Word tables with the caption above, after the references (the DOCX audit re-opens the file and counts 8 tables / 8 captions); table layout re-checked page by page after the first build showed wrapped numbers and was corrected by a fixed-layout post-processor. All figures are 300 dpi PNG at about 180 mm width (PDF vector copies in `figures/`). | Fixed |
+| 8.6 | Moderate | Citation style (Frontiers uses author–year/Harvard). | pandoc-citeproc author–date style; all references carry DOI or URL; 41 entries, each machine-verified (`supplementary/S3_citation_verification.*`). The production team will re-style. | Accepted |
+| 8.7 | Major | Generative-AI policy: disclosure required; AI cannot be an author. | Dedicated statement present and also repeated in the cover letter and the Author-contributions section; the submitting author is named as responsible. | Verified |
+| 8.8 | Major | Submission details that only the human can supply: author names, affiliations, ORCID, corresponding e-mail, funding, conflict-of-interest confirmation, repository URL/DOI. | Left as visible placeholders in the manuscript and cover letter; the consistency audit asserts that placeholders are still present and that no e-mail address was inserted. **The submission is not complete until these are filled.** | Open (needs the author) |
+| 8.9 | Major | The requirement "final acceptance within 72 days". | Measured, not claimed by the journal: median submission-to-acceptance 61 days (IQR 44–90; n = 220 PubMed records, 2025–2026), but ≈ 37% of papers exceed 72 days. The cap is therefore met for a typical paper only; acceptance cannot be guaranteed. Journal metrics (JIF 5.9; Q1 in Plant Sciences) come from the journal's page and aggregators; Clarivate JCR itself could not be accessed, so they are **not verified**; the APC was not confirmed. | Disclosed |
+| 8.10 | Minor | Title length and clarity. | 17 words; states the topic and the three outcomes. | Verified |
+
+**Reviewer verdict:** formally compliant once the author-supplied items (8.8) are completed; the timing and impact-factor statements remain unverified by design and are flagged as such in the risk report.

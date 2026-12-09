@@ -25,6 +25,12 @@ class Numbers:
         self.n_tasks = int((td.model == "gblup").sum())
         sk = self.root / "results" / "skipped_diagnostics.csv"
         self.n_skipped = max(0, sum(1 for _ in open(sk)) - 1) if sk.exists() else 0
+        rc = self.root / "REVIEW" / "review_checks.json"
+        self.rc = json.loads(rc.read_text()) if rc.exists() else None
+        lk = self.root / "results" / "leakage_check.json"
+        self.leak = json.loads(lk.read_text()) if lk.exists() else None
+        pv = self.root / "results" / "prevalence_check_summary.json"
+        self.prev = json.loads(pv.read_text()) if pv.exists() else None
         self.prim = {r["name"].split(" ")[0]: r for r in self.stats["primary_comparisons"]}
         self.sec = {r["name"]: r for r in self.stats["secondary_comparisons"]}
 

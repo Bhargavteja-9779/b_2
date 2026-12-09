@@ -1,0 +1,22 @@
+{
+ "design": "two independent runs of `run_all.py --mode quick` (wheat+bean; 3 models; --jobs 2) with separate output directories, started from the same cached genotype contexts and the same seed",
+ "raw_results_csv_sha256": {
+  "a": "a120ba826499abcd88a995afe95d930d49fe104c6d66ef1df9b4f9eb6a163a71",
+  "b": "a120ba826499abcd88a995afe95d930d49fe104c6d66ef1df9b4f9eb6a163a71"
+ },
+ "identical_raw_results": true,
+ "n_rows": 20208,
+ "max_abs_difference_numeric_columns": 0.0,
+ "metrics_json_identical_excluding_timings": true,
+ "statistics_json_identical_excluding_timings": true,
+ "task_diagnostics_identical_excluding_timing_columns": true,
+ "caveat": "The cached genotype contexts (GRM, PCs, clusters) were shared by both runs; building them from the raw downloads is deterministic but was not re-run inside this check.",
+ "regeneration_from_committed_tables": {
+  "command": "python run_all.py --mode full --from-tables (in a clean results directory containing only raw_results.csv.gz, task/ranking/skipped_diagnostics.csv and candidates.csv.gz)",
+  "numbers_compared": 7330,
+  "differences_gt_1e-12": 26,
+  "max_abs_difference_headline_results": 2.1e-09,
+  "max_abs_difference_any": 0.0034,
+  "note": "differences arise from tie handling after the CSV round trip (rank-biserial, Wilcoxon and Spearman p-values of secondary comparisons); all intervals and primary conclusions are unchanged"
+ }
+}

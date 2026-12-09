@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 from numbers_api import Numbers  # noqa: E402
+from results_text import _sc, _rem  # noqa: E402
 
 
 def main() -> None:
@@ -31,15 +32,24 @@ def main() -> None:
         "assumes that candidates and calibration lines are exchangeable, which is rarely true in breeding, where candidates are less related to the labelled lines. "
         "To our knowledge it has not been measured on real crop panels, and the only crop-genomics study of conformal selection we are aware of, by Kumar et al. "
         "(2026) in your journal, used simulated data.")
+    lg, sm = _sc(S, "large", "shift", "cs_clip_raw"), _sc(S, "small", "shift", "cs_clip_raw")
+    lgr = _sc(S, "large", "random", "cs_clip_raw")
+    gl = _rem(S, "large", "cs_clip_raw_gc minus cs_clip_raw", "fdr")
     d.add_paragraph(
         f"We evaluated conformal selection on eight public genotype–phenotype panels (seven species; GBLUP, XGBoost and a neural network) with random splits and with whole "
-        f"genetic groups held out, using a pre-specified protocol with duplicate-genotype-aware splitting and panel-clustered statistics. Truncation selection advanced lists in which "
-        f"{S.pct('truncation', 'random', 'fdr')} (random splits) to {S.pct('truncation', 'shift', 'fdr')} (held-out groups) of the lines did not exceed the benchmark; conformal selection "
-        f"kept the FDR at {S.val('cs_clip_raw', 'random', 'fdr')} and {S.val('cs_clip_raw', 'shift', 'fdr')} at a nominal level of {a}, including under relatedness shift, but at the price of power "
-        f"({S.val('cs_clip_raw', 'random', 'power')} and {S.val('cs_clip_raw', 'shift', 'power')}) and of empty lists in {S.pct('cs_clip_raw', 'random', 'p_no_selection')} and "
-        f"{S.pct('cs_clip_raw', 'shift', 'p_no_selection')} of the replicates. Two of our three pre-specified hypotheses were not supported: relatedness shift did not inflate the FDR on average, and "
-        f"normalising the scores by the GBLUP prediction-error variance brought no gain. We report these negative results, together with the failure of weighting, "
-        f"group-aware calibration and targeted labelling to improve the trade-off, because they bear directly on what breeders should do with conformal methods.")
+        f"genetic groups held out, using a protocol fixed before the experiments (duplicate-genotype-aware splitting, panel-clustered statistics, Holm-corrected primary tests). "
+        f"Truncation selection advanced lists in which {S.pct('truncation', 'random', 'fdr')} (random splits) to {S.pct('truncation', 'shift', 'fdr')} (held-out groups) of the lines did not "
+        f"exceed the benchmark. Conformal selection kept the FDR at {S.val('cs_clip_raw', 'random', 'fdr')} under random splits (bound {S.val('cs_clip_raw', 'random', 'bound')} at a nominal level of {a}), "
+        f"but power was low ({S.val('cs_clip_raw', 'random', 'power')} and {S.val('cs_clip_raw', 'shift', 'power')}) and the list was empty in {S.pct('cs_clip_raw', 'random', 'p_no_selection')} and "
+        f"{S.pct('cs_clip_raw', 'shift', 'p_no_selection')} of the replicates.")
+    d.add_paragraph(
+        f"Two of our three pre-specified hypotheses were not supported on average over all panels: relatedness shift did not inflate the FDR above the nominal level "
+        f"(pooled FDR {S.val('cs_clip_raw', 'shift', 'fdr')}), and normalising scores by the GBLUP prediction-error variance brought no gain. A post hoc stratification by panel size, which we label "
+        f"as such, explains why: in the six small panels (about 100–230 calibration lines) the rule was conservative under shift (FDR {sm['fdr']:.2f}, empty lists in {100 * sm['p_none']:.0f}% of the replicates), "
+        f"whereas in maize and SoyNAM (more than 1,300 calibration lines) the FDR rose from {lgr['fdr']:.2f} under random splits to {lg['fdr']:.2f} under held-out groups, above the guarantee bound "
+        f"(excess {lg['excess']:+.3f}, 95% interval {lg['excess_lo']:+.3f} to {lg['excess_hi']:+.3f}). Calibrating on held-out-group-like data reduced the FDR in those panels by {abs(gl['mean_diff']):.2f} at a similar loss of power. "
+        f"Because the size effect rests on two panels that also differ in species and in the type of shift, we present it as a hypothesis-generating finding and report the failures of weighting, "
+        f"variance normalisation and targeted labelling alongside it, because they bear directly on what breeders should do with conformal methods.")
     d.add_paragraph(
         "We believe the manuscript suits the Plant Breeding section: it addresses a methodological question in genomic selection with real data from several crops, "
         "reports an honest benchmark including negative findings, and ships a complete, reproducible code package (single command, fixed seeds, checksum-verified public data).")

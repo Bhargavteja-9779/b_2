@@ -29,12 +29,15 @@ def main() -> None:
     ap.add_argument("--config", default=None, help="override config path")
     ap.add_argument("--only", nargs="*", default=None, help="restrict to some panels")
     ap.add_argument("--skip-run", action="store_true", help="reuse existing raw task files (re-analyse only)")
+    ap.add_argument("--from-tables", action="store_true", help="re-analyse from the committed tidy tables (raw_results.csv.gz etc.) instead of the per-task files; implies --skip-run")
     ap.add_argument("--jobs", type=int, default=None)
     ap.add_argument("--no-viz", action="store_true", help="skip tables and figures (robustness runs)")
     ap.add_argument("--ext", action="store_true", help="also run the exploratory cross-fit extension (config extensions.crossfit)")
     ap.add_argument("--ext-only", action="store_true", help="run only the extension (main results must exist)")
     a = ap.parse_args()
     cfg = load_config(a.config or ("config/quick.yaml" if a.mode == "quick" else "config/default.yaml"))
+    if a.from_tables:
+        a.skip_run = True
     if a.jobs:
         cfg["runtime"]["n_jobs"] = a.jobs
     set_global_seed(cfg["seed"])
@@ -54,7 +57,7 @@ def main() -> None:
                             sklearn=sklearn.__version__, torch=torch.__version__, xgboost=xgboost.__version__)
 
     from csel.training.runner import run_all_tasks
-    from csel.training.collect import collect
+    from csel.training.collect import collect, load_collected
     from csel.statistics.analysis import run_statistics, save_statistics
 
     if not a.skip_run and not a.ext_only:
@@ -74,7 +77,7 @@ def main() -> None:
         if a.ext_only:
             return
     print("== collecting", flush=True)
-    tabs = collect(cfg)
+    tabs = load_collected(cfg) if a.from_tables else collect(cfg)
     print({k: v.shape for k, v in tabs.items()}, flush=True)
     print("== statistics", flush=True)
     stats = run_statistics(tabs["rows"], tabs["task"], tabs["ranking"], tabs["candidates"], cfg)

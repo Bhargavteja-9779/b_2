@@ -28,19 +28,21 @@
   "Discussion",
   "Conclusions",
   "Data availability statement",
+  "Ethics statement",
   "Author contributions",
   "Funding",
   "Conflict of interest",
   "Acknowledgments",
+  "Supplementary material",
   "Generative AI statement",
   "References",
   "Tables"
  ],
- "n_paragraphs": 150,
+ "n_paragraphs": 158,
  "n_tables": 8,
  "n_table_captions": 8,
  "n_inline_images": 9,
  "n_figure_captions": 9,
- "words": 8641,
+ "words": 9470,
  "problems": []
 }

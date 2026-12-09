@@ -1,0 +1,107 @@
+[
+ {
+  "check": "every cited figure has a caption",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "every figure caption is cited in the text",
+  "ok": true,
+  "detail": "['1']"
+ },
+ {
+  "check": "every cited table has a caption",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "every table caption is cited in the text",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "figure numbers consecutive",
+  "ok": false,
+  "detail": "[1, 2, 3, 5, 6, 7, 8, 9, 10]"
+ },
+ {
+  "check": "table numbers consecutive",
+  "ok": true,
+  "detail": "[1, 2, 3, 4, 5, 6, 7, 8]"
+ },
+ {
+  "check": "supplementary tables cited exist",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "supplementary figures cited exist",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "no unresolved S-T / S-fig tokens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "operating point alpha=0.2, q=0.8 stated",
+  "ok": true,
+  "detail": "(0.2, 0.8)"
+ },
+ {
+  "check": "three hypotheses (H1-H3) only",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "eight panels stated consistently",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "seven species stated",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "no TODO / lorem / xxx",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "author placeholders still present (to be completed by the submitting author)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "no e-mail address in manuscript",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "no nan / None strings",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "abstract <= 350 words",
+  "ok": true,
+  "detail": "350"
+ },
+ {
+  "check": "5-8 keywords",
+  "ok": true,
+  "detail": "7"
+ },
+ {
+  "check": "main text <= 12,000 words",
+  "ok": true,
+  "detail": "7360"
+ },
+ {
+  "check": "all registered claims supported",
+  "ok": true,
+  "detail": "61 claims"
+ }
+]

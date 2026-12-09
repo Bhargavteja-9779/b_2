@@ -41,3 +41,22 @@ def collect(cfg: dict) -> dict[str, pd.DataFrame]:
         out[k].to_csv(res / f"{k}_diagnostics.csv", index=False)
     out["candidates"].to_csv(res / "candidates.csv.gz", index=False)
     return out
+
+
+def load_collected(cfg: dict) -> dict[str, pd.DataFrame]:
+    """Re-load the committed tidy tables (raw_results.csv.gz, *_diagnostics.csv, candidates.csv.gz) instead of the git-ignored per-task files, so that the statistics,
+    tables and figures can be regenerated from a fresh clone (``run_all.py --from-tables``)."""
+    res = resolve(cfg, "results")
+    rd = lambda name, **kw: pd.read_csv(res / name, low_memory=False, **kw)
+    out = {"rows": rd("raw_results.csv.gz"), "task": rd("task_diagnostics.csv"), "ranking": rd("ranking_diagnostics.csv"), "candidates": rd("candidates.csv.gz")}
+    try:
+        out["skipped"] = rd("skipped_diagnostics.csv")
+    except Exception:           # an empty file (nothing skipped)
+        out["skipped"] = pd.DataFrame()
+    for k in ("rows", "task", "ranking", "candidates"):
+        if "group" in out[k].columns:
+            out[k]["group"] = out[k]["group"].astype(str)
+    cand = out["candidates"]
+    for c in [c for c in cand.columns if c == "above" or c.startswith("sel_")]:
+        cand[c] = cand[c].astype(bool)
+    return out

@@ -1399,5 +1399,93 @@
   "issue": "1",
   "page": "145-158",
   "DOI": "10.1007/s00122-014-2418-4"
+ },
+ {
+  "id": "choi2026",
+  "type": "article",
+  "title": "Conformal Selection under Prevalence Shift: FDR Bounds and Finite Calibration",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "author": [
+   {
+    "family": "Choi",
+    "given": "Seungjin"
+   }
+  ],
+  "DOI": "10.48550/arXiv.2606.22336",
+  "URL": "https://arxiv.org/abs/2606.22336"
+ },
+ {
+  "id": "qin2025",
+  "type": "article",
+  "title": "Revamping Conformal Selection With Optimal Power: A Neyman--Pearson Perspective",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "arXiv preprint",
+  "author": [
+   {
+    "family": "Qin",
+    "given": "Jing"
+   },
+   {
+    "family": "Liu",
+    "given": "Yukun"
+   },
+   {
+    "family": "Li",
+    "given": "Moming"
+   },
+   {
+    "family": "Huang",
+    "given": "Chiung-Yu"
+   }
+  ],
+  "DOI": "10.48550/arXiv.2502.16513",
+  "URL": "https://arxiv.org/abs/2502.16513"
+ },
+ {
+  "id": "quesada2025",
+  "type": "article-journal",
+  "title": "EasyGeSe – a resource for benchmarking genomic prediction methods",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "BMC Genomics",
+  "author": [
+   {
+    "family": "Quesada-Traver",
+    "given": "Carles"
+   },
+   {
+    "family": "Ariza-Suarez",
+    "given": "Daniel"
+   },
+   {
+    "family": "Studer",
+    "given": "Bruno"
+   },
+   {
+    "family": "Yates",
+    "given": "Steven"
+   }
+  ],
+  "volume": "26",
+  "issue": "1",
+  "DOI": "10.1186/s12864-025-12129-0"
  }
 ]

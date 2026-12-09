@@ -73,6 +73,7 @@ def tables_md() -> str:
 
 
 def main() -> None:
+    subprocess.run([sys.executable, str(ROOT / "code" / "scripts" / "review_checks.py")], check=True, capture_output=True)  # per-list yield, robustness of the size effect
     S = Numbers(ROOT)
     meta = (HERE / "sections" / "front_matter.md").read_text()
     intro = (HERE / "sections" / "introduction.md").read_text()
@@ -89,6 +90,7 @@ def main() -> None:
           + "\n\n## References\n\n::: {#refs}\n:::\n\n" + tables_md())
     print(f"{len(claims)} claims supported; abstract {nwords} words")
     md = supp_map.resolve_refs(md)
+    md = tidy_typography(md)
     left = re.findall(r"\{\{[^}]+\}\}", md)
     if left:
         raise SystemExit(f"unresolved placeholders: {left[:10]}")
@@ -117,6 +119,14 @@ def main() -> None:
     pdf = subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(MS), str(docx)], capture_output=True, text=True)
     print("pdf:", "ok" if (MS / "Final_Manuscript.pdf").exists() else "FAILED " + pdf.stderr[-300:])
     audit_docx(docx, md)
+
+
+def tidy_typography(md: str) -> str:
+    """Typographic clean-up of machine-generated prose: 'p = <0.001' -> 'p < 0.001', '-0.00' -> '0.00', hyphen-minus before digits -> minus sign."""
+    md = md.replace("p = <", "p < ")
+    md = re.sub(r"(?<![\d.\w])-0\.00(?!\d)", "0.00", md)
+    md = re.sub(r"(?<=[\s(\[])-(?=\d)", "\u2212", md)
+    return md
 
 
 def fit_tables(docx: Path) -> None:

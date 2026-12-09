@@ -58,5 +58,7 @@ def resolve_refs(md: str) -> str:
     md = re.sub(r"Supplementary Table S-T(\d+)", lambda m: f"Supplementary Table S{table_index(int(m.group(1)))}", md)
     md = re.sub(r"Table S-T(\d+)", lambda m: f"Table S{table_index(int(m.group(1)))}", md)
     md = re.sub(r"Supplementary Fig\. S-fig(\d+)", lambda m: f"Supplementary Fig. S{fig_index(int(m.group(1)))}", md)
+    md = re.sub(r"\bS-T(\d+)\b", lambda m: f"S{table_index(int(m.group(1)))}", md)  # lists such as "Supplementary Tables S-T9, S-T10 and S-T24"
+    md = re.sub(r"\bS-fig(\d+)\b", lambda m: f"S{fig_index(int(m.group(1)))}", md)
     md = re.sub(r"Supplementary (S[123])\b", lambda m: f"Supplementary Note {NOTES[m.group(1)]}", md)
     return md

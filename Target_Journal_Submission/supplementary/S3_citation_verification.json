@@ -1770,5 +1770,125 @@
   "year_match": true,
   "status": "VERIFIED",
   "reason": ""
+ },
+ {
+  "key": "choi2026",
+  "cited_title": "Conformal Selection under Prevalence Shift: FDR Bounds and Finite Calibration",
+  "cited_author": "Choi",
+  "cited_year": 2026,
+  "cited_doi": "",
+  "manual_note": "arXiv:2606.22336 (v2, 22 Nov 2026; v1 of 21 Jun 2026 was titled 'Null-Calibrated Conformal Selection via Target-Membership Scores'); first name and identifier read on the arXiv abstract page; cited as a preprint (not peer reviewed).",
+  "meta": {
+   "authors": [
+    [
+     "Choi",
+     ""
+    ]
+   ],
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "publisher": null,
+   "type": null
+  },
+  "source": "openalex",
+  "found_doi": "10.48550/arxiv.2606.22336",
+  "found_title": "Conformal Selection under Prevalence Shift: FDR Bounds and Finite Calibration",
+  "found_first_author": "Choi",
+  "found_year": 2026,
+  "found_venue": "arXiv",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "qin2025",
+  "cited_title": "Revamping Conformal Selection With Optimal Power: A Neyman-Pearson Perspective",
+  "cited_author": "Qin",
+  "cited_year": 2025,
+  "cited_doi": "",
+  "manual_note": "arXiv:2502.16513 (submitted 23 Feb 2025; authors Jing Qin, Yukun Liu, Moming Li, Chiung-Yu Huang, read from the arXiv API record; no journal reference listed); cited as a preprint (not peer reviewed).",
+  "meta": {
+   "authors": [
+    [
+     "Qin",
+     ""
+    ],
+    [
+     "Liu",
+     ""
+    ],
+    [
+     "Li",
+     ""
+    ],
+    [
+     "Huang",
+     ""
+    ]
+   ],
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "publisher": null,
+   "type": null
+  },
+  "source": "openalex",
+  "found_doi": "10.48550/arxiv.2502.16513",
+  "found_title": "Revamping Conformal Selection With Optimal Power: A Neyman--Pearson Perspective",
+  "found_first_author": "Qin",
+  "found_year": 2025,
+  "found_venue": "arXiv",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "quesada2025",
+  "cited_title": "EasyGeSe - a resource for benchmarking genomic prediction methods",
+  "cited_author": "Quesada-Traver",
+  "cited_year": 2025,
+  "cited_doi": "",
+  "manual_note": "BMC Genomics 2025 (PMC12551357); data resource paper for the EasyGeSe collection used here.",
+  "meta": {
+   "authors": [
+    [
+     "Quesada-Traver",
+     "Carles"
+    ],
+    [
+     "Ariza-Suarez",
+     "Daniel"
+    ],
+    [
+     "Studer",
+     "Bruno"
+    ],
+    [
+     "Yates",
+     "Steven"
+    ]
+   ],
+   "volume": "26",
+   "issue": "1",
+   "page": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1186/s12864-025-12129-0",
+  "found_title": "EasyGeSe \u2013 a resource for benchmarking genomic prediction methods",
+  "found_first_author": "Quesada-Traver",
+  "found_year": 2025,
+  "found_venue": "BMC Genomics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
  }
 ]

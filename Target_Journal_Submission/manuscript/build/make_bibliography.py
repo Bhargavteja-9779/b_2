@@ -14,6 +14,8 @@ MANUAL = {   # entries verified via OpenAlex/arXiv/JMLR page whose volume/pages 
     "tibshirani2019": dict(type="paper-conference", **{"container-title": "Advances in Neural Information Processing Systems 32 (NeurIPS 2019)"},
                            author=[dict(family="Tibshirani", given="Ryan J."), dict(family="Barber", given="Rina Foygel"), dict(family="Candès", given="Emmanuel J."),
                                    dict(family="Ramdas", given="Aaditya")], URL="https://arxiv.org/abs/1904.06019"),
+    "choi2026": dict(type="article", **{"container-title": "arXiv preprint"}, author=[dict(family="Choi", given="Seungjin")], DOI="10.48550/arXiv.2606.22336", URL="https://arxiv.org/abs/2606.22336"),
+    "qin2025": dict(type="article", **{"container-title": "arXiv preprint"}, author=[dict(family="Qin", given="Jing"), dict(family="Liu", given="Yukun"), dict(family="Li", given="Moming"), dict(family="Huang", given="Chiung-Yu")], DOI="10.48550/arXiv.2502.16513", URL="https://arxiv.org/abs/2502.16513"),
     "holm1979": dict(type="article-journal", **{"container-title": "Scandinavian Journal of Statistics"}, volume="6", issue="2", page="65-70",
                      author=[dict(family="Holm", given="Sture")]),
 }
