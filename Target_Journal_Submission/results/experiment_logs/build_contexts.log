@@ -1,0 +1,15 @@
+bean OK 444 16690 ['DF', 'DPM', 'PHI', 'X100SdW', 'Yd'] {'cluster': 5} dupgroups 444 2s
+[download] lentilX.csv
+[download] lentilY.csv
+lentil OK 324 23590 ['DTF', 'VEG', 'DTM', 'DTS', 'REP'] {'cluster': 5} dupgroups 303 13s
+[download] riceX.csv
+[download] riceY.csv
+rice OK 352 27174 ['Flowering_time_at_Arkansas', 'Flowering_time_at_Aberdeen', 'FT_ratio_of_Arkansas_Aberdeen', 'Culm_habit', 'Flag_leaf_length'] {'cluster': 5} dupgroups 352 10s
+[download] soybeanX.csv
+[download] soybeanY.csv
+soybean OK 346 20526 ['C13', 'Wilt'] {'cluster': 5} dupgroups 293 12s
+wheat OK 371 12546 ['EW', 'GH', 'GPE', 'GY', 'HAG'] {'cluster': 5} dupgroups 369 1s
+[download] pineX.csv
+[download] pineY.csv
+pine OK 926 4424 ['HTLC', 'BA', 'BD', 'BLC', 'CWAC'] {'cluster': 5} dupgroups 926 12s
+[download] maizeX.csv

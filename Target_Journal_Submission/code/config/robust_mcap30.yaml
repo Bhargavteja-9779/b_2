@@ -1,0 +1,11 @@
+# Robustness run: candidate-set cap m = 30 (default 60).
+base: default.yaml
+paths: {results: ../results_robust/mcap30, figures: ../results_robust/mcap30/figures, tables: ../results_robust/mcap30/tables, supplementary: ../results_robust/mcap30/supplementary}
+data: {datasets: [bean, lentil, rice, soybean, wheat, pine], max_traits: {default: 3}}
+split:
+  m_cap: 30
+  reps_random: {default: 10}
+  reps_group: {default: 4}
+  max_groups: {default: 5}
+models: {use: []}
+stats: {bootstrap: 1000}

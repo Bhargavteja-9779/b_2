@@ -1,0 +1,45 @@
+== running tasks
+[tasks] 50/1890  {'done': 50, 'cached': 0, 'skipped': 0, 'error': 0}  30s
+[tasks] 100/1890  {'done': 100, 'cached': 0, 'skipped': 0, 'error': 0}  57s
+[tasks] 150/1890  {'done': 150, 'cached': 0, 'skipped': 0, 'error': 0}  86s
+[tasks] 200/1890  {'done': 200, 'cached': 0, 'skipped': 0, 'error': 0}  105s
+[tasks] 250/1890  {'done': 250, 'cached': 0, 'skipped': 0, 'error': 0}  133s
+[tasks] 300/1890  {'done': 300, 'cached': 0, 'skipped': 0, 'error': 0}  159s
+[tasks] 350/1890  {'done': 350, 'cached': 0, 'skipped': 0, 'error': 0}  177s
+[tasks] 400/1890  {'done': 400, 'cached': 0, 'skipped': 0, 'error': 0}  200s
+[tasks] 450/1890  {'done': 450, 'cached': 0, 'skipped': 0, 'error': 0}  222s
+[tasks] 500/1890  {'done': 500, 'cached': 0, 'skipped': 0, 'error': 0}  247s
+[tasks] 550/1890  {'done': 550, 'cached': 0, 'skipped': 0, 'error': 0}  265s
+[tasks] 600/1890  {'done': 600, 'cached': 0, 'skipped': 0, 'error': 0}  284s
+[tasks] 650/1890  {'done': 650, 'cached': 0, 'skipped': 0, 'error': 0}  303s
+[tasks] 700/1890  {'done': 700, 'cached': 0, 'skipped': 0, 'error': 0}  322s
+[tasks] 750/1890  {'done': 750, 'cached': 0, 'skipped': 0, 'error': 0}  337s
+[tasks] 800/1890  {'done': 800, 'cached': 0, 'skipped': 0, 'error': 0}  350s
+[tasks] 850/1890  {'done': 850, 'cached': 0, 'skipped': 0, 'error': 0}  363s
+[tasks] 900/1890  {'done': 900, 'cached': 0, 'skipped': 0, 'error': 0}  376s
+[tasks] 950/1890  {'done': 950, 'cached': 0, 'skipped': 0, 'error': 0}  391s
+[tasks] 1000/1890  {'done': 1000, 'cached': 0, 'skipped': 0, 'error': 0}  404s
+[tasks] 1050/1890  {'done': 1050, 'cached': 0, 'skipped': 0, 'error': 0}  417s
+[tasks] 1100/1890  {'done': 1100, 'cached': 0, 'skipped': 0, 'error': 0}  429s
+[tasks] 1150/1890  {'done': 1150, 'cached': 0, 'skipped': 0, 'error': 0}  441s
+[tasks] 1200/1890  {'done': 1200, 'cached': 0, 'skipped': 0, 'error': 0}  454s
+[tasks] 1250/1890  {'done': 1250, 'cached': 0, 'skipped': 0, 'error': 0}  466s
+[tasks] 1300/1890  {'done': 1300, 'cached': 0, 'skipped': 0, 'error': 0}  483s
+[tasks] 1350/1890  {'done': 1350, 'cached': 0, 'skipped': 0, 'error': 0}  504s
+[tasks] 1400/1890  {'done': 1400, 'cached': 0, 'skipped': 0, 'error': 0}  525s
+[tasks] 1450/1890  {'done': 1450, 'cached': 0, 'skipped': 0, 'error': 0}  552s
+[tasks] 1500/1890  {'done': 1500, 'cached': 0, 'skipped': 0, 'error': 0}  579s
+[tasks] 1550/1890  {'done': 1550, 'cached': 0, 'skipped': 0, 'error': 0}  622s
+[tasks] 1600/1890  {'done': 1600, 'cached': 0, 'skipped': 0, 'error': 0}  697s
+[tasks] 1650/1890  {'done': 1650, 'cached': 0, 'skipped': 0, 'error': 0}  774s
+[tasks] 1700/1890  {'done': 1700, 'cached': 0, 'skipped': 0, 'error': 0}  855s
+[tasks] 1750/1890  {'done': 1750, 'cached': 0, 'skipped': 0, 'error': 0}  938s
+[tasks] 1800/1890  {'done': 1800, 'cached': 0, 'skipped': 0, 'error': 0}  1022s
+[tasks] 1850/1890  {'done': 1850, 'cached': 0, 'skipped': 0, 'error': 0}  1080s
+[tasks] 1890/1890  {'done': 1890, 'cached': 0, 'skipped': 0, 'error': 0}  1131s
+== collecting
+{'rows': (1227996, 16), 'task': (5670, 38), 'ranking': (39690, 11), 'candidates': (326232, 18), 'skipped': (0, 0)}
+== statistics
+== tables
+== figures
+done in 1275s

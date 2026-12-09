@@ -1,0 +1,21 @@
+# Quick-mode: pipeline verification only (NOT a scientific result). Reduced panels/replicates/models.
+base: default.yaml
+data:
+  datasets: [wheat, bean]
+  max_traits: {default: 2}
+  max_markers_ml: 500
+split:
+  reps_random: {default: 4}
+  reps_group: {default: 2}
+  max_groups: {default: 2}
+models:
+  use: [gblup, xgb, mlp]
+  mlp: {hidden: [64, 16], dropout: 0.2, weight_decay: 0.01, lr: 0.001, max_epochs: 25, patience: 5, batch_size: 64}
+  xgb: {n_estimators: 60, max_depth: 3, learning_rate: 0.1, subsample: 0.8, colsample_bytree: 0.5, early_stopping_rounds: 10}
+stats:
+  bootstrap: 300
+paths:
+  results: ../results_quick
+  figures: ../results_quick/figures
+  tables: ../results_quick/tables
+  supplementary: ../results_quick/supplementary

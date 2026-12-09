@@ -1,0 +1,17 @@
+Setting,Value
+Seed,20261209
+Nominal FDR levels,"[0.05, 0.1, 0.2, 0.3]"
+Benchmark quantiles q,"[0.7, 0.8, 0.9]"
+"Primary operating point (alpha, q)","(0.2, 0.8)"
+Calibration fraction of the non-test pool,0.35
+Random-split test fraction,0.25
+Test-set cap m,60
+k-means clusters (label-free),5
+Duplicate-genotype correlation threshold,0.98
+Weight clipping range,"[0.05, 20.0]"
+Targeted-calibration budgets,"[10, 25]"
+XGBoost,"{'n_estimators': 300, 'max_depth': 3, 'learning_rate': 0.05, 'subsample': 0.8, 'colsample_bytree': 0.5, 'early_stopping_rounds': 25}"
+MLP,"{'hidden': [256, 64], 'dropout': 0.2, 'weight_decay': 0.01, 'lr': 0.001, 'max_epochs': 150, 'patience': 15, 'batch_size': 64}"
+Bootstrap resamples,5000
+Replicates (random),"{'default': 30, 'maize': 12, 'soynam': 12}"
+Replicates (held-out group),"{'default': 8, 'maize': 4, 'soynam': 4}"

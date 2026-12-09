@@ -1,0 +1,6 @@
+== running tasks
+[tasks] 50/510  {'done': 50, 'cached': 0, 'skipped': 0, 'error': 0}  8s
+[tasks] 100/510  {'done': 100, 'cached': 0, 'skipped': 0, 'error': 0}  15s
+[tasks] 150/510  {'done': 150, 'cached': 0, 'skipped': 0, 'error': 0}  21s
+[tasks] 200/510  {'done': 200, 'cached': 0, 'skipped': 0, 'error': 0}  26s
+[tasks] 250/510  {'done': 250, 'cached': 0, 'skipped': 0, 'error': 0}  31s

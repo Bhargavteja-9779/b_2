@@ -1,0 +1,21 @@
+Comparison,Units,Mean difference,Rank-biserial r,Wilcoxon p (uncorrected)
+"cs_res_pev vs cs_res_raw [fdr, random]",27,"0.000 [0.000, 0.000]",0.00,1.000
+"cs_res_pev vs cs_res_raw [power, random]",27,"0.000 [0.000, 0.000]",1.00,0.317
+"cs_res_pev vs cs_res_raw [fdr, shift]",135,"0.000 [0.000, 0.000]",0.00,1.000
+"cs_res_pev vs cs_res_raw [power, shift]",130,"-0.000 [-0.000, 0.000]",-1.00,0.317
+"cs_clip_pev_w vs cs_clip_raw_w [fdr, random]",27,"0.000 [-0.008, 0.007]",0.15,0.776
+"cs_clip_pev_w vs cs_clip_raw_w [power, random]",27,"-0.000 [-0.006, 0.006]",-0.17,0.650
+"cs_clip_pev_w vs cs_clip_raw_w [fdr, shift]",135,"0.000 [0.000, 0.000]",0.00,1.000
+"cs_clip_pev_w vs cs_clip_raw_w [power, shift]",130,"0.000 [0.000, 0.000]",0.00,1.000
+"cs_clip_raw_w vs cs_clip_raw [fdr, random]",27,"-0.032 [-0.061, -0.009]",-0.67,0.002
+"cs_clip_raw_w vs cs_clip_raw [power, random]",27,"-0.046 [-0.082, -0.019]",-0.92,<0.001
+"cs_clip_raw_w vs cs_clip_raw [fdr, shift]",135,"-0.103 [-0.145, -0.062]",-1.00,<0.001
+"cs_clip_raw_w vs cs_clip_raw [power, shift]",130,"-0.163 [-0.234, -0.094]",-1.00,<0.001
+"bayes_fdr_pev vs bayes_fdr_res [fdr, random]",27,"0.002 [-0.006, 0.013]",-0.03,0.910
+"bayes_fdr_pev vs bayes_fdr_res [power, random]",27,"0.002 [-0.000, 0.004]",0.52,0.041
+"bayes_fdr_pev vs bayes_fdr_res [fdr, shift]",135,"-0.002 [-0.006, 0.001]",-0.50,0.063
+"bayes_fdr_pev vs bayes_fdr_res [power, shift]",130,"-0.005 [-0.011, 0.000]",-0.74,0.001
+"cs_clip_pev vs bayes_fdr_pev [fdr, random]",27,"0.029 [-0.009, 0.072]",0.37,0.095
+"cs_clip_pev vs bayes_fdr_pev [power, random]",27,"0.027 [0.002, 0.051]",0.57,0.009
+"cs_clip_pev vs bayes_fdr_pev [fdr, shift]",135,"0.081 [0.038, 0.133]",0.84,<0.001
+"cs_clip_pev vs bayes_fdr_pev [power, shift]",130,"0.137 [0.075, 0.207]",0.88,<0.001

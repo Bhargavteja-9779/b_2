@@ -1,0 +1,7 @@
+Panel,Species,Genotyped lines (n),Markers (GRM),Markers (ML),Traits analysed,Held-out-group schemes,Tasks (GBLUP),Median n_train,Median n_cal,Median n_test,Source
+bean,Phaseolus vulgaris (common bean),444,16690,1855,5,cluster,350,216,117,60,"EasyGeSe (Zenodo 10.5281/zenodo.15348871, CC-BY-4.0)"
+lentil,Lens culinaris (lentil),324,23590,1966,5,cluster,350,158,85,60,"EasyGeSe (Zenodo 10.5281/zenodo.15348871, CC-BY-4.0)"
+rice,Oryza sativa (rice),352,27174,1941,5,cluster,350,169,91,60,"EasyGeSe (Zenodo 10.5281/zenodo.15348871, CC-BY-4.0)"
+soybean,Glycine max (soybean),346,20526,1866,2,cluster,140,169,94,60,"EasyGeSe (Zenodo 10.5281/zenodo.15348871, CC-BY-4.0)"
+wheat,Triticum aestivum (wheat),371,12546,483,5,cluster,350,181,97,60,"EasyGeSe (Zenodo 10.5281/zenodo.15348871, CC-BY-4.0)"
+pine,Pinus taeda (loblolly pine),926,4424,1475,5,cluster,350,428,230,60,"EasyGeSe (Zenodo 10.5281/zenodo.15348871, CC-BY-4.0)"

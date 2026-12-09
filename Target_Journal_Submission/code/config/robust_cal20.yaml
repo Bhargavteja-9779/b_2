@@ -1,0 +1,11 @@
+# Robustness run (supplementary): calibration fraction changed, everything else as in default.yaml. GBLUP only, fewer traits/replicates.
+base: default.yaml
+paths: {results: ../results_robust/cal20, figures: ../results_robust/cal20/figures, tables: ../results_robust/cal20/tables, supplementary: ../results_robust/cal20/supplementary}
+data: {datasets: [bean, lentil, rice, soybean, wheat, pine], max_traits: {default: 3}}
+split:
+  cal_frac: 0.20
+  reps_random: {default: 10}
+  reps_group: {default: 4}
+  max_groups: {default: 5}
+models: {use: []}
+stats: {bootstrap: 1000}

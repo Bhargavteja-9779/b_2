@@ -1,0 +1,7 @@
+Regime,Method,TP,FP,FN,TN
+random,Truncation selection (top 1-q),4755,4965,5123,33757
+random,"Conformal selection, raw",1659,868,8219,37854
+random,"Conformal selection, PEV-normalised (proposed)",1663,864,8215,37858
+shift,Truncation selection (top 1-q),4547,7461,8183,39953
+shift,"Conformal selection, raw",3953,3254,8777,44160
+shift,"Conformal selection, PEV-normalised (proposed)",4123,3571,8607,43843

@@ -1,0 +1,7 @@
+[download] maizeX.csv
+[download] maizeY.csv
+maize OK 4421 18337 ['Yield_Mg_ha', 'Plant_Height_cm', 'Ear_Height_cm'] {'tester': 66, 'cluster': 5} dupgroups 4408 997s
+[download] SoyNAM_1.6.2.tar.gz
+/home/user/b_2/Target_Journal_Submission/code/src/csel/preprocessing/genotype.py:28: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(sub, axis=0)
+soynam OK 5143 4312 ['yield', 'protein', 'oil', 'size'] {'family': 39, 'cluster': 5} dupgroups 5142 19s

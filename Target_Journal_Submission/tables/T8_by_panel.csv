@@ -1,0 +1,37 @@
+Panel,Regime,Method,Units,FDR,Power,P(no selection),Positive fraction
+bean,random,"Conformal selection, PEV-normalised (proposed)",5,0.086,0.13,0.673,0.205
+bean,random,"Conformal selection, raw",5,0.082,0.131,0.68,0.205
+bean,random,Truncation selection (top 1-q),5,0.504,0.491,0.0,0.205
+bean,shift,"Conformal selection, PEV-normalised (proposed)",25,0.11,0.16,0.665,0.211
+bean,shift,"Conformal selection, raw",25,0.109,0.16,0.66,0.211
+bean,shift,Truncation selection (top 1-q),25,0.539,0.459,0.0,0.211
+lentil,random,"Conformal selection, PEV-normalised (proposed)",5,0.164,0.322,0.413,0.203
+lentil,random,"Conformal selection, raw",5,0.164,0.315,0.447,0.203
+lentil,random,Truncation selection (top 1-q),5,0.364,0.652,0.0,0.203
+lentil,shift,"Conformal selection, PEV-normalised (proposed)",25,0.104,0.271,0.74,0.208
+lentil,shift,"Conformal selection, raw",25,0.099,0.259,0.745,0.208
+lentil,shift,Truncation selection (top 1-q),25,0.696,0.333,0.0,0.208
+pine,random,"Conformal selection, PEV-normalised (proposed)",5,0.164,0.324,0.3,0.197
+pine,random,"Conformal selection, raw",5,0.152,0.319,0.32,0.197
+pine,random,Truncation selection (top 1-q),5,0.378,0.654,0.0,0.197
+pine,shift,"Conformal selection, PEV-normalised (proposed)",25,0.072,0.186,0.76,0.21
+pine,shift,"Conformal selection, raw",25,0.065,0.177,0.76,0.21
+pine,shift,Truncation selection (top 1-q),25,0.555,0.524,0.0,0.21
+rice,random,"Conformal selection, PEV-normalised (proposed)",5,0.09,0.034,0.847,0.206
+rice,random,"Conformal selection, raw",5,0.089,0.033,0.847,0.206
+rice,random,Truncation selection (top 1-q),5,0.636,0.359,0.0,0.206
+rice,shift,"Conformal selection, PEV-normalised (proposed)",25,0.181,0.227,0.69,0.207
+rice,shift,"Conformal selection, raw",25,0.169,0.204,0.71,0.207
+rice,shift,Truncation selection (top 1-q),25,0.628,0.381,0.0,0.207
+soybean,random,"Conformal selection, PEV-normalised (proposed)",2,0.141,0.047,0.767,0.209
+soybean,random,"Conformal selection, raw",2,0.128,0.05,0.783,0.209
+soybean,random,Truncation selection (top 1-q),2,0.671,0.329,0.0,0.209
+soybean,shift,"Conformal selection, PEV-normalised (proposed)",10,0.016,0.012,0.975,0.197
+soybean,shift,"Conformal selection, raw",10,0.016,0.012,0.975,0.197
+soybean,shift,Truncation selection (top 1-q),10,0.719,0.314,0.0,0.197
+wheat,random,"Conformal selection, PEV-normalised (proposed)",5,0.051,0.033,0.893,0.203
+wheat,random,"Conformal selection, raw",5,0.051,0.039,0.887,0.203
+wheat,random,Truncation selection (top 1-q),5,0.607,0.396,0.0,0.203
+wheat,shift,"Conformal selection, PEV-normalised (proposed)",25,0.111,0.096,0.82,0.202
+wheat,shift,"Conformal selection, raw",25,0.106,0.09,0.83,0.202
+wheat,shift,Truncation selection (top 1-q),25,0.694,0.343,0.0,0.202

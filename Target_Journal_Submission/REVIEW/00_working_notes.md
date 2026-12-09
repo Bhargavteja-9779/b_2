@@ -17,3 +17,15 @@
   split-conformal intervals for GBLUP/MLP/CNN/transformer on SIMULATED sesame panels; Gaussian plug-in; unseen subpop/env;
   conformal p-values (Jin&Candes) FDR control; "rule often advanced no lines".
   => Generic "conformal calibration for genomic prediction" is NOT novel. Any project must be positioned relative to this.
+
+## 2026-12-09 — design additions made after the 2-panel quick pipeline test (logged for transparency; before any full-mode result)
+The quick mode (wheat + bean, 2 traits, tiny replicates; a pipeline check, NOT a scientific result) showed that (a) the plain "naive
+threshold" baseline is a weak straw man and (b) BH-controlled conformal selection frequently selects nothing in small panels.
+Before launching the full run I therefore ADDED (no pre-registered primary comparison was changed or removed):
+  * `truncation` baseline (breeder default: top 1-q fraction by predicted value), kept alongside the naive threshold rule;
+  * `ucp_*` baselines: conformal p-values thresholded at alpha WITHOUT BH (per-candidate level; tests whether multiplicity control matters);
+  * `*_gc` variants: group-aware calibration (calibration lines = whole pool groups disjoint from the training groups; GBLUP only), a
+    competing remedy for the shift problem; `truncation_gc` is the matching group-trained model baseline;
+  * `fdr_cond` (FDR given >=1 selection) as a secondary column in the unit table.
+The primary comparisons C1-C6, alpha=0.2, q=0.8, calibration fraction 0.35 and m_cap=60 are unchanged from S1.
+Full run is executed in two parts (small EasyGeSe panels first; maize + SoyNAM after their large downloads finish); tasks are resumable.

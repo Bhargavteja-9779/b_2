@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# downloaded data and caches (re-created by the code; checksum-verified downloads)
+Target_Journal_Submission/code/data/
+# regenerable bulk outputs (per-task raw files, plain-text raw table >100 MB; the compressed raw_results.csv.gz is committed)
+Target_Journal_Submission/results/raw_tasks/
+Target_Journal_Submission/results/raw_ext/
+Target_Journal_Submission/results/raw_results.csv
+Target_Journal_Submission/results/raw_results_extension_crossfit.csv
+Target_Journal_Submission/results_quick/
+Target_Journal_Submission/results_robust/*/raw_tasks/
+Target_Journal_Submission/results_robust/*/raw_results.csv
+Target_Journal_Submission/code/results_quick/

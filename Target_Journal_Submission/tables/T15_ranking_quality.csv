@@ -1,0 +1,15 @@
+Model,Score,Regime,Tasks,AUC,Average precision
+gblup,learned,random,810,0.768,0.538
+gblup,learned,shift,1080,0.681,0.426
+gblup,pev,random,810,0.78,0.55
+gblup,pev,shift,1080,0.711,0.443
+gblup,raw,random,810,0.779,0.549
+gblup,raw,shift,1080,0.709,0.446
+mlp,pev,random,810,0.759,0.518
+mlp,pev,shift,1080,0.63,0.377
+mlp,raw,random,810,0.757,0.517
+mlp,raw,shift,1080,0.629,0.379
+xgb,pev,random,810,0.768,0.53
+xgb,pev,shift,1080,0.668,0.413
+xgb,raw,random,810,0.767,0.529
+xgb,raw,shift,1080,0.665,0.413

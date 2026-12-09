@@ -1,0 +1,1403 @@
+[
+ {
+  "id": "jin2023",
+  "type": "article-journal",
+  "title": "Selection by Prediction with Conformal p-values",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "Journal of Machine Learning Research",
+  "author": [
+   {
+    "family": "Jin",
+    "given": "Ying"
+   },
+   {
+    "family": "Candès",
+    "given": "Emmanuel J."
+   }
+  ],
+  "volume": "24",
+  "issue": "244",
+  "page": "1-41",
+  "URL": "https://www.jmlr.org/papers/v24/22-1176.html"
+ },
+ {
+  "id": "jin2025",
+  "type": "article-journal",
+  "title": "Model-free selective inference under covariate shift via weighted conformal p-values",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "container-title": "Biometrika",
+  "author": [
+   {
+    "family": "Jin",
+    "given": "Ying"
+   },
+   {
+    "family": "Candès",
+    "given": "Emmanuel J"
+   }
+  ],
+  "volume": "113",
+  "issue": "1",
+  "DOI": "10.1093/biomet/asaf066"
+ },
+ {
+  "id": "vovk2005",
+  "type": "book",
+  "title": "Algorithmic Learning in a Random World",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "container-title": "",
+  "author": [
+   {
+    "family": "Vovk",
+    "given": "Vladimir"
+   },
+   {
+    "family": "Gammerman",
+    "given": "Alexander"
+   },
+   {
+    "family": "Shafer",
+    "given": "Glenn"
+   }
+  ],
+  "DOI": "10.1007/978-3-031-06649-8",
+  "publisher": "Springer International Publishing"
+ },
+ {
+  "id": "lei2018",
+  "type": "article-journal",
+  "title": "Distribution-Free Predictive Inference for Regression",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Journal of the American Statistical Association",
+  "author": [
+   {
+    "family": "Lei",
+    "given": "Jing"
+   },
+   {
+    "family": "G’Sell",
+    "given": "Max"
+   },
+   {
+    "family": "Rinaldo",
+    "given": "Alessandro"
+   },
+   {
+    "family": "Tibshirani",
+    "given": "Ryan J."
+   },
+   {
+    "family": "Wasserman",
+    "given": "Larry"
+   }
+  ],
+  "volume": "113",
+  "issue": "523",
+  "page": "1094-1111",
+  "DOI": "10.1080/01621459.2017.1307116"
+ },
+ {
+  "id": "barber2021",
+  "type": "article-journal",
+  "title": "Predictive inference with the jackknife+",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "The Annals of Statistics",
+  "author": [
+   {
+    "family": "Barber",
+    "given": "Rina Foygel"
+   },
+   {
+    "family": "Candès",
+    "given": "Emmanuel J."
+   },
+   {
+    "family": "Ramdas",
+    "given": "Aaditya"
+   },
+   {
+    "family": "Tibshirani",
+    "given": "Ryan J."
+   }
+  ],
+  "volume": "49",
+  "issue": "1",
+  "page": "486-507",
+  "DOI": "10.1214/20-aos1965"
+ },
+ {
+  "id": "barber2023",
+  "type": "article-journal",
+  "title": "Conformal prediction beyond exchangeability",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "The Annals of Statistics",
+  "author": [
+   {
+    "family": "Barber",
+    "given": "Rina Foygel"
+   },
+   {
+    "family": "Candès",
+    "given": "Emmanuel J."
+   },
+   {
+    "family": "Ramdas",
+    "given": "Aaditya"
+   },
+   {
+    "family": "Tibshirani",
+    "given": "Ryan J."
+   }
+  ],
+  "volume": "51",
+  "issue": "2",
+  "page": "816-845",
+  "DOI": "10.1214/23-aos2276"
+ },
+ {
+  "id": "bates2023",
+  "type": "article-journal",
+  "title": "Testing for outliers with conformal p-values",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "The Annals of Statistics",
+  "author": [
+   {
+    "family": "Bates",
+    "given": "Stephen"
+   },
+   {
+    "family": "Candès",
+    "given": "Emmanuel"
+   },
+   {
+    "family": "Lei",
+    "given": "Lihua"
+   },
+   {
+    "family": "Romano",
+    "given": "Yaniv"
+   },
+   {
+    "family": "Sesia",
+    "given": "Matteo"
+   }
+  ],
+  "volume": "51",
+  "issue": "1",
+  "page": "149-178",
+  "DOI": "10.1214/22-aos2244"
+ },
+ {
+  "id": "angelopoulos2023",
+  "type": "article-journal",
+  "title": "Conformal Prediction: A Gentle Introduction",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "",
+  "author": [
+   {
+    "family": "Angelopoulos",
+    "given": "Anastasios N."
+   },
+   {
+    "family": "Bates",
+    "given": "Stephen"
+   }
+  ],
+  "DOI": "10.1561/9781638281597"
+ },
+ {
+  "id": "bh1995",
+  "type": "article-journal",
+  "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+  "issued": {
+   "date-parts": [
+    [
+     1995
+    ]
+   ]
+  },
+  "container-title": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "author": [
+   {
+    "family": "Benjamini",
+    "given": "Yoav"
+   },
+   {
+    "family": "Hochberg",
+    "given": "Yosef"
+   }
+  ],
+  "volume": "57",
+  "issue": "1",
+  "page": "289-300",
+  "DOI": "10.1111/j.2517-6161.1995.tb02031.x"
+ },
+ {
+  "id": "bhy2001",
+  "type": "article-journal",
+  "title": "The control of the false discovery rate in multiple testing under dependency",
+  "issued": {
+   "date-parts": [
+    [
+     2001
+    ]
+   ]
+  },
+  "container-title": "The Annals of Statistics",
+  "author": [
+   {
+    "family": "Benjamini",
+    "given": "Yoav"
+   },
+   {
+    "family": "Yekutieli",
+    "given": "Daniel"
+   }
+  ],
+  "volume": "29",
+  "issue": "4",
+  "page": "1165-1188",
+  "DOI": "10.1214/aos/1013699998"
+ },
+ {
+  "id": "meuwissen2001",
+  "type": "article-journal",
+  "title": "Prediction of Total Genetic Value Using Genome-Wide Dense Marker Maps",
+  "issued": {
+   "date-parts": [
+    [
+     2001
+    ]
+   ]
+  },
+  "container-title": "Genetics",
+  "author": [
+   {
+    "family": "Meuwissen",
+    "given": "T H E"
+   },
+   {
+    "family": "Hayes",
+    "given": "B J"
+   },
+   {
+    "family": "Goddard",
+    "given": "M E"
+   }
+  ],
+  "volume": "157",
+  "issue": "4",
+  "page": "1819-1829",
+  "DOI": "10.1093/genetics/157.4.1819"
+ },
+ {
+  "id": "vanraden2008",
+  "type": "article-journal",
+  "title": "Efficient Methods to Compute Genomic Predictions",
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "container-title": "Journal of Dairy Science",
+  "author": [
+   {
+    "family": "VanRaden",
+    "given": "P.M."
+   }
+  ],
+  "volume": "91",
+  "issue": "11",
+  "page": "4414-4423",
+  "DOI": "10.3168/jds.2007-0980"
+ },
+ {
+  "id": "henderson1975",
+  "type": "article-journal",
+  "title": "Best Linear Unbiased Estimation and Prediction under a Selection Model",
+  "issued": {
+   "date-parts": [
+    [
+     1975
+    ]
+   ]
+  },
+  "container-title": "Biometrics",
+  "author": [
+   {
+    "family": "Henderson",
+    "given": "C. R."
+   }
+  ],
+  "volume": "31",
+  "issue": "2",
+  "page": "423",
+  "DOI": "10.2307/2529430"
+ },
+ {
+  "id": "habier2007",
+  "type": "article-journal",
+  "title": "The Impact of Genetic Relationship Information on Genome-Assisted Breeding Values",
+  "issued": {
+   "date-parts": [
+    [
+     2007
+    ]
+   ]
+  },
+  "container-title": "Genetics",
+  "author": [
+   {
+    "family": "Habier",
+    "given": "D"
+   },
+   {
+    "family": "Fernando",
+    "given": "R L"
+   },
+   {
+    "family": "Dekkers",
+    "given": "J C M"
+   }
+  ],
+  "volume": "177",
+  "issue": "4",
+  "page": "2389-2397",
+  "DOI": "10.1534/genetics.107.081190"
+ },
+ {
+  "id": "pszczola2012",
+  "type": "article-journal",
+  "title": "Reliability of direct genomic values for animals with different relationships within and to the reference population",
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "container-title": "Journal of Dairy Science",
+  "author": [
+   {
+    "family": "Pszczola",
+    "given": "M."
+   },
+   {
+    "family": "Strabel",
+    "given": "T."
+   },
+   {
+    "family": "Mulder",
+    "given": "H.A."
+   },
+   {
+    "family": "Calus",
+    "given": "M.P.L."
+   }
+  ],
+  "volume": "95",
+  "issue": "1",
+  "page": "389-400",
+  "DOI": "10.3168/jds.2011-4338"
+ },
+ {
+  "id": "clark2012",
+  "type": "article-journal",
+  "title": "The importance of information on relatives for the prediction of genomic breeding values and the implications for the makeup of reference data sets in livestock breeding schemes",
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "container-title": "Genetics Selection Evolution",
+  "author": [
+   {
+    "family": "Clark",
+    "given": "Samuel A"
+   },
+   {
+    "family": "Hickey",
+    "given": "John M"
+   },
+   {
+    "family": "Daetwyler",
+    "given": "Hans D"
+   },
+   {
+    "family": "van der Werf",
+    "given": "Julius HJ"
+   }
+  ],
+  "volume": "44",
+  "issue": "1",
+  "DOI": "10.1186/1297-9686-44-4"
+ },
+ {
+  "id": "rincent2012",
+  "type": "article-journal",
+  "title": "Maximizing the Reliability of Genomic Selection by Optimizing the Calibration Set of Reference Individuals: Comparison of Methods in Two Diverse Groups of Maize Inbreds ( Zea mays L.)",
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "container-title": "Genetics",
+  "author": [
+   {
+    "family": "Rincent",
+    "given": "R"
+   },
+   {
+    "family": "Laloë",
+    "given": "D"
+   },
+   {
+    "family": "Nicolas",
+    "given": "S"
+   },
+   {
+    "family": "Altmann",
+    "given": "T"
+   },
+   {
+    "family": "Brunel",
+    "given": "D"
+   },
+   {
+    "family": "Revilla",
+    "given": "P"
+   },
+   {
+    "family": "Rodríguez",
+    "given": "V M"
+   },
+   {
+    "family": "Moreno-Gonzalez",
+    "given": "J"
+   },
+   {
+    "family": "Melchinger",
+    "given": "A"
+   },
+   {
+    "family": "Bauer",
+    "given": "E"
+   },
+   {
+    "family": "Schoen",
+    "given": "C-C"
+   },
+   {
+    "family": "Meyer",
+    "given": "N"
+   },
+   {
+    "family": "Giauffret",
+    "given": "C"
+   },
+   {
+    "family": "Bauland",
+    "given": "C"
+   },
+   {
+    "family": "Jamin",
+    "given": "P"
+   },
+   {
+    "family": "Laborde",
+    "given": "J"
+   },
+   {
+    "family": "Monod",
+    "given": "H"
+   },
+   {
+    "family": "Flament",
+    "given": "P"
+   },
+   {
+    "family": "Charcosset",
+    "given": "A"
+   },
+   {
+    "family": "Moreau",
+    "given": "L"
+   }
+  ],
+  "volume": "192",
+  "issue": "2",
+  "page": "715-728",
+  "DOI": "10.1534/genetics.112.141473"
+ },
+ {
+  "id": "endelman2011",
+  "type": "article-journal",
+  "title": "Ridge Regression and Other Kernels for Genomic Selection with R Package rrBLUP",
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "The Plant Genome",
+  "author": [
+   {
+    "family": "Endelman",
+    "given": "Jeffrey B."
+   }
+  ],
+  "volume": "4",
+  "issue": "3",
+  "page": "250-255",
+  "DOI": "10.3835/plantgenome2011.08.0024"
+ },
+ {
+  "id": "crossa2017",
+  "type": "article-journal",
+  "title": "Genomic Selection in Plant Breeding: Methods, Models, and Perspectives",
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Trends in Plant Science",
+  "author": [
+   {
+    "family": "Crossa",
+    "given": "José"
+   },
+   {
+    "family": "Pérez-Rodríguez",
+    "given": "Paulino"
+   },
+   {
+    "family": "Cuevas",
+    "given": "Jaime"
+   },
+   {
+    "family": "Montesinos-López",
+    "given": "Osval"
+   },
+   {
+    "family": "Jarquín",
+    "given": "Diego"
+   },
+   {
+    "family": "de los Campos",
+    "given": "Gustavo"
+   },
+   {
+    "family": "Burgueño",
+    "given": "Juan"
+   },
+   {
+    "family": "González-Camacho",
+    "given": "Juan M."
+   },
+   {
+    "family": "Pérez-Elizalde",
+    "given": "Sergio"
+   },
+   {
+    "family": "Beyene",
+    "given": "Yoseph"
+   },
+   {
+    "family": "Dreisigacker",
+    "given": "Susanne"
+   },
+   {
+    "family": "Singh",
+    "given": "Ravi"
+   },
+   {
+    "family": "Zhang",
+    "given": "Xuecai"
+   },
+   {
+    "family": "Gowda",
+    "given": "Manje"
+   },
+   {
+    "family": "Roorkiwal",
+    "given": "Manish"
+   },
+   {
+    "family": "Rutkoski",
+    "given": "Jessica"
+   },
+   {
+    "family": "Varshney",
+    "given": "Rajeev K."
+   }
+  ],
+  "volume": "22",
+  "issue": "11",
+  "page": "961-975",
+  "DOI": "10.1016/j.tplants.2017.08.011"
+ },
+ {
+  "id": "heslot2012",
+  "type": "article-journal",
+  "title": "Genomic Selection in Plant Breeding: A Comparison of Models",
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "container-title": "Crop Science",
+  "author": [
+   {
+    "family": "Heslot",
+    "given": "Nicolas"
+   },
+   {
+    "family": "Yang",
+    "given": "Hsiao‐Pei"
+   },
+   {
+    "family": "Sorrells",
+    "given": "Mark E."
+   },
+   {
+    "family": "Jannink",
+    "given": "Jean‐Luc"
+   }
+  ],
+  "volume": "52",
+  "issue": "1",
+  "page": "146-160",
+  "DOI": "10.2135/cropsci2011.06.0297"
+ },
+ {
+  "id": "montesinos2021",
+  "type": "article-journal",
+  "title": "A review of deep learning applications for genomic selection",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "BMC Genomics",
+  "author": [
+   {
+    "family": "Montesinos-López",
+    "given": "Osval Antonio"
+   },
+   {
+    "family": "Montesinos-López",
+    "given": "Abelardo"
+   },
+   {
+    "family": "Pérez-Rodríguez",
+    "given": "Paulino"
+   },
+   {
+    "family": "Barrón-López",
+    "given": "José Alberto"
+   },
+   {
+    "family": "Martini",
+    "given": "Johannes W. R."
+   },
+   {
+    "family": "Fajardo-Flores",
+    "given": "Silvia Berenice"
+   },
+   {
+    "family": "Gaytan-Lugo",
+    "given": "Laura S."
+   },
+   {
+    "family": "Santana-Mancilla",
+    "given": "Pedro C."
+   },
+   {
+    "family": "Crossa",
+    "given": "José"
+   }
+  ],
+  "volume": "22",
+  "issue": "1",
+  "DOI": "10.1186/s12864-020-07319-x"
+ },
+ {
+  "id": "azodi2019",
+  "type": "article-journal",
+  "title": "Benchmarking Parametric and Machine Learning Models for Genomic Prediction of Complex Traits",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "G3 Genes|Genomes|Genetics",
+  "author": [
+   {
+    "family": "Azodi",
+    "given": "Christina B"
+   },
+   {
+    "family": "Bolger",
+    "given": "Emily"
+   },
+   {
+    "family": "McCarren",
+    "given": "Andrew"
+   },
+   {
+    "family": "Roantree",
+    "given": "Mark"
+   },
+   {
+    "family": "de los Campos",
+    "given": "Gustavo"
+   },
+   {
+    "family": "Shiu",
+    "given": "Shin-Han"
+   }
+  ],
+  "volume": "9",
+  "issue": "11",
+  "page": "3691-3702",
+  "DOI": "10.1534/g3.119.400498"
+ },
+ {
+  "id": "chen2016",
+  "type": "paper-conference",
+  "title": "XGBoost: A Scalable Tree Boosting System",
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "container-title": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+  "author": [
+   {
+    "family": "Chen",
+    "given": "Tianqi"
+   },
+   {
+    "family": "Guestrin",
+    "given": "Carlos"
+   }
+  ],
+  "page": "785-794",
+  "DOI": "10.1145/2939672.2939785"
+ },
+ {
+  "id": "hou2024",
+  "type": "article-journal",
+  "title": "Calibrated prediction intervals for polygenic scores across diverse contexts",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Nature Genetics",
+  "author": [
+   {
+    "family": "Hou",
+    "given": "Kangcheng"
+   },
+   {
+    "family": "Xu",
+    "given": "Ziqi"
+   },
+   {
+    "family": "Ding",
+    "given": "Yi"
+   },
+   {
+    "family": "Mandla",
+    "given": "Ravi"
+   },
+   {
+    "family": "Shi",
+    "given": "Zhuozheng"
+   },
+   {
+    "family": "Boulier",
+    "given": "Kristin"
+   },
+   {
+    "family": "Harpak",
+    "given": "Arbel"
+   },
+   {
+    "family": "Pasaniuc",
+    "given": "Bogdan"
+   }
+  ],
+  "volume": "56",
+  "issue": "7",
+  "page": "1386-1396",
+  "DOI": "10.1038/s41588-024-01792-w"
+ },
+ {
+  "id": "kumar2026",
+  "type": "article-journal",
+  "title": "Calibrated genomic selection: split-conformal prediction intervals for deep and linear genomic prediction in simulated sesame (Sesamum indicum L.) panels",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "Frontiers in Plant Science",
+  "author": [
+   {
+    "family": "Kumar",
+    "given": "Praveen"
+   },
+   {
+    "family": "Bharteey",
+    "given": "Prem Kumar"
+   },
+   {
+    "family": "Swami",
+    "given": "Priyanka"
+   }
+  ],
+  "volume": "17",
+  "DOI": "10.3389/fpls.2026.2021142"
+ },
+ {
+  "id": "wilcoxon1945",
+  "type": "article-journal",
+  "title": "Individual Comparisons by Ranking Methods",
+  "issued": {
+   "date-parts": [
+    [
+     1945
+    ]
+   ]
+  },
+  "container-title": "Biometrics Bulletin",
+  "author": [
+   {
+    "family": "Wilcoxon",
+    "given": "Frank"
+   }
+  ],
+  "volume": "1",
+  "issue": "6",
+  "page": "80",
+  "DOI": "10.2307/3001968"
+ },
+ {
+  "id": "laloe1993",
+  "type": "article-journal",
+  "title": "Precision and information in linear models of genetic evaluation",
+  "issued": {
+   "date-parts": [
+    [
+     1993
+    ]
+   ]
+  },
+  "container-title": "Genetics Selection Evolution",
+  "author": [
+   {
+    "family": "Laloë",
+    "given": "D"
+   }
+  ],
+  "volume": "25",
+  "issue": "6",
+  "DOI": "10.1186/1297-9686-25-6-557"
+ },
+ {
+  "id": "xavier2018",
+  "type": "article-journal",
+  "title": "Genome-Wide Analysis of Grain Yield Stability and Environmental Interactions in a Multiparental Soybean Population",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "G3 Genes|Genomes|Genetics",
+  "author": [
+   {
+    "family": "Xavier",
+    "given": "Alencar"
+   },
+   {
+    "family": "Jarquin",
+    "given": "Diego"
+   },
+   {
+    "family": "Howard",
+    "given": "Reka"
+   },
+   {
+    "family": "Ramasubramanian",
+    "given": "Vishnu"
+   },
+   {
+    "family": "Specht",
+    "given": "James E"
+   },
+   {
+    "family": "Graef",
+    "given": "George L"
+   },
+   {
+    "family": "Beavis",
+    "given": "William D"
+   },
+   {
+    "family": "Diers",
+    "given": "Brian W"
+   },
+   {
+    "family": "Song",
+    "given": "Qijian"
+   },
+   {
+    "family": "Cregan",
+    "given": "Perry B"
+   },
+   {
+    "family": "Nelson",
+    "given": "Randall"
+   },
+   {
+    "family": "Mian",
+    "given": "Rouf"
+   },
+   {
+    "family": "Shannon",
+    "given": "J Grover"
+   },
+   {
+    "family": "McHale",
+    "given": "Leah"
+   },
+   {
+    "family": "Wang",
+    "given": "Dechun"
+   },
+   {
+    "family": "Schapaugh",
+    "given": "William"
+   },
+   {
+    "family": "Lorenz",
+    "given": "Aaron J"
+   },
+   {
+    "family": "Xu",
+    "given": "Shizhong"
+   },
+   {
+    "family": "Muir",
+    "given": "William M"
+   },
+   {
+    "family": "Rainey",
+    "given": "Katy M"
+   }
+  ],
+  "volume": "8",
+  "issue": "2",
+  "page": "519-529",
+  "DOI": "10.1534/g3.117.300300"
+ },
+ {
+  "id": "efron1979",
+  "type": "article-journal",
+  "title": "Bootstrap Methods: Another Look at the Jackknife",
+  "issued": {
+   "date-parts": [
+    [
+     1979
+    ]
+   ]
+  },
+  "container-title": "The Annals of Statistics",
+  "author": [
+   {
+    "family": "Efron",
+    "given": "B."
+   }
+  ],
+  "volume": "7",
+  "issue": "1",
+  "page": "1-26",
+  "DOI": "10.1214/aos/1176344552"
+ },
+ {
+  "id": "tibshirani2019",
+  "type": "paper-conference",
+  "title": "Conformal Prediction Under Covariate Shift",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "Advances in Neural Information Processing Systems 32 (NeurIPS 2019)",
+  "author": [
+   {
+    "family": "Tibshirani",
+    "given": "Ryan J."
+   },
+   {
+    "family": "Barber",
+    "given": "Rina Foygel"
+   },
+   {
+    "family": "Candès",
+    "given": "Emmanuel J."
+   },
+   {
+    "family": "Ramdas",
+    "given": "Aaditya"
+   }
+  ],
+  "URL": "https://arxiv.org/abs/1904.06019"
+ },
+ {
+  "id": "akdemir2019",
+  "type": "article-journal",
+  "title": "Design of training populations for selective phenotyping in genomic prediction",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "Scientific Reports",
+  "author": [
+   {
+    "family": "Akdemir",
+    "given": "Deniz"
+   },
+   {
+    "family": "Isidro-Sánchez",
+    "given": "Julio"
+   }
+  ],
+  "volume": "9",
+  "issue": "1",
+  "DOI": "10.1038/s41598-018-38081-6"
+ },
+ {
+  "id": "jacquin2016",
+  "type": "article-journal",
+  "title": "A Unified and Comprehensible View of Parametric and Kernel Methods for Genomic Prediction with Application to Rice",
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "container-title": "Frontiers in Genetics",
+  "author": [
+   {
+    "family": "Jacquin",
+    "given": "Laval"
+   },
+   {
+    "family": "Cao",
+    "given": "Tuong-Vi"
+   },
+   {
+    "family": "Ahmadi",
+    "given": "Nourollah"
+   }
+  ],
+  "volume": "7",
+  "DOI": "10.3389/fgene.2016.00145"
+ },
+ {
+  "id": "gianola2006",
+  "type": "article-journal",
+  "title": "Genomic-Assisted Prediction of Genetic Value With Semiparametric Procedures",
+  "issued": {
+   "date-parts": [
+    [
+     2006
+    ]
+   ]
+  },
+  "container-title": "Genetics",
+  "author": [
+   {
+    "family": "Gianola",
+    "given": "Daniel"
+   },
+   {
+    "family": "Fernando",
+    "given": "Rohan L"
+   },
+   {
+    "family": "Stella",
+    "given": "Alessandra"
+   }
+  ],
+  "volume": "173",
+  "issue": "3",
+  "page": "1761-1776",
+  "DOI": "10.1534/genetics.105.049510"
+ },
+ {
+  "id": "daetwyler2008",
+  "type": "article-journal",
+  "title": "Accuracy of Predicting the Genetic Risk of Disease Using a Genome-Wide Approach",
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "container-title": "PLoS ONE",
+  "author": [
+   {
+    "family": "Daetwyler",
+    "given": "Hans D."
+   },
+   {
+    "family": "Villanueva",
+    "given": "Beatriz"
+   },
+   {
+    "family": "Woolliams",
+    "given": "John A."
+   }
+  ],
+  "volume": "3",
+  "issue": "10",
+  "page": "e3395",
+  "DOI": "10.1371/journal.pone.0003395"
+ },
+ {
+  "id": "holm1979",
+  "type": "article-journal",
+  "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+  "issued": {
+   "date-parts": [
+    [
+     1979
+    ]
+   ]
+  },
+  "container-title": "Scandinavian Journal of Statistics",
+  "author": [
+   {
+    "family": "Holm",
+    "given": "Sture"
+   }
+  ],
+  "volume": "6",
+  "issue": "2",
+  "page": "65-70"
+ },
+ {
+  "id": "rubin1981",
+  "type": "article-journal",
+  "title": "The Bayesian Bootstrap",
+  "issued": {
+   "date-parts": [
+    [
+     1981
+    ]
+   ]
+  },
+  "container-title": "The Annals of Statistics",
+  "author": [
+   {
+    "family": "Rubin",
+    "given": "Donald B."
+   }
+  ],
+  "volume": "9",
+  "issue": "1",
+  "page": "130-134",
+  "DOI": "10.1214/aos/1176345338"
+ },
+ {
+  "id": "scutari2016",
+  "type": "article-journal",
+  "title": "Using Genetic Distance to Infer the Accuracy of Genomic Prediction",
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "container-title": "PLOS Genetics",
+  "author": [
+   {
+    "family": "Scutari",
+    "given": "Marco"
+   },
+   {
+    "family": "Mackay",
+    "given": "Ian"
+   },
+   {
+    "family": "Balding",
+    "given": "David"
+   }
+  ],
+  "volume": "12",
+  "issue": "9",
+  "page": "e1006288",
+  "DOI": "10.1371/journal.pgen.1006288"
+ },
+ {
+  "id": "bao2024",
+  "type": "article-journal",
+  "title": "Selective conformal inference with false coverage-statement rate control",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "Biometrika",
+  "author": [
+   {
+    "family": "Bao",
+    "given": "Yajie"
+   },
+   {
+    "family": "Huo",
+    "given": "Yuyang"
+   },
+   {
+    "family": "Ren",
+    "given": "Haojie"
+   },
+   {
+    "family": "Zou",
+    "given": "Changliang"
+   }
+  ],
+  "volume": "111",
+  "issue": "3",
+  "page": "727-742",
+  "DOI": "10.1093/biomet/asae010"
+ },
+ {
+  "id": "isidro2015",
+  "type": "article-journal",
+  "title": "Training set optimization under population structure in genomic selection",
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "container-title": "Theoretical and Applied Genetics",
+  "author": [
+   {
+    "family": "Isidro",
+    "given": "Julio"
+   },
+   {
+    "family": "Jannink",
+    "given": "Jean-Luc"
+   },
+   {
+    "family": "Akdemir",
+    "given": "Deniz"
+   },
+   {
+    "family": "Poland",
+    "given": "Jesse"
+   },
+   {
+    "family": "Heslot",
+    "given": "Nicolas"
+   },
+   {
+    "family": "Sorrells",
+    "given": "Mark E."
+   }
+  ],
+  "volume": "128",
+  "issue": "1",
+  "page": "145-158",
+  "DOI": "10.1007/s00122-014-2418-4"
+ }
+]

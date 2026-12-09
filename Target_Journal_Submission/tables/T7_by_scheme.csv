@@ -1,0 +1,9 @@
+Scheme,Method,Units,FDR,Power,P(no selection),Positive fraction
+cluster,"Conformal selection, learned scale",135,0.167,0.237,0.695,0.207
+cluster,"Conformal selection, PEV-normalised (proposed)",135,0.108,0.172,0.753,0.207
+cluster,"Conformal selection, raw",135,0.103,0.163,0.758,0.207
+cluster,Truncation selection (top 1-q),135,0.63,0.403,0.0,0.207
+random,"Conformal selection, learned scale",27,0.11,0.157,0.648,0.203
+random,"Conformal selection, PEV-normalised (proposed)",27,0.113,0.16,0.636,0.203
+random,"Conformal selection, raw",27,0.109,0.159,0.647,0.203
+random,Truncation selection (top 1-q),27,0.511,0.497,0.0,0.203

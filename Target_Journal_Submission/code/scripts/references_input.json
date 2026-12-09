@@ -1,0 +1,243 @@
+[
+ {
+  "key": "jin2023",
+  "first_author": "Jin",
+  "year": 2023,
+  "title": "Selection by prediction with conformal p-values",
+  "manual_note": "Journal venue checked on the JMLR volume-24 index (https://www.jmlr.org/papers/v24/22-1176.html): JMLR 24(244):1-41, 2023; JMLR issues no DOI (OpenAlex/Crossref list the arXiv version 2210.01408)."
+ },
+ {
+  "key": "jin2025",
+  "first_author": "Jin",
+  "year": 2025,
+  "title": "Model-free selective inference under covariate shift via weighted conformal p-values"
+ },
+ {
+  "key": "vovk2005",
+  "first_author": "Vovk",
+  "year": 2022,
+  "title": "Algorithmic Learning in a Random World"
+ },
+ {
+  "key": "lei2018",
+  "first_author": "Lei",
+  "year": 2018,
+  "title": "Distribution-Free Predictive Inference for Regression",
+  "doi": "10.1080/01621459.2017.1307116"
+ },
+ {
+  "key": "barber2021",
+  "first_author": "Barber",
+  "year": 2021,
+  "title": "Predictive inference with the jackknife+"
+ },
+ {
+  "key": "barber2023",
+  "first_author": "Barber",
+  "year": 2023,
+  "title": "Conformal prediction beyond exchangeability"
+ },
+ {
+  "key": "bates2023",
+  "first_author": "Bates",
+  "year": 2023,
+  "title": "Testing for outliers with conformal p-values"
+ },
+ {
+  "key": "angelopoulos2023",
+  "first_author": "Angelopoulos",
+  "year": 2023,
+  "title": "Conformal Prediction: A Gentle Introduction"
+ },
+ {
+  "key": "bh1995",
+  "first_author": "Benjamini",
+  "year": 1995,
+  "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing"
+ },
+ {
+  "key": "bhy2001",
+  "first_author": "Benjamini",
+  "year": 2001,
+  "title": "The control of the false discovery rate in multiple testing under dependency"
+ },
+ {
+  "key": "meuwissen2001",
+  "first_author": "Meuwissen",
+  "year": 2001,
+  "title": "Prediction of total genetic value using genome-wide dense marker maps"
+ },
+ {
+  "key": "vanraden2008",
+  "first_author": "VanRaden",
+  "year": 2008,
+  "title": "Efficient methods to compute genomic predictions"
+ },
+ {
+  "key": "henderson1975",
+  "first_author": "Henderson",
+  "year": 1975,
+  "title": "Best linear unbiased estimation and prediction under a selection model"
+ },
+ {
+  "key": "habier2007",
+  "first_author": "Habier",
+  "year": 2007,
+  "title": "The impact of genetic relationship information on genome-assisted breeding values"
+ },
+ {
+  "key": "pszczola2012",
+  "first_author": "Pszczola",
+  "year": 2012,
+  "title": "Reliability of direct genomic values for animals with different relationships within and to the reference population"
+ },
+ {
+  "key": "clark2012",
+  "first_author": "Clark",
+  "year": 2012,
+  "title": "The importance of information on relatives for the prediction of genomic breeding values and the implications for the makeup of reference data sets in livestock breeding schemes"
+ },
+ {
+  "key": "rincent2012",
+  "first_author": "Rincent",
+  "year": 2012,
+  "title": "Maximizing the reliability of genomic selection by optimizing the calibration set of reference individuals: comparison of methods in two diverse groups of maize inbreds (Zea mays L.)"
+ },
+ {
+  "key": "endelman2011",
+  "first_author": "Endelman",
+  "year": 2011,
+  "title": "Ridge regression and other kernels for genomic selection with R package rrBLUP"
+ },
+ {
+  "key": "crossa2017",
+  "first_author": "Crossa",
+  "year": 2017,
+  "title": "Genomic Selection in Plant Breeding: Methods, Models, and Perspectives"
+ },
+ {
+  "key": "heslot2012",
+  "first_author": "Heslot",
+  "year": 2012,
+  "title": "Genomic Selection in Plant Breeding: A Comparison of Models"
+ },
+ {
+  "key": "montesinos2021",
+  "first_author": "Montesinos-L\u00f3pez",
+  "year": 2021,
+  "title": "A review of deep learning applications for genomic selection"
+ },
+ {
+  "key": "azodi2019",
+  "first_author": "Azodi",
+  "year": 2019,
+  "title": "Benchmarking Parametric and Machine Learning Models for Genomic Prediction of Complex Traits"
+ },
+ {
+  "key": "chen2016",
+  "first_author": "Chen",
+  "year": 2016,
+  "title": "XGBoost: A Scalable Tree Boosting System",
+  "doi": "10.1145/2939672.2939785"
+ },
+ {
+  "key": "hou2024",
+  "first_author": "Hou",
+  "year": 2024,
+  "title": "Calibrated prediction intervals for polygenic scores across diverse contexts",
+  "doi": "10.1038/s41588-024-01792-w"
+ },
+ {
+  "key": "kumar2026",
+  "first_author": "Kumar",
+  "year": 2026,
+  "title": "Calibrated genomic selection: split-conformal prediction intervals for deep and linear genomic prediction in simulated sesame (Sesamum indicum L.) panels",
+  "doi": "10.3389/fpls.2026.2021142"
+ },
+ {
+  "key": "wilcoxon1945",
+  "first_author": "Wilcoxon",
+  "year": 1945,
+  "title": "Individual Comparisons by Ranking Methods"
+ },
+ {
+  "key": "laloe1993",
+  "first_author": "Lalo\u00eb",
+  "year": 1993,
+  "title": "Precision and information in linear models of genetic evaluation"
+ },
+ {
+  "key": "xavier2018",
+  "first_author": "Xavier",
+  "year": 2018,
+  "title": "Genome-Wide Analysis of Grain Yield Stability and Environmental Interactions in a Multiparental Soybean Population"
+ },
+ {
+  "key": "efron1979",
+  "first_author": "Efron",
+  "year": 1979,
+  "title": "Bootstrap Methods: Another Look at the Jackknife",
+  "doi": "10.1214/aos/1176344552"
+ },
+ {
+  "key": "tibshirani2019",
+  "first_author": "Tibshirani",
+  "year": 2019,
+  "title": "Conformal Prediction Under Covariate Shift"
+ },
+ {
+  "key": "akdemir2019",
+  "first_author": "Akdemir",
+  "year": 2019,
+  "title": "Design of training populations for selective phenotyping in genomic prediction"
+ },
+ {
+  "key": "jacquin2016",
+  "first_author": "Jacquin",
+  "year": 2016,
+  "title": "A unified and comprehensible view of parametric and kernel methods for genomic prediction with application to rice"
+ },
+ {
+  "key": "gianola2006",
+  "first_author": "Gianola",
+  "year": 2006,
+  "title": "Genomic-assisted prediction of genetic value with semiparametric procedures"
+ },
+ {
+  "key": "daetwyler2008",
+  "first_author": "Daetwyler",
+  "year": 2008,
+  "title": "Accuracy of predicting the genetic risk of disease using a genome-wide approach"
+ },
+ {
+  "key": "holm1979",
+  "first_author": "Holm",
+  "year": 1979,
+  "title": "A simple sequentially rejective multiple test procedure",
+  "manual_note": "Scandinavian Journal of Statistics 6(2):65-70; indexed by OpenAlex (no Crossref DOI)."
+ },
+ {
+  "key": "rubin1981",
+  "first_author": "Rubin",
+  "year": 1981,
+  "title": "The Bayesian Bootstrap"
+ },
+ {
+  "key": "scutari2016",
+  "first_author": "Scutari",
+  "year": 2016,
+  "title": "Using Genetic Distance to Infer the Accuracy of Genomic Prediction"
+ },
+ {
+  "key": "bao2024",
+  "first_author": "Bao",
+  "year": 2024,
+  "title": "Selective conformal inference with false coverage-statement rate control"
+ },
+ {
+  "key": "isidro2015",
+  "first_author": "Isidro",
+  "year": 2015,
+  "title": "Training set optimization under population structure in genomic selection"
+ }
+]

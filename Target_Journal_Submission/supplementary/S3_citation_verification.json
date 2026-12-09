@@ -1,0 +1,1774 @@
+[
+ {
+  "key": "jin2023",
+  "cited_title": "Selection by prediction with conformal p-values",
+  "cited_author": "Jin",
+  "cited_year": 2023,
+  "cited_doi": "",
+  "manual_note": "Journal venue checked on the JMLR volume-24 index (https://www.jmlr.org/papers/v24/22-1176.html): JMLR 24(244):1-41, 2023; JMLR issues no DOI (OpenAlex/Crossref list the arXiv version 2210.01408).",
+  "meta": {
+   "authors": [
+    [
+     "Jin",
+     ""
+    ],
+    [
+     "Cand\u00e8s",
+     ""
+    ]
+   ],
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "publisher": null,
+   "type": null
+  },
+  "source": "openalex",
+  "found_doi": "10.48550/arxiv.2210.01408",
+  "found_title": "Selection by Prediction with Conformal p-values",
+  "found_first_author": "Jin",
+  "found_year": 2022,
+  "found_venue": "arXiv",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "jin2025",
+  "cited_title": "Model-free selective inference under covariate shift via weighted conformal p-values",
+  "cited_author": "Jin",
+  "cited_year": 2025,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Jin",
+     "Ying"
+    ],
+    [
+     "Cand\u00e8s",
+     "Emmanuel J"
+    ]
+   ],
+   "volume": "113",
+   "issue": "1",
+   "page": null,
+   "publisher": "Oxford University Press (OUP)",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1093/biomet/asaf066",
+  "found_title": "Model-free selective inference under covariate shift via weighted conformal\n                    <i>p</i>\n                    -values",
+  "found_first_author": "Jin",
+  "found_year": 2025,
+  "found_venue": "Biometrika",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "vovk2005",
+  "cited_title": "Algorithmic Learning in a Random World",
+  "cited_author": "Vovk",
+  "cited_year": 2022,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Vovk",
+     "Vladimir"
+    ],
+    [
+     "Gammerman",
+     "Alexander"
+    ],
+    [
+     "Shafer",
+     "Glenn"
+    ]
+   ],
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "publisher": "Springer International Publishing",
+   "type": "book"
+  },
+  "source": "crossref",
+  "found_doi": "10.1007/978-3-031-06649-8",
+  "found_title": "Algorithmic Learning in a Random World",
+  "found_first_author": "Vovk",
+  "found_year": 2022,
+  "found_venue": "",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "lei2018",
+  "cited_title": "Distribution-Free Predictive Inference for Regression",
+  "cited_author": "Lei",
+  "cited_year": 2018,
+  "cited_doi": "10.1080/01621459.2017.1307116",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Lei",
+     "Jing"
+    ],
+    [
+     "G\u2019Sell",
+     "Max"
+    ],
+    [
+     "Rinaldo",
+     "Alessandro"
+    ],
+    [
+     "Tibshirani",
+     "Ryan J."
+    ],
+    [
+     "Wasserman",
+     "Larry"
+    ]
+   ],
+   "volume": "113",
+   "issue": "523",
+   "page": "1094-1111",
+   "publisher": "Informa UK Limited",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1080/01621459.2017.1307116",
+  "found_title": "Distribution-Free Predictive Inference for Regression",
+  "found_first_author": "Lei",
+  "found_year": 2018,
+  "found_venue": "Journal of the American Statistical Association",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "barber2021",
+  "cited_title": "Predictive inference with the jackknife+",
+  "cited_author": "Barber",
+  "cited_year": 2021,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Barber",
+     "Rina Foygel"
+    ],
+    [
+     "Cand\u00e8s",
+     "Emmanuel J."
+    ],
+    [
+     "Ramdas",
+     "Aaditya"
+    ],
+    [
+     "Tibshirani",
+     "Ryan J."
+    ]
+   ],
+   "volume": "49",
+   "issue": "1",
+   "page": "486-507",
+   "publisher": "Institute of Mathematical Statistics",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1214/20-aos1965",
+  "found_title": "Predictive inference with the jackknife+",
+  "found_first_author": "Barber",
+  "found_year": 2021,
+  "found_venue": "The Annals of Statistics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "barber2023",
+  "cited_title": "Conformal prediction beyond exchangeability",
+  "cited_author": "Barber",
+  "cited_year": 2023,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Barber",
+     "Rina Foygel"
+    ],
+    [
+     "Cand\u00e8s",
+     "Emmanuel J."
+    ],
+    [
+     "Ramdas",
+     "Aaditya"
+    ],
+    [
+     "Tibshirani",
+     "Ryan J."
+    ]
+   ],
+   "volume": "51",
+   "issue": "2",
+   "page": "816-845",
+   "publisher": "Institute of Mathematical Statistics",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1214/23-aos2276",
+  "found_title": "Conformal prediction beyond exchangeability",
+  "found_first_author": "Barber",
+  "found_year": 2023,
+  "found_venue": "The Annals of Statistics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "bates2023",
+  "cited_title": "Testing for outliers with conformal p-values",
+  "cited_author": "Bates",
+  "cited_year": 2023,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Bates",
+     "Stephen"
+    ],
+    [
+     "Cand\u00e8s",
+     "Emmanuel"
+    ],
+    [
+     "Lei",
+     "Lihua"
+    ],
+    [
+     "Romano",
+     "Yaniv"
+    ],
+    [
+     "Sesia",
+     "Matteo"
+    ]
+   ],
+   "volume": "51",
+   "issue": "1",
+   "page": "149-178",
+   "publisher": "Institute of Mathematical Statistics",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1214/22-aos2244",
+  "found_title": "Testing for outliers with conformal p-values",
+  "found_first_author": "Bates",
+  "found_year": 2023,
+  "found_venue": "The Annals of Statistics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "angelopoulos2023",
+  "cited_title": "Conformal Prediction: A Gentle Introduction",
+  "cited_author": "Angelopoulos",
+  "cited_year": 2023,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Angelopoulos",
+     "Anastasios N."
+    ],
+    [
+     "Bates",
+     "Stephen"
+    ]
+   ],
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "publisher": "Now Publishers",
+   "type": "monograph"
+  },
+  "source": "crossref",
+  "found_doi": "10.1561/9781638281597",
+  "found_title": "Conformal Prediction: A Gentle Introduction",
+  "found_first_author": "Angelopoulos",
+  "found_year": 2023,
+  "found_venue": "",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "bh1995",
+  "cited_title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+  "cited_author": "Benjamini",
+  "cited_year": 1995,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Benjamini",
+     "Yoav"
+    ],
+    [
+     "Hochberg",
+     "Yosef"
+    ]
+   ],
+   "volume": "57",
+   "issue": "1",
+   "page": "289-300",
+   "publisher": "Oxford University Press (OUP)",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1111/j.2517-6161.1995.tb02031.x",
+  "found_title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+  "found_first_author": "Benjamini",
+  "found_year": 1995,
+  "found_venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "bhy2001",
+  "cited_title": "The control of the false discovery rate in multiple testing under dependency",
+  "cited_author": "Benjamini",
+  "cited_year": 2001,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Benjamini",
+     "Yoav"
+    ],
+    [
+     "Yekutieli",
+     "Daniel"
+    ]
+   ],
+   "volume": "29",
+   "issue": "4",
+   "page": "1165-1188",
+   "publisher": "Institute of Mathematical Statistics",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1214/aos/1013699998",
+  "found_title": "The control of the false discovery rate in multiple testing under dependency",
+  "found_first_author": "Benjamini",
+  "found_year": 2001,
+  "found_venue": "The Annals of Statistics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "meuwissen2001",
+  "cited_title": "Prediction of total genetic value using genome-wide dense marker maps",
+  "cited_author": "Meuwissen",
+  "cited_year": 2001,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Meuwissen",
+     "T H E"
+    ],
+    [
+     "Hayes",
+     "B J"
+    ],
+    [
+     "Goddard",
+     "M E"
+    ]
+   ],
+   "volume": "157",
+   "issue": "4",
+   "page": "1819-1829",
+   "publisher": "Oxford University Press (OUP)",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1093/genetics/157.4.1819",
+  "found_title": "Prediction of Total Genetic Value Using Genome-Wide Dense Marker Maps",
+  "found_first_author": "Meuwissen",
+  "found_year": 2001,
+  "found_venue": "Genetics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "vanraden2008",
+  "cited_title": "Efficient methods to compute genomic predictions",
+  "cited_author": "VanRaden",
+  "cited_year": 2008,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "VanRaden",
+     "P.M."
+    ]
+   ],
+   "volume": "91",
+   "issue": "11",
+   "page": "4414-4423",
+   "publisher": "American Dairy Science Association",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.3168/jds.2007-0980",
+  "found_title": "Efficient Methods to Compute Genomic Predictions",
+  "found_first_author": "VanRaden",
+  "found_year": 2008,
+  "found_venue": "Journal of Dairy Science",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "henderson1975",
+  "cited_title": "Best linear unbiased estimation and prediction under a selection model",
+  "cited_author": "Henderson",
+  "cited_year": 1975,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Henderson",
+     "C. R."
+    ]
+   ],
+   "volume": "31",
+   "issue": "2",
+   "page": "423",
+   "publisher": "JSTOR",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.2307/2529430",
+  "found_title": "Best Linear Unbiased Estimation and Prediction under a Selection Model",
+  "found_first_author": "Henderson",
+  "found_year": 1975,
+  "found_venue": "Biometrics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "habier2007",
+  "cited_title": "The impact of genetic relationship information on genome-assisted breeding values",
+  "cited_author": "Habier",
+  "cited_year": 2007,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Habier",
+     "D"
+    ],
+    [
+     "Fernando",
+     "R L"
+    ],
+    [
+     "Dekkers",
+     "J C M"
+    ]
+   ],
+   "volume": "177",
+   "issue": "4",
+   "page": "2389-2397",
+   "publisher": "Oxford University Press (OUP)",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1534/genetics.107.081190",
+  "found_title": "The Impact of Genetic Relationship Information on Genome-Assisted Breeding Values",
+  "found_first_author": "Habier",
+  "found_year": 2007,
+  "found_venue": "Genetics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "pszczola2012",
+  "cited_title": "Reliability of direct genomic values for animals with different relationships within and to the reference population",
+  "cited_author": "Pszczola",
+  "cited_year": 2012,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Pszczola",
+     "M."
+    ],
+    [
+     "Strabel",
+     "T."
+    ],
+    [
+     "Mulder",
+     "H.A."
+    ],
+    [
+     "Calus",
+     "M.P.L."
+    ]
+   ],
+   "volume": "95",
+   "issue": "1",
+   "page": "389-400",
+   "publisher": "American Dairy Science Association",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.3168/jds.2011-4338",
+  "found_title": "Reliability of direct genomic values for animals with different relationships within and to the reference population",
+  "found_first_author": "Pszczola",
+  "found_year": 2012,
+  "found_venue": "Journal of Dairy Science",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "clark2012",
+  "cited_title": "The importance of information on relatives for the prediction of genomic breeding values and the implications for the makeup of reference data sets in livestock breeding schemes",
+  "cited_author": "Clark",
+  "cited_year": 2012,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Clark",
+     "Samuel A"
+    ],
+    [
+     "Hickey",
+     "John M"
+    ],
+    [
+     "Daetwyler",
+     "Hans D"
+    ],
+    [
+     "van der Werf",
+     "Julius HJ"
+    ]
+   ],
+   "volume": "44",
+   "issue": "1",
+   "page": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1186/1297-9686-44-4",
+  "found_title": "The importance of information on relatives for the prediction of genomic breeding values and the implications for the makeup of reference data sets in livestock breeding schemes",
+  "found_first_author": "Clark",
+  "found_year": 2012,
+  "found_venue": "Genetics Selection Evolution",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "rincent2012",
+  "cited_title": "Maximizing the reliability of genomic selection by optimizing the calibration set of reference individuals: comparison of methods in two diverse groups of maize inbreds (Zea mays L.)",
+  "cited_author": "Rincent",
+  "cited_year": 2012,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Rincent",
+     "R"
+    ],
+    [
+     "Lalo\u00eb",
+     "D"
+    ],
+    [
+     "Nicolas",
+     "S"
+    ],
+    [
+     "Altmann",
+     "T"
+    ],
+    [
+     "Brunel",
+     "D"
+    ],
+    [
+     "Revilla",
+     "P"
+    ],
+    [
+     "Rodr\u00edguez",
+     "V M"
+    ],
+    [
+     "Moreno-Gonzalez",
+     "J"
+    ],
+    [
+     "Melchinger",
+     "A"
+    ],
+    [
+     "Bauer",
+     "E"
+    ],
+    [
+     "Schoen",
+     "C-C"
+    ],
+    [
+     "Meyer",
+     "N"
+    ],
+    [
+     "Giauffret",
+     "C"
+    ],
+    [
+     "Bauland",
+     "C"
+    ],
+    [
+     "Jamin",
+     "P"
+    ],
+    [
+     "Laborde",
+     "J"
+    ],
+    [
+     "Monod",
+     "H"
+    ],
+    [
+     "Flament",
+     "P"
+    ],
+    [
+     "Charcosset",
+     "A"
+    ],
+    [
+     "Moreau",
+     "L"
+    ]
+   ],
+   "volume": "192",
+   "issue": "2",
+   "page": "715-728",
+   "publisher": "Oxford University Press (OUP)",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1534/genetics.112.141473",
+  "found_title": "Maximizing the Reliability of Genomic Selection by Optimizing the Calibration Set of Reference Individuals: Comparison of Methods in Two Diverse Groups of Maize Inbreds (<i>Zea mays</i>L.)",
+  "found_first_author": "Rincent",
+  "found_year": 2012,
+  "found_venue": "Genetics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "endelman2011",
+  "cited_title": "Ridge regression and other kernels for genomic selection with R package rrBLUP",
+  "cited_author": "Endelman",
+  "cited_year": 2011,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Endelman",
+     "Jeffrey B."
+    ]
+   ],
+   "volume": "4",
+   "issue": "3",
+   "page": "250-255",
+   "publisher": "Wiley",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.3835/plantgenome2011.08.0024",
+  "found_title": "Ridge Regression and Other Kernels for Genomic Selection with R Package rrBLUP",
+  "found_first_author": "Endelman",
+  "found_year": 2011,
+  "found_venue": "The Plant Genome",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "crossa2017",
+  "cited_title": "Genomic Selection in Plant Breeding: Methods, Models, and Perspectives",
+  "cited_author": "Crossa",
+  "cited_year": 2017,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Crossa",
+     "Jos\u00e9"
+    ],
+    [
+     "P\u00e9rez-Rodr\u00edguez",
+     "Paulino"
+    ],
+    [
+     "Cuevas",
+     "Jaime"
+    ],
+    [
+     "Montesinos-L\u00f3pez",
+     "Osval"
+    ],
+    [
+     "Jarqu\u00edn",
+     "Diego"
+    ],
+    [
+     "de los Campos",
+     "Gustavo"
+    ],
+    [
+     "Burgue\u00f1o",
+     "Juan"
+    ],
+    [
+     "Gonz\u00e1lez-Camacho",
+     "Juan M."
+    ],
+    [
+     "P\u00e9rez-Elizalde",
+     "Sergio"
+    ],
+    [
+     "Beyene",
+     "Yoseph"
+    ],
+    [
+     "Dreisigacker",
+     "Susanne"
+    ],
+    [
+     "Singh",
+     "Ravi"
+    ],
+    [
+     "Zhang",
+     "Xuecai"
+    ],
+    [
+     "Gowda",
+     "Manje"
+    ],
+    [
+     "Roorkiwal",
+     "Manish"
+    ],
+    [
+     "Rutkoski",
+     "Jessica"
+    ],
+    [
+     "Varshney",
+     "Rajeev K."
+    ]
+   ],
+   "volume": "22",
+   "issue": "11",
+   "page": "961-975",
+   "publisher": "Elsevier BV",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1016/j.tplants.2017.08.011",
+  "found_title": "Genomic Selection in Plant Breeding: Methods, Models, and Perspectives",
+  "found_first_author": "Crossa",
+  "found_year": 2017,
+  "found_venue": "Trends in Plant Science",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "heslot2012",
+  "cited_title": "Genomic Selection in Plant Breeding: A Comparison of Models",
+  "cited_author": "Heslot",
+  "cited_year": 2012,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Heslot",
+     "Nicolas"
+    ],
+    [
+     "Yang",
+     "Hsiao\u2010Pei"
+    ],
+    [
+     "Sorrells",
+     "Mark E."
+    ],
+    [
+     "Jannink",
+     "Jean\u2010Luc"
+    ]
+   ],
+   "volume": "52",
+   "issue": "1",
+   "page": "146-160",
+   "publisher": "Wiley",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.2135/cropsci2011.06.0297",
+  "found_title": "Genomic Selection in Plant Breeding: A Comparison of Models",
+  "found_first_author": "Heslot",
+  "found_year": 2012,
+  "found_venue": "Crop Science",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "montesinos2021",
+  "cited_title": "A review of deep learning applications for genomic selection",
+  "cited_author": "Montesinos-L\u00f3pez",
+  "cited_year": 2021,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Montesinos-L\u00f3pez",
+     "Osval Antonio"
+    ],
+    [
+     "Montesinos-L\u00f3pez",
+     "Abelardo"
+    ],
+    [
+     "P\u00e9rez-Rodr\u00edguez",
+     "Paulino"
+    ],
+    [
+     "Barr\u00f3n-L\u00f3pez",
+     "Jos\u00e9 Alberto"
+    ],
+    [
+     "Martini",
+     "Johannes W. R."
+    ],
+    [
+     "Fajardo-Flores",
+     "Silvia Berenice"
+    ],
+    [
+     "Gaytan-Lugo",
+     "Laura S."
+    ],
+    [
+     "Santana-Mancilla",
+     "Pedro C."
+    ],
+    [
+     "Crossa",
+     "Jos\u00e9"
+    ]
+   ],
+   "volume": "22",
+   "issue": "1",
+   "page": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1186/s12864-020-07319-x",
+  "found_title": "A review of deep learning applications for genomic selection",
+  "found_first_author": "Montesinos-L\u00f3pez",
+  "found_year": 2021,
+  "found_venue": "BMC Genomics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "azodi2019",
+  "cited_title": "Benchmarking Parametric and Machine Learning Models for Genomic Prediction of Complex Traits",
+  "cited_author": "Azodi",
+  "cited_year": 2019,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Azodi",
+     "Christina B"
+    ],
+    [
+     "Bolger",
+     "Emily"
+    ],
+    [
+     "McCarren",
+     "Andrew"
+    ],
+    [
+     "Roantree",
+     "Mark"
+    ],
+    [
+     "de los Campos",
+     "Gustavo"
+    ],
+    [
+     "Shiu",
+     "Shin-Han"
+    ]
+   ],
+   "volume": "9",
+   "issue": "11",
+   "page": "3691-3702",
+   "publisher": "Oxford University Press (OUP)",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1534/g3.119.400498",
+  "found_title": "Benchmarking Parametric and Machine Learning Models for Genomic Prediction of Complex Traits",
+  "found_first_author": "Azodi",
+  "found_year": 2019,
+  "found_venue": "G3 Genes|Genomes|Genetics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "chen2016",
+  "cited_title": "XGBoost: A Scalable Tree Boosting System",
+  "cited_author": "Chen",
+  "cited_year": 2016,
+  "cited_doi": "10.1145/2939672.2939785",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Chen",
+     ""
+    ],
+    [
+     "Guestrin",
+     ""
+    ]
+   ],
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "publisher": null,
+   "type": null
+  },
+  "source": "openalex",
+  "found_doi": "10.1145/2939672.2939785",
+  "found_title": "XGBoost: A Scalable Tree Boosting System",
+  "found_first_author": "Chen",
+  "found_year": 2016,
+  "found_venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "hou2024",
+  "cited_title": "Calibrated prediction intervals for polygenic scores across diverse contexts",
+  "cited_author": "Hou",
+  "cited_year": 2024,
+  "cited_doi": "10.1038/s41588-024-01792-w",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Hou",
+     "Kangcheng"
+    ],
+    [
+     "Xu",
+     "Ziqi"
+    ],
+    [
+     "Ding",
+     "Yi"
+    ],
+    [
+     "Mandla",
+     "Ravi"
+    ],
+    [
+     "Shi",
+     "Zhuozheng"
+    ],
+    [
+     "Boulier",
+     "Kristin"
+    ],
+    [
+     "Harpak",
+     "Arbel"
+    ],
+    [
+     "Pasaniuc",
+     "Bogdan"
+    ]
+   ],
+   "volume": "56",
+   "issue": "7",
+   "page": "1386-1396",
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1038/s41588-024-01792-w",
+  "found_title": "Calibrated prediction intervals for polygenic scores across diverse contexts",
+  "found_first_author": "Hou",
+  "found_year": 2024,
+  "found_venue": "Nature Genetics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "kumar2026",
+  "cited_title": "Calibrated genomic selection: split-conformal prediction intervals for deep and linear genomic prediction in simulated sesame (Sesamum indicum L.) panels",
+  "cited_author": "Kumar",
+  "cited_year": 2026,
+  "cited_doi": "10.3389/fpls.2026.2021142",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Kumar",
+     "Praveen"
+    ],
+    [
+     "Bharteey",
+     "Prem Kumar"
+    ],
+    [
+     "Swami",
+     "Priyanka"
+    ]
+   ],
+   "volume": "17",
+   "issue": null,
+   "page": null,
+   "publisher": "Frontiers Media SA",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.3389/fpls.2026.2021142",
+  "found_title": "Calibrated genomic selection: split-conformal prediction intervals for deep and linear genomic prediction in simulated sesame (Sesamum indicum L.) panels",
+  "found_first_author": "Kumar",
+  "found_year": 2026,
+  "found_venue": "Frontiers in Plant Science",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "wilcoxon1945",
+  "cited_title": "Individual Comparisons by Ranking Methods",
+  "cited_author": "Wilcoxon",
+  "cited_year": 1945,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Wilcoxon",
+     "Frank"
+    ]
+   ],
+   "volume": "1",
+   "issue": "6",
+   "page": "80",
+   "publisher": "JSTOR",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.2307/3001968",
+  "found_title": "Individual Comparisons by Ranking Methods",
+  "found_first_author": "Wilcoxon",
+  "found_year": 1945,
+  "found_venue": "Biometrics Bulletin",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "laloe1993",
+  "cited_title": "Precision and information in linear models of genetic evaluation",
+  "cited_author": "Lalo\u00eb",
+  "cited_year": 1993,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Lalo\u00eb",
+     "D"
+    ]
+   ],
+   "volume": "25",
+   "issue": "6",
+   "page": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1186/1297-9686-25-6-557",
+  "found_title": "Precision and information in linear models of genetic evaluation",
+  "found_first_author": "Lalo\u00eb",
+  "found_year": 1993,
+  "found_venue": "Genetics Selection Evolution",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "xavier2018",
+  "cited_title": "Genome-Wide Analysis of Grain Yield Stability and Environmental Interactions in a Multiparental Soybean Population",
+  "cited_author": "Xavier",
+  "cited_year": 2018,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Xavier",
+     "Alencar"
+    ],
+    [
+     "Jarquin",
+     "Diego"
+    ],
+    [
+     "Howard",
+     "Reka"
+    ],
+    [
+     "Ramasubramanian",
+     "Vishnu"
+    ],
+    [
+     "Specht",
+     "James E"
+    ],
+    [
+     "Graef",
+     "George L"
+    ],
+    [
+     "Beavis",
+     "William D"
+    ],
+    [
+     "Diers",
+     "Brian W"
+    ],
+    [
+     "Song",
+     "Qijian"
+    ],
+    [
+     "Cregan",
+     "Perry B"
+    ],
+    [
+     "Nelson",
+     "Randall"
+    ],
+    [
+     "Mian",
+     "Rouf"
+    ],
+    [
+     "Shannon",
+     "J Grover"
+    ],
+    [
+     "McHale",
+     "Leah"
+    ],
+    [
+     "Wang",
+     "Dechun"
+    ],
+    [
+     "Schapaugh",
+     "William"
+    ],
+    [
+     "Lorenz",
+     "Aaron J"
+    ],
+    [
+     "Xu",
+     "Shizhong"
+    ],
+    [
+     "Muir",
+     "William M"
+    ],
+    [
+     "Rainey",
+     "Katy M"
+    ]
+   ],
+   "volume": "8",
+   "issue": "2",
+   "page": "519-529",
+   "publisher": "Oxford University Press (OUP)",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1534/g3.117.300300",
+  "found_title": "Genome-Wide Analysis of Grain Yield Stability and Environmental Interactions in a Multiparental Soybean Population",
+  "found_first_author": "Xavier",
+  "found_year": 2018,
+  "found_venue": "G3 Genes|Genomes|Genetics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "efron1979",
+  "cited_title": "Bootstrap Methods: Another Look at the Jackknife",
+  "cited_author": "Efron",
+  "cited_year": 1979,
+  "cited_doi": "10.1214/aos/1176344552",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Efron",
+     "B."
+    ]
+   ],
+   "volume": "7",
+   "issue": "1",
+   "page": "1-26",
+   "publisher": "Institute of Mathematical Statistics",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1214/aos/1176344552",
+  "found_title": "Bootstrap Methods: Another Look at the Jackknife",
+  "found_first_author": "Efron",
+  "found_year": 1979,
+  "found_venue": "The Annals of Statistics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "tibshirani2019",
+  "cited_title": "Conformal Prediction Under Covariate Shift",
+  "cited_author": "Tibshirani",
+  "cited_year": 2019,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Tibshirani",
+     ""
+    ],
+    [
+     "Barber",
+     ""
+    ],
+    [
+     "Cand\u00e8s",
+     ""
+    ],
+    [
+     "Ramdas",
+     ""
+    ]
+   ],
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "publisher": null,
+   "type": null
+  },
+  "source": "openalex",
+  "found_doi": "10.48550/arxiv.1904.06019",
+  "found_title": "Conformal Prediction Under Covariate Shift",
+  "found_first_author": "Tibshirani",
+  "found_year": 2019,
+  "found_venue": "neural information processing systems",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "akdemir2019",
+  "cited_title": "Design of training populations for selective phenotyping in genomic prediction",
+  "cited_author": "Akdemir",
+  "cited_year": 2019,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Akdemir",
+     "Deniz"
+    ],
+    [
+     "Isidro-S\u00e1nchez",
+     "Julio"
+    ]
+   ],
+   "volume": "9",
+   "issue": "1",
+   "page": null,
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1038/s41598-018-38081-6",
+  "found_title": "Design of training populations for selective phenotyping in genomic prediction",
+  "found_first_author": "Akdemir",
+  "found_year": 2019,
+  "found_venue": "Scientific Reports",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "jacquin2016",
+  "cited_title": "A unified and comprehensible view of parametric and kernel methods for genomic prediction with application to rice",
+  "cited_author": "Jacquin",
+  "cited_year": 2016,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Jacquin",
+     "Laval"
+    ],
+    [
+     "Cao",
+     "Tuong-Vi"
+    ],
+    [
+     "Ahmadi",
+     "Nourollah"
+    ]
+   ],
+   "volume": "7",
+   "issue": null,
+   "page": null,
+   "publisher": "Frontiers Media SA",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.3389/fgene.2016.00145",
+  "found_title": "A Unified and Comprehensible View of Parametric and Kernel Methods for Genomic Prediction with Application to Rice",
+  "found_first_author": "Jacquin",
+  "found_year": 2016,
+  "found_venue": "Frontiers in Genetics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "gianola2006",
+  "cited_title": "Genomic-assisted prediction of genetic value with semiparametric procedures",
+  "cited_author": "Gianola",
+  "cited_year": 2006,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Gianola",
+     "Daniel"
+    ],
+    [
+     "Fernando",
+     "Rohan L"
+    ],
+    [
+     "Stella",
+     "Alessandra"
+    ]
+   ],
+   "volume": "173",
+   "issue": "3",
+   "page": "1761-1776",
+   "publisher": "Oxford University Press (OUP)",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1534/genetics.105.049510",
+  "found_title": "Genomic-Assisted Prediction of Genetic Value With Semiparametric Procedures",
+  "found_first_author": "Gianola",
+  "found_year": 2006,
+  "found_venue": "Genetics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "daetwyler2008",
+  "cited_title": "Accuracy of predicting the genetic risk of disease using a genome-wide approach",
+  "cited_author": "Daetwyler",
+  "cited_year": 2008,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Daetwyler",
+     "Hans D."
+    ],
+    [
+     "Villanueva",
+     "Beatriz"
+    ],
+    [
+     "Woolliams",
+     "John A."
+    ]
+   ],
+   "volume": "3",
+   "issue": "10",
+   "page": "e3395",
+   "publisher": "Public Library of Science (PLoS)",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1371/journal.pone.0003395",
+  "found_title": "Accuracy of Predicting the Genetic Risk of Disease Using a Genome-Wide Approach",
+  "found_first_author": "Daetwyler",
+  "found_year": 2008,
+  "found_venue": "PLoS ONE",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "holm1979",
+  "cited_title": "A simple sequentially rejective multiple test procedure",
+  "cited_author": "Holm",
+  "cited_year": 1979,
+  "cited_doi": "",
+  "manual_note": "Scandinavian Journal of Statistics 6(2):65-70; indexed by OpenAlex (no Crossref DOI).",
+  "meta": {
+   "authors": [
+    [
+     "Holm",
+     ""
+    ]
+   ],
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "publisher": null,
+   "type": null
+  },
+  "source": "openalex",
+  "found_doi": "",
+  "found_title": "A Simple Sequentially Rejective Multiple Test Procedure",
+  "found_first_author": "Holm",
+  "found_year": 1979,
+  "found_venue": "Scandinavian Journal of Statistics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "rubin1981",
+  "cited_title": "The Bayesian Bootstrap",
+  "cited_author": "Rubin",
+  "cited_year": 1981,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Rubin",
+     "Donald B."
+    ]
+   ],
+   "volume": "9",
+   "issue": "1",
+   "page": "130-134",
+   "publisher": "Institute of Mathematical Statistics",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1214/aos/1176345338",
+  "found_title": "The Bayesian Bootstrap",
+  "found_first_author": "Rubin",
+  "found_year": 1981,
+  "found_venue": "The Annals of Statistics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "scutari2016",
+  "cited_title": "Using Genetic Distance to Infer the Accuracy of Genomic Prediction",
+  "cited_author": "Scutari",
+  "cited_year": 2016,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Scutari",
+     "Marco"
+    ],
+    [
+     "Mackay",
+     "Ian"
+    ],
+    [
+     "Balding",
+     "David"
+    ]
+   ],
+   "volume": "12",
+   "issue": "9",
+   "page": "e1006288",
+   "publisher": "Public Library of Science (PLoS)",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1371/journal.pgen.1006288",
+  "found_title": "Using Genetic Distance to Infer the Accuracy of Genomic Prediction",
+  "found_first_author": "Scutari",
+  "found_year": 2016,
+  "found_venue": "PLOS Genetics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "bao2024",
+  "cited_title": "Selective conformal inference with false coverage-statement rate control",
+  "cited_author": "Bao",
+  "cited_year": 2024,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Bao",
+     "Yajie"
+    ],
+    [
+     "Huo",
+     "Yuyang"
+    ],
+    [
+     "Ren",
+     "Haojie"
+    ],
+    [
+     "Zou",
+     "Changliang"
+    ]
+   ],
+   "volume": "111",
+   "issue": "3",
+   "page": "727-742",
+   "publisher": "Oxford University Press (OUP)",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1093/biomet/asae010",
+  "found_title": "Selective conformal inference with false coverage-statement rate control",
+  "found_first_author": "Bao",
+  "found_year": 2024,
+  "found_venue": "Biometrika",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ },
+ {
+  "key": "isidro2015",
+  "cited_title": "Training set optimization under population structure in genomic selection",
+  "cited_author": "Isidro",
+  "cited_year": 2015,
+  "cited_doi": "",
+  "manual_note": "",
+  "meta": {
+   "authors": [
+    [
+     "Isidro",
+     "Julio"
+    ],
+    [
+     "Jannink",
+     "Jean-Luc"
+    ],
+    [
+     "Akdemir",
+     "Deniz"
+    ],
+    [
+     "Poland",
+     "Jesse"
+    ],
+    [
+     "Heslot",
+     "Nicolas"
+    ],
+    [
+     "Sorrells",
+     "Mark E."
+    ]
+   ],
+   "volume": "128",
+   "issue": "1",
+   "page": "145-158",
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article"
+  },
+  "source": "crossref",
+  "found_doi": "10.1007/s00122-014-2418-4",
+  "found_title": "Training set optimization under population structure in genomic selection",
+  "found_first_author": "Isidro",
+  "found_year": 2014,
+  "found_venue": "Theoretical and Applied Genetics",
+  "title_similarity": 1.0,
+  "first_author_match": true,
+  "year_match": true,
+  "status": "VERIFIED",
+  "reason": ""
+ }
+]

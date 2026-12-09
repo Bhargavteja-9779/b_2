@@ -1,0 +1,19 @@
+q,Regime,Method,FDR [95% CI],Power,Positive fraction,P(no selection)
+0.7,random,Truncation selection (top 1-q),"0.430 [0.342, 0.524]",0.58,0.299,0.0
+0.7,shift,Truncation selection (top 1-q),"0.548 [0.478, 0.626]",0.491,0.3,0.0
+0.7,random,"Conformal selection, raw","0.147 [0.113, 0.180]",0.273,0.299,0.46
+0.7,shift,"Conformal selection, raw","0.115 [0.081, 0.147]",0.222,0.3,0.67
+0.7,random,"Conformal selection, PEV-normalised (proposed)","0.147 [0.113, 0.179]",0.275,0.299,0.456
+0.7,shift,"Conformal selection, PEV-normalised (proposed)","0.113 [0.075, 0.147]",0.223,0.3,0.681
+0.8,random,Truncation selection (top 1-q),"0.511 [0.414, 0.614]",0.497,0.203,0.0
+0.8,shift,Truncation selection (top 1-q),"0.630 [0.563, 0.700]",0.403,0.207,0.0
+0.8,random,"Conformal selection, raw","0.109 [0.071, 0.148]",0.159,0.203,0.647
+0.8,shift,"Conformal selection, raw","0.103 [0.062, 0.145]",0.163,0.207,0.758
+0.8,random,"Conformal selection, PEV-normalised (proposed)","0.113 [0.073, 0.153]",0.16,0.203,0.636
+0.8,shift,"Conformal selection, PEV-normalised (proposed)","0.108 [0.066, 0.152]",0.172,0.207,0.753
+0.9,random,Truncation selection (top 1-q),"0.631 [0.528, 0.741]",0.374,0.103,0.0
+0.9,shift,Truncation selection (top 1-q),"0.751 [0.681, 0.817]",0.268,0.114,0.0
+0.9,random,"Conformal selection, raw","0.081 [0.044, 0.120]",0.086,0.103,0.815
+0.9,shift,"Conformal selection, raw","0.095 [0.054, 0.141]",0.127,0.114,0.831
+0.9,random,"Conformal selection, PEV-normalised (proposed)","0.082 [0.042, 0.125]",0.087,0.103,0.811
+0.9,shift,"Conformal selection, PEV-normalised (proposed)","0.108 [0.063, 0.160]",0.14,0.114,0.816

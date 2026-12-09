@@ -1,0 +1,57 @@
+# Full-mode configuration. Every value below was fixed BEFORE any result was inspected
+# (see supplementary/S1_topic_selection_novelty_and_preregistration.md).
+seed: 20261209
+paths:
+  data: data
+  cache: data/cache
+  results: ../results
+  figures: ../figures
+  tables: ../tables
+  supplementary: ../supplementary
+
+data:
+  easygese_zenodo_record: "15348871"
+  soynam_cran_url: "https://cran.r-project.org/src/contrib/SoyNAM_1.6.2.tar.gz"
+  soynam_sha256: "0bd87f7b101456006a42a11679809349f7545b95dee0b43d954aa5b642995aaa"
+  datasets: [bean, lentil, rice, soybean, wheat, pine, maize, soynam]
+  max_traits: {default: 5, maize: 3, soynam: 4}   # first K eligible traits in FILE ORDER (no peeking)
+  min_complete: 0.90                                # eligible trait: >=90 % non-missing and >=10 distinct values
+  min_unique: 10
+  max_markers_grm: {default: 40000, maize: 20000}  # strided sub-sampling of marker columns
+  max_markers_ml: 2000                              # strided sub-sampling for XGBoost / MLP inputs
+  dup_corr_threshold: 0.98                          # genomic-correlation threshold defining duplicate-genotype groups
+
+split:
+  test_frac_random: 0.25
+  cal_frac: 0.35            # fraction of the labelled pool used as calibration set
+  m_cap: 60                 # maximum number of candidates evaluated per split
+  n_clusters: 5             # k-means clusters on top genomic PCs (panels without natural families)
+  min_group: {default: 30, maize: 150, soynam: 80}
+  reps_random: {default: 30, maize: 12, soynam: 12}
+  reps_group: {default: 8, maize: 4, soynam: 4}
+  max_groups: {default: 5, maize: 8, soynam: 10}   # number of held-out groups per panel (random choice, seeded)
+
+selection:
+  alphas: [0.05, 0.1, 0.2, 0.3]
+  quantiles: [0.7, 0.8, 0.9]
+  main_alpha: 0.2
+  main_q: 0.8
+  tc_budgets: [10, 25]       # targeted-calibration label budgets (group schemes only)
+  weight_clip: [0.05, 20.0]
+
+models:
+  use: [gblup, xgb, mlp]
+  xgb: {n_estimators: 300, max_depth: 3, learning_rate: 0.05, subsample: 0.8, colsample_bytree: 0.5, early_stopping_rounds: 25}  # trees chosen by 3-fold CV inside T1
+  mlp: {hidden: [256, 64], dropout: 0.2, weight_decay: 0.01, lr: 0.001, max_epochs: 150, patience: 15, batch_size: 64}
+  inner_val_frac: 0.20       # MLP inner validation split, taken from the proper-training set only
+
+stats:
+  bootstrap: 5000
+  holm: true
+
+extensions:                  # EXPLORATORY, post-hoc (not part of the pre-registered primary family); run after the main experiment
+  crossfit: {enabled: true, folds: 5}
+
+runtime:
+  n_jobs: 4
+  use_accelerator: false     # true -> MLP uses CUDA/MPS when detected (default CPU: tiny networks, many processes)

@@ -1,0 +1,10 @@
+# Robustness run: duplicate-genotype threshold 0.95 (default 0.98) -> stricter leakage control.
+base: default.yaml
+paths: {results: ../results_robust/dup095, figures: ../results_robust/dup095/figures, tables: ../results_robust/dup095/tables, supplementary: ../results_robust/dup095/supplementary}
+data: {datasets: [bean, lentil, rice, soybean, wheat, pine], max_traits: {default: 3}, dup_corr_threshold: 0.95}
+split:
+  reps_random: {default: 10}
+  reps_group: {default: 4}
+  max_groups: {default: 5}
+models: {use: []}
+stats: {bootstrap: 1000}
