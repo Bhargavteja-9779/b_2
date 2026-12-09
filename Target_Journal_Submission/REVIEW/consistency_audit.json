@@ -21,8 +21,8 @@
  },
  {
   "check": "figure numbers consecutive",
-  "ok": false,
-  "detail": "[1, 2, 3, 5, 6, 7, 8, 9, 10]"
+  "ok": true,
+  "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
  },
  {
   "check": "table numbers consecutive",
@@ -87,7 +87,7 @@
  {
   "check": "abstract <= 350 words",
   "ok": true,
-  "detail": "350"
+  "detail": "338"
  },
  {
   "check": "5-8 keywords",
@@ -97,11 +97,11 @@
  {
   "check": "main text <= 12,000 words",
   "ok": true,
-  "detail": "7360"
+  "detail": "7875"
  },
  {
   "check": "all registered claims supported",
   "ok": true,
-  "detail": "61 claims"
+  "detail": "66 claims"
  }
 ]

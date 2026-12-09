@@ -126,6 +126,7 @@ def tidy_typography(md: str) -> str:
     md = md.replace("p = <", "p < ")
     md = re.sub(r"(?<![\d.\w])-0\.00(?!\d)", "0.00", md)
     md = re.sub(r"(?<=[\s(\[])-(?=\d)", "\u2212", md)
+    md = re.sub(r"(?<![\d.\w])[\u2212-]0\.000(?!\d)", "0.000", md)   # a negative value that rounds to zero at three decimals
     return md
 
 

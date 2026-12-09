@@ -1,0 +1,26 @@
+{
+ "mode": "full",
+ "device": "cpu",
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+ "started": "2026-12-09 22:15:57",
+ "config": "/home/user/b_2/Target_Journal_Submission/code/config/robust_ncal100.yaml",
+ "git_commit": "a20a260bb4e642825d964518ea59d9a2c783a864",
+ "versions": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "torch": "2.15.0+cpu",
+  "xgboost": "3.4.1"
+ },
+ "run": {
+  "n_tasks": 339,
+  "seconds": 2376.3531115055084,
+  "done": 339,
+  "cached": 0,
+  "skipped": 0,
+  "error": 0
+ },
+ "seconds_total": 2384.9349749088287
+}

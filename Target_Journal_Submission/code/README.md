@@ -27,7 +27,9 @@ python experiments/robustness_summary.py                # supplementary robustne
 python scripts/review_checks.py          # per-list yield, leave-one-panel-out, panel-level size association, heritability association (REVIEW/review_checks.json)
 python scripts/prevalence_check.py       # share of positives in calibration vs candidate lines (re-derives the splits; no model fitted)
 python scripts/leakage_check.py          # independent leakage audit of all main-run splits
-python experiments/calibration_size_summary.py   # calibration-size experiment (after the two robust_ncal runs; tables/T28, figures/fig18)
+python run_all.py --mode full --config config/robust_ncal100.yaml --no-viz --jobs 4   # calibration-size runs (and robust_ncal300.yaml; maize and SoyNAM, GBLUP only)
+python experiments/calibration_size_summary.py   # calibration-size experiment (after the two robust_ncal runs; tables/T28, T29, figures/fig18)
+python scripts/make_manifest.py          # SUBMISSION_MANIFEST.md (required-file checklist with hashes)
 python -m pytest tests -q                # unit and validity tests (REML, PEV, BH, FDR control under exchangeability, splits, cross-fit, oracle ceilings)
 python experiments/mlp_training_curves.py          # supplementary figure (MLP convergence)
 python ../manuscript/build/build_manuscript.py     # manuscript (md/docx/pdf), claim-evidence audit; also build_supplement.py, build_cover_letter.py

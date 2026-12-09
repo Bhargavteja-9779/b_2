@@ -169,6 +169,9 @@ Table: Citation verification log.
 | scutari2016      | Scutari          |         2016 | 10.1371/journal.pgen.1006288       | PLOS Genetics                                                              | VERIFIED | crossref |                                                                                            |
 | bao2024          | Bao              |         2024 | 10.1093/biomet/asae010             | Biometrika                                                                 | VERIFIED | crossref |                                                                                            |
 | isidro2015       | Isidro           |         2015 | 10.1007/s00122-014-2418-4          | Theoretical and Applied Genetics                                           | VERIFIED | crossref |                                                                                            |
+| choi2026         | Choi             |         2026 | 10.48550/arxiv.2606.22336          | arXiv                                                                      | VERIFIED | openalex | arXiv:2606.22336 (v2, 22 Nov 2026; v1 of 21 Jun 2026 was titled 'Null-Calibrated Conformal |
+| qin2025          | Qin              |         2025 | 10.48550/arxiv.2502.16513          | arXiv                                                                      | VERIFIED | openalex | arXiv:2502.16513 (submitted 23 Feb 2025; authors Jing Qin, Yukun Liu, Moming Li, Chiung-Yu |
+| quesada2025      | Quesada-Traver   |         2025 | 10.1186/s12864-025-12129-0         | BMC Genomics                                                               | VERIFIED | crossref | BMC Genomics 2025 (PMC12551357); data resource paper for the EasyGeSe collection used here |
 
 ## Supplementary Tables
 
@@ -691,7 +694,71 @@ Table: Table S16. Post hoc stratified analysis (all methods): FDR and excess FDR
 | panel and scheme | soynam / family                       | Truncation, group-trained model                |      40 | 0.600 [0.543, 0.651] | +0.441 [+0.390, +0.486] |   0.484 |             0     |                    0.875 |
 | panel and scheme | wheat / cluster                       | Truncation, group-trained model                |      25 | 0.711 [0.665, 0.767] | +0.552 [+0.510, +0.598] |   0.304 |             0     |                    1     |
 
-Table: Table S18. Post hoc paired effects of remedies relative to plain conformal selection under held-out groups, by panel size class.
+Table: Table S17. Calibration-size experiment in the two large panels (post hoc; GBLUP). design: ncal100, ncal300 and main = calibration fraction 0.03, 0.08 and 0.35 of the labelled pool; method: cs_clip_raw = conformal selection with raw scores, cs_clip_pev = PEV-normalised, cs_clip_raw_gc = with group-aware calibration; n_cal = median calibration lines; fdr, excess (= FDR − α(1 − π₁)), power and p_none (share of empty lists) with 95% bootstrap intervals (_lo, _hi) clustered on held-out groups (random splits: on traits); fdr_cond = FDR given a non-empty list.
+
+| design   | panel   | regime   | method         |   n_cal |   units |    fdr |   fdr_lo |   fdr_hi |   excess |   excess_lo |   excess_hi |   bound |   power |   p_none |   fdr_cond |
+|:---------|:--------|:---------|:---------------|--------:|--------:|-------:|---------:|---------:|---------:|------------:|------------:|--------:|--------:|---------:|-----------:|
+| ncal100  | maize   | random   | cs_clip_pev    |     115 |       3 | 0.164  |   0.0417 |    0.326 |   0.0035 |     -0.122  |      0.167  |   0.16  |   0.419 |    0.444 |      0.274 |
+| ncal100  | maize   | random   | cs_clip_raw    |     115 |       3 | 0.178  |   0.0417 |    0.318 |   0.0179 |     -0.122  |      0.158  |   0.16  |   0.435 |    0.389 |      0.277 |
+| ncal100  | maize   | random   | truncation     |     115 |       3 | 0.366  |   0.25   |    0.514 |   0.206  |      0.0906 |      0.35   |   0.16  |   0.65  |    0     |      0.366 |
+| ncal100  | maize   | shift    | cs_clip_pev    |     115 |      39 | 0.227  |   0.133  |    0.318 |   0.066  |     -0.0254 |      0.156  |   0.161 |   0.363 |    0.573 |      0.55  |
+| ncal100  | maize   | shift    | cs_clip_raw    |     115 |      39 | 0.227  |   0.132  |    0.316 |   0.0657 |     -0.0253 |      0.155  |   0.161 |   0.363 |    0.573 |      0.546 |
+| ncal100  | maize   | shift    | cs_clip_raw_gc |     115 |      39 | 0.261  |   0.163  |    0.356 |   0.0998 |      0.0083 |      0.196  |   0.161 |   0.376 |    0.487 |      0.543 |
+| ncal100  | maize   | shift    | truncation     |     115 |      39 | 0.591  |   0.491  |    0.682 |   0.429  |      0.343  |      0.508  |   0.161 |   0.549 |    0     |      0.591 |
+| ncal100  | soynam  | random   | cs_clip_pev    |     150 |       4 | 0.0686 |   0      |    0.137 |  -0.0919 |     -0.163  |     -0.0209 |   0.16  |   0.065 |    0.833 |      0.496 |
+| ncal100  | soynam  | random   | cs_clip_raw    |     150 |       4 | 0.0686 |   0      |    0.137 |  -0.0919 |     -0.163  |     -0.0209 |   0.16  |   0.065 |    0.833 |      0.496 |
+| ncal100  | soynam  | random   | truncation     |     150 |       4 | 0.535  |   0.448  |    0.663 |   0.374  |      0.291  |      0.5    |   0.16  |   0.475 |    0     |      0.535 |
+| ncal100  | soynam  | shift    | cs_clip_pev    |     150 |      60 | 0.195  |   0.155  |    0.241 |   0.0354 |     -0.0041 |      0.0785 |   0.16  |   0.144 |    0.611 |      0.516 |
+| ncal100  | soynam  | shift    | cs_clip_raw    |     150 |      60 | 0.202  |   0.159  |    0.25  |   0.0417 |      0.0008 |      0.0887 |   0.16  |   0.131 |    0.606 |      0.525 |
+| ncal100  | soynam  | shift    | cs_clip_raw_gc |     150 |      60 | 0.18   |   0.117  |    0.247 |   0.0205 |     -0.0426 |      0.0883 |   0.16  |   0.109 |    0.644 |      0.497 |
+| ncal100  | soynam  | shift    | truncation     |     150 |      60 | 0.607  |   0.569  |    0.639 |   0.448  |      0.414  |      0.477  |   0.16  |   0.446 |    0     |      0.607 |
+| ncal300  | maize   | random   | cs_clip_pev    |     308 |       3 | 0.0817 |   0.0417 |    0.105 |  -0.0785 |     -0.122  |     -0.055  |   0.16  |   0.359 |    0.389 |      0.168 |
+| ncal300  | maize   | random   | cs_clip_raw    |     308 |       3 | 0.0819 |   0.0417 |    0.105 |  -0.0783 |     -0.122  |     -0.0545 |   0.16  |   0.358 |    0.444 |      0.184 |
+| ncal300  | maize   | random   | truncation     |     308 |       3 | 0.366  |   0.25   |    0.528 |   0.206  |      0.09   |      0.364  |   0.16  |   0.649 |    0     |      0.366 |
+| ncal300  | maize   | shift    | cs_clip_pev    |     308 |      39 | 0.261  |   0.15   |    0.368 |   0.0999 |     -0.009  |      0.208  |   0.161 |   0.371 |    0.487 |      0.525 |
+| ncal300  | maize   | shift    | cs_clip_raw    |     308 |      39 | 0.253  |   0.134  |    0.361 |   0.0919 |     -0.0224 |      0.2    |   0.161 |   0.367 |    0.496 |      0.509 |
+| ncal300  | maize   | shift    | cs_clip_raw_gc |     308 |      39 | 0.244  |   0.151  |    0.335 |   0.0834 |     -0.0025 |      0.174  |   0.161 |   0.342 |    0.504 |      0.536 |
+| ncal300  | maize   | shift    | truncation     |     308 |      39 | 0.591  |   0.491  |    0.683 |   0.43   |      0.347  |      0.51   |   0.161 |   0.549 |    0     |      0.591 |
+| ncal300  | soynam  | random   | cs_clip_pev    |     400 |       4 | 0.198  |   0.0643 |    0.3   |   0.0372 |     -0.0957 |      0.137  |   0.16  |   0.121 |    0.458 |      0.344 |
+| ncal300  | soynam  | random   | cs_clip_raw    |     400 |       4 | 0.198  |   0.0643 |    0.3   |   0.0372 |     -0.0957 |      0.137  |   0.16  |   0.121 |    0.458 |      0.344 |
+| ncal300  | soynam  | random   | truncation     |     400 |       4 | 0.549  |   0.486  |    0.646 |   0.388  |      0.328  |      0.483  |   0.16  |   0.458 |    0     |      0.549 |
+| ncal300  | soynam  | shift    | cs_clip_pev    |     400 |      60 | 0.214  |   0.151  |    0.287 |   0.0543 |     -0.008  |      0.126  |   0.16  |   0.132 |    0.511 |      0.445 |
+| ncal300  | soynam  | shift    | cs_clip_raw    |     400 |      60 | 0.222  |   0.159  |    0.298 |   0.0619 |     -0.0014 |      0.137  |   0.16  |   0.129 |    0.506 |      0.45  |
+| ncal300  | soynam  | shift    | cs_clip_raw_gc |     400 |      60 | 0.208  |   0.133  |    0.286 |   0.0481 |     -0.0275 |      0.127  |   0.16  |   0.115 |    0.544 |      0.475 |
+| ncal300  | soynam  | shift    | truncation     |     400 |      60 | 0.612  |   0.575  |    0.645 |   0.452  |      0.42   |      0.483  |   0.16  |   0.439 |    0     |      0.612 |
+| main     | maize   | random   | cs_clip_pev    |    1350 |       3 | 0.168  |   0.134  |    0.195 |   0.0083 |     -0.0269 |      0.0379 |   0.16  |   0.433 |    0.222 |      0.257 |
+| main     | maize   | random   | cs_clip_raw    |    1350 |       3 | 0.173  |   0.162  |    0.183 |   0.013  |      0.0009 |      0.026  |   0.16  |   0.438 |    0.194 |      0.248 |
+| main     | maize   | random   | truncation     |    1350 |       3 | 0.38   |   0.285  |    0.556 |   0.22   |      0.124  |      0.395  |   0.16  |   0.626 |    0     |      0.38  |
+| main     | maize   | shift    | cs_clip_pev    |    1350 |      39 | 0.294  |   0.176  |    0.411 |   0.133  |      0.0145 |      0.249  |   0.161 |   0.364 |    0.462 |      0.569 |
+| main     | maize   | shift    | cs_clip_raw    |    1350 |      39 | 0.294  |   0.176  |    0.411 |   0.133  |      0.0149 |      0.249  |   0.161 |   0.36  |    0.468 |      0.572 |
+| main     | maize   | shift    | cs_clip_raw_gc |    1350 |      39 | 0.173  |   0.0781 |    0.273 |   0.0123 |     -0.0778 |      0.115  |   0.161 |   0.216 |    0.615 |      0.48  |
+| main     | maize   | shift    | truncation     |    1350 |      39 | 0.598  |   0.502  |    0.689 |   0.437  |      0.355  |      0.517  |   0.161 |   0.541 |    0     |      0.598 |
+| main     | soynam  | random   | cs_clip_pev    |    1750 |       4 | 0.143  |   0.0474 |    0.23  |  -0.0167 |     -0.114  |      0.0737 |   0.159 |   0.1   |    0.479 |      0.218 |
+| main     | soynam  | random   | cs_clip_raw    |    1750 |       4 | 0.164  |   0.097  |    0.23  |   0.0041 |     -0.0656 |      0.0737 |   0.159 |   0.1   |    0.458 |      0.343 |
+| main     | soynam  | random   | truncation     |    1750 |       4 | 0.55   |   0.474  |    0.681 |   0.391  |      0.317  |      0.519  |   0.159 |   0.45  |    0     |      0.55  |
+| main     | soynam  | shift    | cs_clip_pev    |    1750 |      60 | 0.233  |   0.171  |    0.3   |   0.0731 |      0.0122 |      0.141  |   0.16  |   0.143 |    0.442 |      0.449 |
+| main     | soynam  | shift    | cs_clip_raw    |    1750 |      60 | 0.23   |   0.17   |    0.297 |   0.0701 |      0.0079 |      0.136  |   0.16  |   0.145 |    0.442 |      0.442 |
+| main     | soynam  | shift    | cs_clip_raw_gc |    1750 |      60 | 0.175  |   0.121  |    0.229 |   0.0151 |     -0.0385 |      0.0696 |   0.16  |   0.112 |    0.533 |      0.39  |
+| main     | soynam  | shift    | truncation     |    1750 |      60 | 0.6    |   0.56   |    0.634 |   0.44   |      0.405  |      0.47   |   0.16  |   0.459 |    0     |      0.6   |
+
+Table: Table S18. Calibration-size experiment (conformal selection, raw scores): paired differences d_x = x(larger design) − x(smaller design) for the same panel, trait and held-out group, with 95% bootstrap intervals (_lo, _hi) clustered on held-out groups; random-split rows rest on three or four clusters and are imprecise.
+
+| panel   | regime   | smaller   | larger   |   units |   d_fdr |   d_fdr_lo |   d_fdr_hi |   d_power |   d_power_lo |   d_power_hi |   d_p_none |   d_p_none_lo |   d_p_none_hi |
+|:--------|:---------|:----------|:---------|--------:|--------:|-----------:|-----------:|----------:|-------------:|-------------:|-----------:|--------------:|--------------:|
+| maize   | shift    | ncal100   | main     |      39 |  0.0674 |     0.0087 |     0.128  |   -0.0026 |      -0.0362 |       0.029  |    -0.105  |        -0.179 |       -0.0278 |
+| maize   | random   | ncal100   | main     |       3 | -0.0054 |    -0.145  |     0.12   |    0.0026 |      -0.118  |       0.114  |    -0.194  |        -0.333 |        0      |
+| soynam  | shift    | ncal100   | main     |      60 |  0.0281 |    -0.0262 |     0.079  |    0.0135 |      -0.0119 |       0.04   |    -0.164  |        -0.243 |       -0.0806 |
+| soynam  | random   | ncal100   | main     |       4 |  0.0949 |     0.0819 |     0.108  |    0.035  |       0.0079 |       0.062  |    -0.375  |        -0.583 |       -0.208  |
+| maize   | shift    | ncal300   | main     |      39 |  0.0413 |     0.0018 |     0.0991 |   -0.0061 |      -0.0326 |       0.0258 |    -0.0278 |        -0.113 |        0.0406 |
+| maize   | random   | ncal300   | main     |       3 |  0.0908 |     0.0673 |     0.12   |    0.0796 |       0.0157 |       0.173  |    -0.25   |        -0.5   |        0      |
+| soynam  | shift    | ncal300   | main     |      60 |  0.008  |    -0.0385 |     0.0563 |    0.0157 |      -0.0057 |       0.0354 |    -0.0639 |        -0.138 |        0.0125 |
+| soynam  | random   | ncal300   | main     |       4 | -0.0342 |    -0.185  |     0.0812 |   -0.0214 |      -0.0828 |       0.0298 |     0      |        -0.25  |        0.25   |
+| maize   | shift    | ncal100   | ncal300  |      39 |  0.0262 |    -0.0162 |     0.0684 |    0.0035 |      -0.0254 |       0.0348 |    -0.0769 |        -0.162 |        0.0002 |
+| maize   | random   | ncal100   | ncal300  |       3 | -0.0962 |    -0.212  |     0      |   -0.077  |      -0.134  |      -0.0385 |     0.0556 |         0     |        0.167  |
+| soynam  | shift    | ncal100   | ncal300  |      60 |  0.0201 |    -0.0399 |     0.0837 |   -0.0022 |      -0.0299 |       0.0273 |    -0.1    |        -0.178 |       -0.0278 |
+| soynam  | random   | ncal100   | ncal300  |       4 |  0.129  |     0.0235 |     0.272  |    0.0563 |       0.0214 |       0.0912 |    -0.375  |        -0.458 |       -0.333  |
+
+Table: Table S19. Post hoc paired effects of remedies relative to plain conformal selection under held-out groups, by panel size class.
 
 | Panel class                  | Comparison                        | Metric   |   Units | Difference [95% CI]     |
 |:-----------------------------|:----------------------------------|:---------|--------:|:------------------------|
@@ -720,7 +787,7 @@ Table: Table S18. Post hoc paired effects of remedies relative to plain conforma
 | all panels                   | cs_clip_learned minus cs_clip_raw | fdr      |     234 | +0.044 [+0.023, +0.067] |
 | all panels                   | cs_clip_learned minus cs_clip_raw | power    |     234 | +0.058 [+0.035, +0.084] |
 
-Table: Table S19. Computational cost by panel (median seconds per task).
+Table: Table S20. Computational cost by panel (median seconds per task).
 
 | Panel   |   n_train |   GBLUP fit (s) |   PEV (s) |   Learned scale (s) |   XGBoost fit (s) |   MLP fit (s) |   All selection rules (s) |   Task total (s) |
 |:--------|----------:|----------------:|----------:|--------------------:|------------------:|--------------:|--------------------------:|-----------------:|
@@ -733,7 +800,7 @@ Table: Table S19. Computational cost by panel (median seconds per task).
 | soynam  |      3250 |           4.63  |     0.507 |               0.65  |            14.6   |         5.34  |                     0.089 |           29.6   |
 | wheat   |       181 |           0.006 |     0     |               0.085 |             0.464 |         0.308 |                     0.099 |            1.01  |
 
-Table: Table S20. Leakage audit: duplicate-genotype groups, role disjointness and benchmark provenance by panel.
+Table: Table S21. Leakage audit: duplicate-genotype groups, role disjointness and benchmark provenance by panel.
 
 | Panel   | Scheme   |   Tasks |   n_train |   n_cal |   n_test |   Duplicate-genotype groups |   Lines in multi-line groups |
 |:--------|:---------|--------:|----------:|--------:|---------:|----------------------------:|-----------------------------:|
@@ -756,7 +823,7 @@ Table: Table S20. Leakage audit: duplicate-genotype groups, role disjointness an
 | wheat   | cluster  |     200 |       185 |     100 |       60 |                         369 |                            4 |
 | wheat   | random   |     150 |       181 |      97 |       60 |                         369 |                            4 |
 
-Table: Table S21. Protocol and hyper-parameters (fixed in advance).
+Table: Table S22. Protocol and hyper-parameters (fixed in advance).
 
 | Setting                                   | Value                                                                                                                                |
 |:------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------|
@@ -777,7 +844,7 @@ Table: Table S21. Protocol and hyper-parameters (fixed in advance).
 | Replicates (random)                       | {'default': 30, 'maize': 12, 'soynam': 12}                                                                                           |
 | Replicates (held-out group)               | {'default': 8, 'maize': 4, 'soynam': 4}                                                                                              |
 
-Table: Table S22. Paired comparisons for the exploratory cross-fitted rule (exploratory, uncorrected).
+Table: Table S23. Paired comparisons for the exploratory cross-fitted rule (exploratory, uncorrected).
 
 | Comparison                           |   Units | Mean difference         | Wilcoxon p (uncorrected)   |
 |:-------------------------------------|--------:|:------------------------|:---------------------------|
@@ -804,7 +871,7 @@ Table: Table S22. Paired comparisons for the exploratory cross-fitted rule (expl
 | FDR - alpha(1-pi1): xcs_pev [random] |      27 | -0.071 [-0.116, -0.026] | <0.001                     |
 | FDR - alpha(1-pi1): xcs_pev [shift]  |     135 | -0.085 [-0.126, -0.044] | <0.001                     |
 
-Table: Table S23. Design robustness: calibration fraction, candidate cap and duplicate-correlation threshold.
+Table: Table S24. Design robustness: calibration fraction, candidate cap and duplicate-correlation threshold.
 
 | Design                          | Regime   | Method                                         |   Units |   FDR |   Power |   P(no selection) |   Bound alpha(1-pi1) |
 |:--------------------------------|:---------|:-----------------------------------------------|--------:|------:|--------:|------------------:|---------------------:|
@@ -898,3 +965,5 @@ Table: Table S23. Design robustness: calibration fraction, candidate cap and dup
 ![Figure S7. FDR by panel for truncation selection and conformal selection.](/home/user/b_2/Target_Journal_Submission/figures/fig08_per_panel_fdr.png){width=100%}
 
 ![Figure S8. Probability of an empty advancement list by panel and regime.](/home/user/b_2/Target_Journal_Submission/figures/fig15_no_selection_rate.png){width=100%}
+
+![Figure S9. Training and validation loss of the neural network (one split per panel).](/home/user/b_2/Target_Journal_Submission/supplementary/figS1_mlp_training_curves.png){width=100%}

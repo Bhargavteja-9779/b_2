@@ -17,6 +17,7 @@ import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.ticker import NullFormatter, ScalarFormatter  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -32,7 +33,7 @@ RUNS = [("ncal100", "robust_ncal100"), ("ncal300", "robust_ncal300"), ("main", N
 def main() -> None:
     cfg0 = load_config("config/default.yaml")
     a0, q0 = cfg0["selection"]["main_alpha"], cfg0["selection"]["main_q"]
-    out = []
+    out, units = [], {}
     for label, name in RUNS:
         cfg = cfg0 if name is None else load_config(f"config/{name}.yaml")
         if name is not None and not (resolve(cfg, "results") / "raw_tasks").exists():
@@ -44,6 +45,7 @@ def main() -> None:
         ncal = task[(task.model == "gblup") & task.panel.isin(["maize", "soynam"])].groupby("panel").n_cal.median()
         u = unit_table(rows, "gblup", a0, q0)
         u["excess"] = u.fdr - u.bound
+        units[label] = u[u.method == "cs_clip_raw"].copy()
         for (panel, reg, meth), s in u[u.method.isin(METHODS)].groupby(["panel", "regime", "method"]):
             cl = ["panel", "trait"] if reg == "random" else ["panel", "scheme", "group"]
             e = boot_cluster(s, "excess", 1000, cl)
@@ -56,8 +58,30 @@ def main() -> None:
     t.round(4).to_csv(tdir / "T28_calibration_size.csv", index=False)
     print(t[t.method.isin(["cs_clip_raw"])].round(3).to_string())
 
+    # paired differences between designs (same panel, trait, scheme and held-out group; units matched on UNIT), clustered on held-out groups
+    pairs = []
+    for (la, lb) in (("ncal100", "main"), ("ncal300", "main"), ("ncal100", "ncal300")):
+        if la not in units or lb not in units:
+            continue
+        for panel in ("maize", "soynam"):
+            for reg in ("shift", "random"):
+                A = units[la][(units[la].panel == panel) & (units[la].regime == reg)]
+                B = units[lb][(units[lb].panel == panel) & (units[lb].regime == reg)]
+                m = A.merge(B, on=UNIT, suffixes=("_a", "_b"))
+                if not len(m):
+                    continue
+                cl = ["panel", "trait"] if reg == "random" else ["panel", "scheme", "group"]
+                row = dict(panel=panel, regime=reg, smaller=la, larger=lb, units=len(m))
+                for col in ("fdr", "power", "p_none"):
+                    m["d"] = m[f"{col}_b"] - m[f"{col}_a"]
+                    d = boot_cluster(m, "d", 1000, cl)
+                    row.update({f"d_{col}": d[0], f"d_{col}_lo": d[1], f"d_{col}_hi": d[2]})
+                pairs.append(row)
+    pd.DataFrame(pairs).round(4).to_csv(resolve(cfg0, "tables") / "T29_calibration_size_paired.csv", index=False)
+    print(pd.DataFrame(pairs).round(3).to_string())
+
     _style()
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.5))
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.7))
     pan_style = {"maize": ("o", BLUE), "soynam": ("s", ORANGE)}
     for ax, (col, lab) in zip(axes, (("fdr", "FDR"), ("excess", "Excess FDR over bound"), ("power", "Power"))):
         for panel, (mk, c) in pan_style.items():
@@ -69,14 +93,19 @@ def main() -> None:
                 if col in ("fdr", "excess") and reg == "shift":
                     ax.fill_between(s.n_cal, s[f"{col}_lo"], s[f"{col}_hi"], color=c, alpha=0.12, lw=0)
         ax.set_xscale("log")
+        ax.set_xlim(85, 2600)
+        ax.set_xticks([100, 200, 500, 1000, 2000])
+        ax.xaxis.set_major_formatter(ScalarFormatter())
+        ax.xaxis.set_minor_formatter(NullFormatter())
         ax.set_xlabel("Calibration lines (median)")
         ax.set_title(lab, fontsize=8)
         if col == "fdr":
             ax.axhline(a0, color=INK, ls="--", lw=0.9)
         if col == "excess":
             ax.axhline(0, color=INK, ls="--", lw=0.9)
-    axes[0].legend(fontsize=5.8, loc="upper left")
-    fig.tight_layout()
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, fontsize=6, loc="lower center", ncol=4, frameon=False)
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
     _save(fig, cfg0, "fig18_calibration_size")
 
 

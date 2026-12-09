@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 from numbers_api import Numbers  # noqa: E402
-from results_text import _sc, _rem  # noqa: E402
+from results_text import _sc, _rem, _ncal_cl  # noqa: E402
 
 
 def main() -> None:
@@ -44,11 +44,11 @@ def main() -> None:
         f"{S.pct('cs_clip_raw', 'shift', 'p_no_selection')} of the replicates.")
     d.add_paragraph(
         f"Two of our three pre-specified hypotheses were not supported on average over all panels: relatedness shift did not inflate the FDR above the nominal level "
-        f"(pooled FDR {S.val('cs_clip_raw', 'shift', 'fdr')}), and normalising scores by the GBLUP prediction-error variance brought no gain. A post hoc stratification by panel size, which we label "
-        f"as such, explains why: in the six small panels (about 100–230 calibration lines) the rule was conservative under shift (FDR {sm['fdr']:.2f}, empty lists in {100 * sm['p_none']:.0f}% of the replicates), "
+        f"(pooled FDR {S.val('cs_clip_raw', 'shift', 'fdr')}), and normalising scores by the GBLUP prediction-error variance brought no gain. A post hoc split of the panels, which we label "
+        f"as such, shows that the average hid a contrast: in the six small panels (about 100–230 calibration lines) the rule was conservative under shift (FDR {sm['fdr']:.2f}, empty lists in {100 * sm['p_none']:.0f}% of the replicates), "
         f"whereas in maize and SoyNAM (more than 1,300 calibration lines) the FDR rose from {lgr['fdr']:.2f} under random splits to {lg['fdr']:.2f} under held-out groups, above the guarantee bound "
         f"(excess {lg['excess']:+.3f}, 95% interval {lg['excess_lo']:+.3f} to {lg['excess_hi']:+.3f}). Calibrating on held-out-group-like data reduced the FDR in those panels by {abs(gl['mean_diff']):.2f} at a similar loss of power. "
-        f"Because the size effect rests on two panels that also differ in species and in the type of shift, we present it as a hypothesis-generating finding and report the failures of weighting, "
+        f"{_ncal_cl(S)}Because the contrast rests on two large panels that also differ from the others in species and in the type of shift, we present it as a hypothesis-generating finding and report the failures of weighting, "
         f"variance normalisation and targeted labelling alongside it, because they bear directly on what breeders should do with conformal methods.")
     d.add_paragraph(
         "We believe the manuscript suits the Plant Breeding section: it addresses a methodological question in genomic selection with real data from several crops, "
@@ -60,6 +60,9 @@ def main() -> None:
         "Suggested reviewers can be provided on request. [Submitting author to confirm the statements above before submission.]")
     d.add_paragraph("Sincerely,\n[Corresponding author name, affiliation, e-mail]")
     out = ROOT / "manuscript" / "cover_letter.docx"
+    d.core_properties.author = ""
+    d.core_properties.last_modified_by = ""
+    d.core_properties.title = "Cover letter"
     d.save(out)
     print("saved", out)
 

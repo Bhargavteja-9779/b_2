@@ -132,6 +132,36 @@
   "evidence": "0.150, 0.007"
  },
  {
+  "id": "N1",
+  "text": "calibration-size experiment: excess FDR under shift still positive (point estimate) at the smallest calibration size in both large panels",
+  "supported": true,
+  "evidence": "maize 0.066 at 115; soynam 0.042 at 150"
+ },
+ {
+  "id": "N2",
+  "text": "calibration-size experiment: FDR under shift rise monotonically with calibration size (three sizes) in both panels",
+  "supported": true,
+  "evidence": "maize [0.227, 0.253, 0.294]; soynam [0.202, 0.222, 0.23]"
+ },
+ {
+  "id": "N3",
+  "text": "calibration-size experiment: share of empty lists falls with calibration size (paired CI below 0) in both panels",
+  "supported": true,
+  "evidence": "maize -0.105 [-0.179,-0.028]; soynam -0.164 [-0.243,-0.081]"
+ },
+ {
+  "id": "N4",
+  "text": "calibration-size experiment: power under shift unchanged by calibration size (paired CIs include 0)",
+  "supported": true,
+  "evidence": "maize -0.003 [-0.036,0.029]; soynam 0.013 [-0.012,0.040]"
+ },
+ {
+  "id": "N5",
+  "text": "calibration-size experiment: at ~115-150 calibration lines the two large panels returned fewer empty lists under shift than the six small panels",
+  "supported": true,
+  "evidence": "maize 0.573; soynam 0.606 vs small 0.758"
+ },
+ {
   "id": "R4a",
   "text": "PEV normalisation does not lower FDR under shift (C3 CI lower bound >= 0)",
   "supported": true,

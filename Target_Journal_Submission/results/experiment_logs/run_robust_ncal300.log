@@ -1,0 +1,14 @@
+== running tasks
+[tasks] 50/339  {'done': 0, 'cached': 50, 'skipped': 0, 'error': 0}  1s
+[tasks] 100/339  {'done': 0, 'cached': 100, 'skipped': 0, 'error': 0}  1s
+[tasks] 150/339  {'done': 0, 'cached': 150, 'skipped': 0, 'error': 0}  1s
+[tasks] 200/339  {'done': 0, 'cached': 200, 'skipped': 0, 'error': 0}  1s
+[tasks] 250/339  {'done': 0, 'cached': 250, 'skipped': 0, 'error': 0}  1s
+[tasks] 300/339  {'done': 0, 'cached': 300, 'skipped': 0, 'error': 0}  1s
+[tasks] 339/339  {'done': 2, 'cached': 337, 'skipped': 0, 'error': 0}  34s
+== collecting
+{'rows': (95517, 16), 'task': (339, 34), 'ranking': (3051, 11), 'candidates': (20340, 18), 'skipped': (0, 0)}
+== statistics
+[warn] visualization modules not available: visualization skipped (--no-viz)
+done in 42s
+RESUME_DONE
