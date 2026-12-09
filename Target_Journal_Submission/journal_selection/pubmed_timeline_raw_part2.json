@@ -1,0 +1,259 @@
+[
+ {
+  "journal": "Frontiers in Immunology",
+  "issns": [
+   "1664-3224"
+  ],
+  "pubmed_records_in_window": 9695,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 75,
+  "mean_days": 88.4,
+  "q25": 52,
+  "q75": 118,
+  "frac_le_72": 0.482,
+  "p90": 155
+ },
+ {
+  "journal": "Frontiers in Pharmacology",
+  "issns": [
+   "1663-9812"
+  ],
+  "pubmed_records_in_window": 5214,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 76,
+  "mean_days": 91.3,
+  "q25": 53,
+  "q75": 113,
+  "frac_le_72": 0.473,
+  "p90": 178
+ },
+ {
+  "journal": "Frontiers in Medicine",
+  "issns": [
+   "2296-858X"
+  ],
+  "pubmed_records_in_window": 9756,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 77,
+  "mean_days": 92.3,
+  "q25": 54,
+  "q75": 118,
+  "frac_le_72": 0.482,
+  "p90": 169
+ },
+ {
+  "journal": "Frontiers in Genetics",
+  "issns": [
+   "1664-8021"
+  ],
+  "pubmed_records_in_window": 1485,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 78,
+  "mean_days": 99.9,
+  "q25": 55,
+  "q75": 123,
+  "frac_le_72": 0.455,
+  "p90": 176
+ },
+ {
+  "journal": "Frontiers in Bioengineering and Biotechnology",
+  "issns": [
+   "2296-4185"
+  ],
+  "pubmed_records_in_window": 1804,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 77,
+  "mean_days": 85.2,
+  "q25": 50,
+  "q75": 104,
+  "frac_le_72": 0.464,
+  "p90": 148
+ },
+ {
+  "journal": "Frontiers in Public Health",
+  "issns": [
+   "2296-2565"
+  ],
+  "pubmed_records_in_window": 10680,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 77,
+  "mean_days": 88.2,
+  "q25": 52,
+  "q75": 107,
+  "frac_le_72": 0.468,
+  "p90": 157
+ },
+ {
+  "journal": "Frontiers in Neuroscience",
+  "issns": [
+   "1662-453X",
+   "1662-4548"
+  ],
+  "pubmed_records_in_window": 1672,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 80,
+  "mean_days": 90.4,
+  "q25": 57,
+  "q75": 112,
+  "frac_le_72": 0.432,
+  "p90": 149
+ },
+ {
+  "journal": "Frontiers in Digital Health",
+  "issns": [
+   "2673-253X"
+  ],
+  "pubmed_records_in_window": 1157,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 91,
+  "mean_days": 107.0,
+  "q25": 61,
+  "q75": 131,
+  "frac_le_72": 0.345,
+  "p90": 184
+ },
+ {
+  "journal": "Frontiers in Cardiovascular Medicine",
+  "issns": [
+   "2297-055X"
+  ],
+  "pubmed_records_in_window": 3353,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 98,
+  "mean_days": 122.5,
+  "q25": 67,
+  "q75": 160,
+  "frac_le_72": 0.305,
+  "p90": 225
+ },
+ {
+  "journal": "Frontiers in Microbiology",
+  "issns": [
+   "1664-302X"
+  ],
+  "pubmed_records_in_window": 5342,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 63,
+  "mean_days": 74.4,
+  "q25": 45,
+  "q75": 92,
+  "frac_le_72": 0.623,
+  "p90": 126
+ },
+ {
+  "journal": "Frontiers in Oncology",
+  "issns": [
+   "2234-943X"
+  ],
+  "pubmed_records_in_window": 7817,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 91,
+  "mean_days": 107.3,
+  "q25": 59,
+  "q75": 141,
+  "frac_le_72": 0.345,
+  "p90": 211
+ },
+ {
+  "journal": "Frontiers in Cell and Developmental Biology",
+  "issns": [
+   "2296-634X"
+  ],
+  "pubmed_records_in_window": 1373,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 64,
+  "mean_days": 78.7,
+  "q25": 44,
+  "q75": 104,
+  "frac_le_72": 0.573,
+  "p90": 148
+ },
+ {
+  "journal": "Frontiers in Neurology",
+  "issns": [
+   "1664-2295"
+  ],
+  "pubmed_records_in_window": 3914,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 83,
+  "mean_days": 98.4,
+  "q25": 60,
+  "q75": 126,
+  "frac_le_72": 0.418,
+  "p90": 173
+ },
+ {
+  "journal": "Frontiers in Neuroinformatics",
+  "issns": [
+   "1662-5196"
+  ],
+  "pubmed_records_in_window": 86,
+  "sampled": 86,
+  "with_dates": 86,
+  "n": 86,
+  "median_days": 88,
+  "mean_days": 96.3,
+  "q25": 64,
+  "q75": 113,
+  "frac_le_72": 0.337,
+  "p90": 169
+ },
+ {
+  "journal": "Frontiers in Nutrition",
+  "issns": [
+   "2296-861X"
+  ],
+  "pubmed_records_in_window": 4522,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 74,
+  "mean_days": 84.2,
+  "q25": 56,
+  "q75": 106,
+  "frac_le_72": 0.482,
+  "p90": 141
+ },
+ {
+  "journal": "Frontiers in Endocrinology",
+  "issns": [
+   "1664-2392"
+  ],
+  "pubmed_records_in_window": 4249,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 76,
+  "mean_days": 92.8,
+  "q25": 53,
+  "q75": 118,
+  "frac_le_72": 0.459,
+  "p90": 182
+ }
+]

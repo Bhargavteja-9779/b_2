@@ -1,0 +1,262 @@
+[
+ {
+  "journal": "Journal of Medical Internet Research (JMIR)",
+  "issns": [
+   "1438-8871"
+  ],
+  "pubmed_records_in_window": 1995,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 151,
+  "mean_days": 162.4,
+  "q25": 81,
+  "q75": 214,
+  "frac_le_72": 0.214,
+  "p90": 318
+ },
+ {
+  "journal": "JMIR Medical Informatics",
+  "issns": [
+   "2291-9694"
+  ],
+  "pubmed_records_in_window": 534,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 187,
+  "mean_days": 199.9,
+  "q25": 139,
+  "q75": 244,
+  "frac_le_72": 0.05,
+  "p90": 328
+ },
+ {
+  "journal": "JMIR mHealth and uHealth",
+  "issns": [
+   "2291-5222"
+  ],
+  "pubmed_records_in_window": 333,
+  "sampled": 220,
+  "with_dates": 219,
+  "n": 219,
+  "median_days": 289,
+  "mean_days": 295.1,
+  "q25": 217,
+  "q75": 376,
+  "frac_le_72": 0.027,
+  "p90": 454
+ },
+ {
+  "journal": "PLOS Computational Biology",
+  "issns": [
+   "1553-7358",
+   "1553-734X"
+  ],
+  "pubmed_records_in_window": 1479,
+  "sampled": 220,
+  "with_dates": 212,
+  "n": 212,
+  "median_days": 203,
+  "mean_days": 219.0,
+  "q25": 146,
+  "q75": 284,
+  "frac_le_72": 0.028,
+  "p90": 346
+ },
+ {
+  "journal": "iScience (Cell Press)",
+  "issns": [
+   "2589-0042"
+  ],
+  "pubmed_records_in_window": 5068,
+  "sampled": 220,
+  "with_dates": 219,
+  "n": 219,
+  "median_days": 188,
+  "mean_days": 206.2,
+  "q25": 133,
+  "q75": 245,
+  "frac_le_72": 0.023,
+  "p90": 323
+ },
+ {
+  "journal": "Patterns (Cell Press)",
+  "issns": [
+   "2666-3899"
+  ],
+  "pubmed_records_in_window": 139,
+  "sampled": 139,
+  "with_dates": 139,
+  "n": 139,
+  "median_days": 167,
+  "mean_days": 173.9,
+  "q25": 127,
+  "q75": 209,
+  "frac_le_72": 0.029,
+  "p90": 277
+ },
+ {
+  "journal": "Computational and Structural Biotechnology Journal",
+  "issns": [
+   "2001-0370"
+  ],
+  "pubmed_records_in_window": 803,
+  "sampled": 220,
+  "with_dates": 219,
+  "n": 219,
+  "median_days": 94,
+  "mean_days": 96.4,
+  "q25": 67,
+  "q75": 123,
+  "frac_le_72": 0.292,
+  "p90": 150
+ },
+ {
+  "journal": "Communications Biology",
+  "issns": [
+   "2399-3642"
+  ],
+  "pubmed_records_in_window": 3192,
+  "sampled": 220,
+  "with_dates": 219,
+  "n": 219,
+  "median_days": 227,
+  "mean_days": 252.1,
+  "q25": 175,
+  "q75": 303,
+  "frac_le_72": 0.005,
+  "p90": 386
+ },
+ {
+  "journal": "NAR Genomics and Bioinformatics (OUP)",
+  "issns": [
+   "2631-9268"
+  ],
+  "pubmed_records_in_window": 304,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 156,
+  "mean_days": 169.0,
+  "q25": 119,
+  "q75": 202,
+  "frac_le_72": 0.055,
+  "p90": 263
+ },
+ {
+  "journal": "J Chem Inf Model (ACS)",
+  "issns": [
+   "1549-960X",
+   "1549-9596"
+  ],
+  "pubmed_records_in_window": 1796,
+  "sampled": 220,
+  "with_dates": 16,
+  "n": 16,
+  "median_days": 94,
+  "mean_days": 85.3,
+  "q25": 67,
+  "q75": 113,
+  "frac_le_72": 0.5,
+  "p90": 128
+ },
+ {
+  "journal": "Scientific Data (Nature Portfolio)",
+  "issns": [
+   "2052-4463"
+  ],
+  "pubmed_records_in_window": 3752,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 162,
+  "mean_days": 178.7,
+  "q25": 117,
+  "q75": 227,
+  "frac_le_72": 0.045,
+  "p90": 279
+ },
+ {
+  "journal": "BMC Bioinformatics",
+  "issns": [
+   "1471-2105"
+  ],
+  "pubmed_records_in_window": 586,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 150,
+  "mean_days": 187.5,
+  "q25": 105,
+  "q75": 222,
+  "frac_le_72": 0.1,
+  "p90": 348
+ },
+ {
+  "journal": "Genome Biology",
+  "issns": [
+   "1474-760X"
+  ],
+  "pubmed_records_in_window": 737,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 218,
+  "median_days": 289,
+  "mean_days": 312.3,
+  "q25": 210,
+  "q75": 391,
+  "frac_le_72": 0.005,
+  "p90": 486
+ },
+ {
+  "journal": "Bioinformatics Advances (OUP)",
+  "issns": [
+   "2635-0041"
+  ],
+  "pubmed_records_in_window": 649,
+  "sampled": 220,
+  "with_dates": 216,
+  "n": 216,
+  "median_days": 131,
+  "mean_days": 135.3,
+  "q25": 100,
+  "q75": 163,
+  "frac_le_72": 0.116,
+  "p90": 210
+ },
+ {
+  "journal": "Biosensors and Bioelectronics (Elsevier)",
+  "issns": [
+   "0956-5663",
+   "1873-4235"
+  ],
+  "pubmed_records_in_window": 1899,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 82,
+  "mean_days": 90.5,
+  "q25": 58,
+  "q75": 112,
+  "frac_le_72": 0.395,
+  "p90": 145
+ },
+ {
+  "journal": "Foods / Food Chemistry (Elsevier)",
+  "issns": [
+   "0308-8146",
+   "1873-7072"
+  ],
+  "pubmed_records_in_window": 8460,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 125,
+  "mean_days": 137.1,
+  "q25": 101,
+  "q75": 165,
+  "frac_le_72": 0.059,
+  "p90": 213
+ }
+]

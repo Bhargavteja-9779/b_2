@@ -1,0 +1,228 @@
+[
+ {
+  "journal": "Bioinformatics (OUP)",
+  "issns": [
+   "1367-4803",
+   "1367-4811"
+  ],
+  "pubmed_records_in_window": 1311,
+  "sampled": 220,
+  "with_dates": 188,
+  "n": 188,
+  "median_days": 146,
+  "mean_days": 159.9,
+  "q25": 104,
+  "q75": 206,
+  "frac_le_72": 0.112,
+  "p90": 271
+ },
+ {
+  "journal": "Briefings in Bioinformatics (OUP)",
+  "issns": [
+   "1467-5463",
+   "1477-4054"
+  ],
+  "pubmed_records_in_window": 942,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 122,
+  "mean_days": 132.9,
+  "q25": 89,
+  "q75": 160,
+  "frac_le_72": 0.123,
+  "p90": 216
+ },
+ {
+  "journal": "GigaScience (OUP)",
+  "issns": [
+   "2047-217X"
+  ],
+  "pubmed_records_in_window": 271,
+  "sampled": 220,
+  "with_dates": 217,
+  "n": 217,
+  "median_days": 182,
+  "mean_days": 184.6,
+  "q25": 132,
+  "q75": 232,
+  "frac_le_72": 0.092,
+  "p90": 288
+ },
+ {
+  "journal": "JAMIA (OUP)",
+  "issns": [
+   "1067-5027",
+   "1527-974X"
+  ],
+  "pubmed_records_in_window": 347,
+  "sampled": 220,
+  "with_dates": 214,
+  "n": 213,
+  "median_days": 118,
+  "mean_days": 124.9,
+  "q25": 85,
+  "q75": 159,
+  "frac_le_72": 0.174,
+  "p90": 215
+ },
+ {
+  "journal": "Journal of Cheminformatics (Springer)",
+  "issns": [
+   "1758-2946"
+  ],
+  "pubmed_records_in_window": 324,
+  "sampled": 220,
+  "with_dates": 219,
+  "n": 219,
+  "median_days": 132,
+  "mean_days": 146.2,
+  "q25": 102,
+  "q75": 171,
+  "frac_le_72": 0.055,
+  "p90": 236
+ },
+ {
+  "journal": "Computers in Biology and Medicine (Elsevier)",
+  "issns": [
+   "0010-4825",
+   "1879-0534"
+  ],
+  "pubmed_records_in_window": 1982,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 150,
+  "mean_days": 174.5,
+  "q25": 108,
+  "q75": 217,
+  "frac_le_72": 0.077,
+  "p90": 306
+ },
+ {
+  "journal": "Artificial Intelligence in Medicine (Elsevier)",
+  "issns": [
+   "0933-3657",
+   "1873-2860"
+  ],
+  "pubmed_records_in_window": 253,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 288,
+  "mean_days": 293.2,
+  "q25": 193,
+  "q75": 381,
+  "frac_le_72": 0.005,
+  "p90": 458
+ },
+ {
+  "journal": "Journal of Biomedical Informatics (Elsevier)",
+  "issns": [
+   "1532-0464",
+   "1532-0480"
+  ],
+  "pubmed_records_in_window": 282,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 150,
+  "mean_days": 156.1,
+  "q25": 116,
+  "q75": 187,
+  "frac_le_72": 0.027,
+  "p90": 235
+ },
+ {
+  "journal": "Computer Methods and Programs in Biomedicine (Elsevier)",
+  "issns": [
+   "0169-2607",
+   "1872-7565"
+  ],
+  "pubmed_records_in_window": 844,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 155,
+  "mean_days": 185.2,
+  "q25": 114,
+  "q75": 215,
+  "frac_le_72": 0.036,
+  "p90": 315
+ },
+ {
+  "journal": "IEEE J Biomed Health Inform",
+  "issns": [
+   "2168-2194",
+   "2168-2208"
+  ],
+  "pubmed_records_in_window": 1842,
+  "sampled": 220,
+  "with_dates": 0,
+  "note": "insufficient history dates"
+ },
+ {
+  "journal": "Frontiers in Plant Science",
+  "issns": [
+   "1664-462X"
+  ],
+  "pubmed_records_in_window": 5969,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 61,
+  "mean_days": 72.2,
+  "q25": 44,
+  "q75": 90,
+  "frac_le_72": 0.627,
+  "p90": 128
+ },
+ {
+  "journal": "Frontiers in Physiology",
+  "issns": [
+   "1664-042X"
+  ],
+  "pubmed_records_in_window": 1812,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 219,
+  "median_days": 65,
+  "mean_days": 80.6,
+  "q25": 47,
+  "q75": 99,
+  "frac_le_72": 0.571,
+  "p90": 138
+ },
+ {
+  "journal": "Scientific Reports (Nature Portfolio)",
+  "issns": [
+   "2045-2322"
+  ],
+  "pubmed_records_in_window": 75829,
+  "sampled": 220,
+  "with_dates": 218,
+  "n": 218,
+  "median_days": 133,
+  "mean_days": 156.3,
+  "q25": 91,
+  "q75": 209,
+  "frac_le_72": 0.142,
+  "p90": 273
+ },
+ {
+  "journal": "npj Digital Medicine (Nature Portfolio)",
+  "issns": [
+   "2398-6352"
+  ],
+  "pubmed_records_in_window": 1569,
+  "sampled": 220,
+  "with_dates": 220,
+  "n": 220,
+  "median_days": 160,
+  "mean_days": 174.8,
+  "q25": 113,
+  "q75": 228,
+  "frac_le_72": 0.086,
+  "p90": 296
+ }
+]

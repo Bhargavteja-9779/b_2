@@ -1,0 +1,143 @@
+[
+ {
+  "journal": "Complex & Intelligent Systems (Springer)",
+  "issn": "2199-4536",
+  "total_in_window": 716,
+  "n": 595,
+  "median_days": 149,
+  "mean_days": 178.4,
+  "q25": 109,
+  "q75": 218,
+  "frac_le_72": 0.061,
+  "p90": 300
+ },
+ {
+  "journal": "Journal of Big Data (Springer)",
+  "issn": "2196-1115",
+  "total_in_window": 474,
+  "n": 467,
+  "median_days": 213,
+  "mean_days": 254.3,
+  "q25": 158,
+  "q75": 329,
+  "frac_le_72": 0.017,
+  "p90": 454
+ },
+ {
+  "journal": "Artificial Intelligence Review (Springer)",
+  "issn": "0269-2821",
+  "total_in_window": 0,
+  "note": "insufficient dates",
+  "n": 0
+ },
+ {
+  "journal": "Applied Intelligence (Springer)",
+  "issn": "0924-669X",
+  "total_in_window": 1293,
+  "note": "insufficient dates",
+  "n": 0
+ },
+ {
+  "journal": "Journal of Intelligent Manufacturing (Springer)",
+  "issn": "0956-5515",
+  "total_in_window": 414,
+  "n": 408,
+  "median_days": 167,
+  "mean_days": 191.2,
+  "q25": 126,
+  "q75": 225,
+  "frac_le_72": 0.054,
+  "p90": 317
+ },
+ {
+  "journal": "Int J Production Research (T&F)",
+  "issn": "0020-7543",
+  "total_in_window": 847,
+  "n": 578,
+  "median_days": 216,
+  "mean_days": 237.0,
+  "q25": 158,
+  "q75": 295,
+  "frac_le_72": 0.019,
+  "p90": 382
+ },
+ {
+  "journal": "Wind Energy (Wiley)",
+  "issn": "1095-4244",
+  "total_in_window": 164,
+  "n": 139,
+  "median_days": 235,
+  "mean_days": 261.1,
+  "q25": 166,
+  "q75": 323,
+  "frac_le_72": 0.0,
+  "p90": 416
+ },
+ {
+  "journal": "Computer-Aided Civil and Infrastructure Eng (Wiley)",
+  "issn": "1093-9687",
+  "total_in_window": 509,
+  "note": "insufficient dates",
+  "n": 0
+ },
+ {
+  "journal": "Structural Control and Health Monitoring (Wiley)",
+  "issn": "1545-2255",
+  "total_in_window": 363,
+  "n": 363,
+  "median_days": 180,
+  "mean_days": 201.3,
+  "q25": 122,
+  "q75": 257,
+  "frac_le_72": 0.083,
+  "p90": 360
+ },
+ {
+  "journal": "Journal of Forecasting? Int J Forecasting skip -> Precision Agriculture (Springer)",
+  "issn": "1385-2256",
+  "total_in_window": 221,
+  "n": 157,
+  "median_days": 161,
+  "mean_days": 190.4,
+  "q25": 120,
+  "q75": 217,
+  "frac_le_72": 0.076,
+  "p90": 317
+ },
+ {
+  "journal": "Nature Communications",
+  "issn": "2041-1723",
+  "total_in_window": 21907,
+  "n": 578,
+  "median_days": 234,
+  "mean_days": 260.4,
+  "q25": 164,
+  "q75": 308,
+  "frac_le_72": 0.028,
+  "p90": 432
+ },
+ {
+  "journal": "npj Computational Materials",
+  "issn": "2057-3960",
+  "total_in_window": 807,
+  "n": 583,
+  "median_days": 139,
+  "mean_days": 153.8,
+  "q25": 103,
+  "q75": 188,
+  "frac_le_72": 0.062,
+  "p90": 249
+ },
+ {
+  "journal": "Communications Engineering (Nature)",
+  "issn": "2731-3395",
+  "total_in_window": 426,
+  "n": 407,
+  "median_days": 214,
+  "mean_days": 241.6,
+  "q25": 165,
+  "q75": 303,
+  "frac_le_72": 0.022,
+  "p90": 383
+ }
+]

@@ -1,0 +1,56 @@
+journal,issn,publisher,source,n,median_days,q25,q75,frac_le_72,oa_2yr_mean_citedness,oa_apc_usd
+Frontiers in Plant Science,1664-462X,Frontiers Media,PubMed history,220,61,44,90,0.627,7.15,3801
+Frontiers in Microbiology,1664-302X,Frontiers Media,PubMed history,220,63,45,92,0.623,6.94,3801
+Frontiers in Cell and Developmental Biology,2296-634X,Frontiers Media,PubMed history,220,64,44,104,0.573,5.79,3801
+Frontiers in Physiology,1664-042X,Frontiers Media,PubMed history,219,65,47,99,0.571,5.31,3801
+Frontiers in Nutrition,2296-861X,Frontiers Media,PubMed history,220,74,56,106,0.482,6.95,3801
+Frontiers in Immunology,1664-3224,Frontiers Media,PubMed history,220,75,52,118,0.482,7.92,3801
+Frontiers in Pharmacology,1663-9812,Frontiers Media,PubMed history,220,76,53,113,0.473,6.33,3801
+Frontiers in Endocrinology,1664-2392,Frontiers Media,PubMed history,220,76,53,118,0.459,6.86,3801
+Frontiers in Medicine,2296-858X,Frontiers Media,PubMed history,220,77,54,118,0.482,4.77,3801
+Frontiers in Bioengineering and Biotechnology,2296-4185,Frontiers Media,PubMed history,220,77,50,104,0.464,6.85,3801
+Frontiers in Public Health,2296-2565,Frontiers Media,PubMed history,220,77,52,107,0.468,6.19,3801
+Frontiers in Genetics,1664-8021,Frontiers Media,PubMed history,220,78,55,123,0.455,3.54,3801
+Frontiers in Neuroscience,1662-453X,Frontiers Media,PubMed history,220,80,57,112,0.432,5.02,3801
+Biosensors and Bioelectronics (Elsevier),0956-5663,Elsevier BV,PubMed history,220,82,58,112,0.395,11.62,5540
+Frontiers in Neurology,1664-2295,Frontiers Media,PubMed history,220,83,60,126,0.418,4.25,3801
+Frontiers in Neuroinformatics,1662-5196,Frontiers Media,PubMed history,86,88,64,113,0.337,4.32,3801
+Frontiers in Digital Health,2673-253X,Frontiers Media,PubMed history,220,91,61,131,0.345,8.92,3077
+Frontiers in Oncology,2234-943X,Frontiers Media,PubMed history,220,91,59,141,0.345,3.98,3801
+Computational and Structural Biotechnology Journal,2001-0370,American Association for the Advancement of Science,PubMed history,219,94,67,123,0.292,6.47,3230
+J Chem Inf Model (ACS),1549-960X,American Chemical Society,PubMed history,16,94,67,113,0.5,7.7,4500
+Frontiers in Cardiovascular Medicine,2297-055X,Frontiers Media,PubMed history,220,98,67,160,0.305,3.76,3801
+JAMIA (OUP),1067-5027,Oxford University Press,PubMed history,213,118,85,159,0.174,10.92,4332
+Briefings in Bioinformatics (OUP),1467-5463,Oxford University Press,PubMed history,220,122,89,160,0.123,9.26,3885
+Foods / Food Chemistry (Elsevier),0308-8146,Elsevier BV,PubMed history,220,125,101,165,0.059,11.32,4930
+Bioinformatics Advances (OUP),2635-0041,Oxford University Press,PubMed history,216,131,100,163,0.116,2.57,2726
+Journal of Cheminformatics (Springer),1758-2946,BioMed Central,PubMed history,219,132,102,171,0.055,11.1,2390
+Scientific Reports (Nature Portfolio),2045-2322,Nature Portfolio,PubMed history,218,133,91,209,0.142,6.65,2850
+npj Computational Materials,2057-3960,Nature Portfolio,Crossref assertions,583,139,103,188,0.062,15.55,3590
+Bioinformatics (OUP),1367-4803,Oxford University Press,PubMed history,188,146,104,206,0.112,7.6,3989
+Complex & Intelligent Systems (Springer),2199-4536,Springer Science+Business Media,Crossref assertions,595,149,109,218,0.061,6.91,2590
+Computers in Biology and Medicine (Elsevier),0010-4825,Elsevier BV,PubMed history,220,150,108,217,0.077,9.83,3080
+Journal of Biomedical Informatics (Elsevier),1532-0464,Elsevier BV,PubMed history,220,150,116,187,0.027,8.67,3410
+BMC Bioinformatics,1471-2105,BioMed Central,PubMed history,220,150,105,222,0.1,6.98,3090
+Journal of Medical Internet Research (JMIR),1438-8871,JMIR Publications,PubMed history,220,151,81,214,0.214,12.92,2950
+Computer Methods and Programs in Biomedicine (Elsevier),0169-2607,Elsevier BV,PubMed history,220,155,114,215,0.036,7.96,3350
+NAR Genomics and Bioinformatics (OUP),2631-9268,Oxford University Press,PubMed history,220,156,119,202,0.055,4.25,2766
+npj Digital Medicine (Nature Portfolio),2398-6352,Nature Portfolio,PubMed history,220,160,113,228,0.086,28.09,4290
+Journal of Forecasting? Int J Forecasting skip -> Precision Agriculture (Springer),1385-2256,Springer Science+Business Media,Crossref assertions,157,161,120,217,0.076,10.06,4490
+Scientific Data (Nature Portfolio),2052-4463,Nature Portfolio,PubMed history,220,162,117,227,0.045,10.35,2690
+Patterns (Cell Press),2666-3899,Elsevier BV,PubMed history,139,167,127,209,0.029,17.18,4900
+Journal of Intelligent Manufacturing (Springer),0956-5515,Springer Science+Business Media,Crossref assertions,408,167,126,225,0.054,10.05,3490
+Structural Control and Health Monitoring (Wiley),1545-2255,Wiley,Crossref assertions,363,180,122,257,0.083,5.94,2880
+GigaScience (OUP),2047-217X,University of Oxford,PubMed history,217,182,132,232,0.092,7.56,2638
+JMIR Medical Informatics,2291-9694,JMIR Publications,PubMed history,220,187,139,244,0.05,9.04,2300
+iScience (Cell Press),2589-0042,Cell Press,PubMed history,219,188,133,245,0.023,5.6,3240
+PLOS Computational Biology,1553-7358,Public Library of Science,PubMed history,212,203,146,284,0.028,5.42,3043
+Journal of Big Data (Springer),2196-1115,Springer Science+Business Media,Crossref assertions,467,213,158,329,0.017,23.44,2290
+Communications Engineering (Nature),2731-3395,Springer Science+Business Media,Crossref assertions,407,214,165,303,0.022,9.03,2290
+Int J Production Research (T&F),0020-7543,Taylor & Francis,Crossref assertions,578,216,158,295,0.019,12.84,
+Communications Biology,2399-3642,Nature Portfolio,PubMed history,219,227,175,303,0.005,7.18,4390
+Nature Communications,2041-1723,Nature Portfolio,Crossref assertions,578,234,164,308,0.028,20.74,7350
+Wind Energy (Wiley),1095-4244,Wiley,Crossref assertions,139,235,166,323,0.0,4.21,3730
+Artificial Intelligence in Medicine (Elsevier),0933-3657,Elsevier BV,PubMed history,220,288,193,381,0.005,12.56,3480
+JMIR mHealth and uHealth,2291-5222,JMIR Publications,PubMed history,219,289,217,376,0.027,9.71,2850
+Genome Biology,1474-760X,BioMed Central,PubMed history,218,289,210,391,0.005,12.01,5690
